@@ -51,10 +51,13 @@ Reference CiteSeer targets from the paper:
 
 The reproduced M3Dphormer result is close to the paper target and beats the reproduced GCN baseline, supporting `core_claim_plus`.
 
+Current milestone: `core_claim_plus`.
+
 ## Remaining
 
 - Additional paper coverage could add PubMed and larger OGB datasets from Table 1.
 - Additional ablations from Table 3 could be implemented with the same artifact/evaluator contract.
+- The environment is already usable as a research gym at the current milestone.
 
 ## Issues
 
