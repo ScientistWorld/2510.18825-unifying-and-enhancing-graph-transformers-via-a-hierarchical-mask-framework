@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -13,5 +13,10 @@
 - Reproduced the qualitative core claim: M3Dphormer outperforms the GCN baseline and the matched W/O Global ablation on Cora.
 - Final scores: GCN 0.8744 accuracy, M3Dphormer 0.8765 accuracy, W/O Global 0.8742 accuracy.
 
+### [2026-06-11 22:15] - core_claim_plus
+- Added and ran CiteSeer with the paper's released split, cached hierarchical masks, and official hyperparameters.
+- Reproduced the qualitative main comparison on a second dataset: M3Dphormer 0.7690 accuracy versus reproduced GCN 0.7645 accuracy.
+- Validation passes with Cora, Cora W/O Global ablation, and CiteSeer scores present in `scoring/scores.json`.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

@@ -12,7 +12,7 @@
 - Expanded scheduled job completed both the main Cora comparison and the W/O Global ablation from clean outputs.
 - Corrected five-run, 200-epoch scheduled job completed with run-specific split evaluation.
 - Continuation audit verified that the existing Cora reproduction uses the official M3Dphormer computation rather than a surrogate, and that the evaluator reads saved artifacts without importing from `method/`.
-- Added a CiteSeer main-comparison target using the paper's released split, cached mask artifacts, and official CiteSeer hyperparameters. A compute job is pending to determine whether this reaches `core_claim_plus`.
+- Added and ran a CiteSeer main-comparison target using the paper's released split, cached mask artifacts, and official CiteSeer hyperparameters. This extends the core claim to a second dataset.
 
 ## Results
 
@@ -39,9 +39,20 @@ Reference Cora targets from the paper:
 - GCN: 0.8653 accuracy, 0.0161 standard deviation.
 - M3Dphormer: 0.8848 accuracy, 0.0194 standard deviation.
 
+Job `02949200-44f` completed the CiteSeer extension with five runs and 200 epochs. Final reproduced scores are:
+
+- CiteSeer GCN: 0.7645 accuracy, 0.0186 standard deviation.
+- CiteSeer M3Dphormer: 0.7690 accuracy, 0.0126 standard deviation.
+
+Reference CiteSeer targets from the paper:
+
+- GCN: 0.7597 accuracy, 0.0193 standard deviation.
+- M3Dphormer: 0.7753 accuracy, 0.0156 standard deviation.
+
+The reproduced M3Dphormer result is close to the paper target and beats the reproduced GCN baseline, supporting `core_claim_plus`.
+
 ## Remaining
 
-- Run the new CiteSeer main-comparison job and inspect whether M3Dphormer beats the reproduced GCN baseline.
 - Additional paper coverage could add PubMed and larger OGB datasets from Table 1.
 - Additional ablations from Table 3 could be implemented with the same artifact/evaluator contract.
 
@@ -56,7 +67,8 @@ Reference Cora targets from the paper:
 - Job `1b86433b-983` succeeded on the expanded main-plus-ablation suite. No runtime issue remains for the Cora core-claim path.
 - Job `e76ddb9b-b76` succeeded operationally, but its five-run scores were invalid because the evaluator reused split 0 test indices for all saved logits. Fixed by storing and evaluating run-specific train/valid/test indices in each NPZ artifact.
 - Job `7db8d925-38c` succeeded with corrected run-specific split evaluation and produced the final five-run Cora scores.
+- Job `02949200-44f` succeeded and produced the five-run CiteSeer scores.
 
 ## Deviations from Paper
 
-- Dataset coverage: the final reproduction covers Cora only. The paper also reports CiteSeer, PubMed, and larger OGB datasets, which were left for future work to keep the environment focused on the core claim.
+- Dataset coverage: the final reproduction covers Cora and CiteSeer. The paper also reports PubMed, Amazon, heterophilic, Minesweeper, and OGB-Arxiv datasets, which were left for future work.
