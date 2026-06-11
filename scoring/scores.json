@@ -1,0 +1,12 @@
+{
+  "experiments": {
+    "cora_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 0.8847858197932054,
+          "accuracy_std": 0.0
+        }
+      }
+    }
+  }
+}
