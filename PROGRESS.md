@@ -7,10 +7,11 @@
 - Added a wrapper that runs the official method on Cora and saves reusable prediction artifacts.
 - Added a method-agnostic evaluator that reads saved logits and computes test accuracy without importing from `method/`.
 - Added environment setup and download scripts for Cora raw files and official released split/mask artifacts.
+- First scheduled job built the environment and completed the one-run Cora GCN baseline before the evaluator crashed.
 
 ## Results
 
-No compute job has completed yet. The first submitted job will smoke-test one-run Cora training for the GCN baseline and M3Dphormer, then write `scoring/scores.json`.
+The first compute job completed the one-run Cora GCN baseline but exited before M3Dphormer because the evaluator was missing a `json` import. The baseline artifact was written to `outputs/cora_node_classification/gcn.npz`; no method artifact was produced yet.
 
 Reference Cora targets from the paper:
 
@@ -28,6 +29,7 @@ Reference Cora targets from the paper:
 
 - Local Python does not have the required graph-learning dependencies, so method execution must happen inside the scheduled container.
 - The default first job uses fewer runs and epochs than the full paper protocol to validate the container and artifact pipeline before spending more GPU budget.
+- Job `f8c0dcf9-7aa` failed in `eval/evaluate_predictions.py` with `NameError: name 'json' is not defined`; fixed in the next turn.
 
 ## Deviations from Paper
 
