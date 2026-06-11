@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Deterministic stratified complementary halves of paper held-out nodes; 24 train metrics, 24 test metrics; method sets match exactly, no nulls, train/test gaps are small-to-moderate without byte-identical leakage or saturation."
+milestone: core_claim_plus
+notes: "Validated core claim: reproduced M3Dphormer beats GCN on Cora and CiteSeer accuracy and full Cora model beats no-global ablation in scoring/scores.json; split scoring has 24 train and 24 test metrics, matched methods, no nulls, no leakage/saturation."
