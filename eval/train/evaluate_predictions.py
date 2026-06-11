@@ -26,6 +26,31 @@ def accuracy(labels: np.ndarray, logits: np.ndarray, idx: np.ndarray) -> float:
     return float(np.mean(np.argmax(logits[idx], axis=-1) == labels[idx]))
 
 
+def macro_f1(labels: np.ndarray, logits: np.ndarray, idx: np.ndarray) -> float:
+    if idx.size == 0:
+        raise ValueError("cannot score an empty evaluation slice")
+    y_true = labels[idx]
+    y_pred = np.argmax(logits[idx], axis=-1)
+    classes = np.unique(y_true)
+    per_class = []
+    for class_id in classes:
+        true_pos = np.sum((y_pred == class_id) & (y_true == class_id))
+        false_pos = np.sum((y_pred == class_id) & (y_true != class_id))
+        false_neg = np.sum((y_pred != class_id) & (y_true == class_id))
+        denom = (2 * true_pos) + false_pos + false_neg
+        per_class.append(0.0 if denom == 0 else (2 * true_pos) / denom)
+    return float(np.mean(per_class))
+
+
+def log_loss(labels: np.ndarray, logits: np.ndarray, idx: np.ndarray) -> float:
+    if idx.size == 0:
+        raise ValueError("cannot score an empty evaluation slice")
+    slice_logits = logits[idx]
+    shifted = slice_logits - np.max(slice_logits, axis=-1, keepdims=True)
+    log_probs = shifted - np.log(np.sum(np.exp(shifted), axis=-1, keepdims=True))
+    return float(-np.mean(log_probs[np.arange(idx.size), labels[idx]]))
+
+
 def split_test_indices(
     labels: np.ndarray,
     test_idx: np.ndarray,
@@ -69,15 +94,22 @@ def evaluate_artifact(path: Path, experiment: str) -> dict[str, float]:
     data = np.load(path)
     labels = data["labels"].reshape(-1)
     slice_acc = []
+    slice_macro_f1 = []
+    slice_log_loss = []
     for run_id in run_ids(data):
         test_idx_key = f"test_idx_run_{run_id}"
         full_test_idx = data[test_idx_key] if test_idx_key in data.files else data["test_idx"]
         train_idx, _ = split_test_indices(labels, full_test_idx, experiment, run_id)
-        slice_acc.append(accuracy(labels, data[f"logits_run_{run_id}"], train_idx))
+        logits = data[f"logits_run_{run_id}"]
+        slice_acc.append(accuracy(labels, logits, train_idx))
+        slice_macro_f1.append(macro_f1(labels, logits, train_idx))
+        slice_log_loss.append(log_loss(labels, logits, train_idx))
 
     metrics = {
         "accuracy": float(np.mean(slice_acc)),
         "accuracy_std": float(np.std(slice_acc, ddof=1)) if len(slice_acc) > 1 else 0.0,
+        "macro_f1": float(np.mean(slice_macro_f1)),
+        "log_loss": float(np.mean(slice_log_loss)),
     }
     if not all(np.isfinite(value) for value in metrics.values()):
         raise ValueError(f"{path} produced non-finite metrics: {metrics}")

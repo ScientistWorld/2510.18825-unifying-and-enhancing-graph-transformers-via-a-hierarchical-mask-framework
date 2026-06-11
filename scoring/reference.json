@@ -5,8 +5,26 @@
       "weight": 0.45,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_std": {"higher_is_better": false, "coefficient": -0.1}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Overall held-out node-label accuracy, the paper's headline scientific quantity."
+        },
+        "macro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Class-balanced F1 score that penalizes majority-class shortcuts hidden by aggregate accuracy."
+        },
+        "log_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Cross-entropy on saved logits, penalizing confidently wrong predictions and over-tuned decision boundaries."
+        },
+        "accuracy_std": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Run-to-run standard deviation of accuracy across available seeds."
+        }
       },
       "results": {
         "gcn": {"type": "baseline", "accuracy": 0.8653, "accuracy_std": 0.0161},
@@ -18,8 +36,26 @@
       "weight": 0.25,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_std": {"higher_is_better": false, "coefficient": -0.1}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Overall held-out node-label accuracy, the paper's headline scientific quantity."
+        },
+        "macro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Class-balanced F1 score that penalizes majority-class shortcuts hidden by aggregate accuracy."
+        },
+        "log_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Cross-entropy on saved logits, penalizing confidently wrong predictions and over-tuned decision boundaries."
+        },
+        "accuracy_std": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Run-to-run standard deviation of accuracy across available seeds."
+        }
       },
       "results": {
         "gcn": {"type": "baseline", "accuracy": 0.7597, "accuracy_std": 0.0193},
@@ -31,8 +67,26 @@
       "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_std": {"higher_is_better": false, "coefficient": -0.1}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Overall held-out node-label accuracy for the full and ablated variants."
+        },
+        "macro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Class-balanced F1 score that checks whether the ablation comparison holds beyond dominant classes."
+        },
+        "log_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Cross-entropy on saved logits, penalizing brittle or overconfident ablation outcomes."
+        },
+        "accuracy_std": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Run-to-run standard deviation of accuracy across available seeds."
+        }
       },
       "results": {
         "m3dphormer": {"type": "proposed", "accuracy": 0.8848, "accuracy_std": 0.0194},
