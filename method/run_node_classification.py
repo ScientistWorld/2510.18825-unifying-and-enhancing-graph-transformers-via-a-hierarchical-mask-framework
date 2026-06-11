@@ -125,9 +125,7 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
             dataset.label = dataset.label.unsqueeze(-1)
         dataset.label = dataset.label.to(device)
 
-        splits = []
-        for split in load_cora_splits()[: args.runs]:
-            splits.append({k: v.to(device) for k, v in split.items()})
+        splits_cpu = load_cora_splits()[: args.runs]
 
         n = dataset.graph["num_nodes"]
         c = max(dataset.label.max().item() + 1, dataset.label.shape[1])
@@ -146,9 +144,14 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
         logits_by_run: list[np.ndarray] = []
         test_scores: list[float] = []
 
-        for run, split_idx in enumerate(splits):
+        for run, split_idx_cpu in enumerate(splits_cpu):
             fix_seed(args.seed + run)
-            modify_globalMask(args, dataset, split_idx, run)
+            # The official global-mask helper builds label-semantic virtual
+            # nodes with CPU labels/features, so keep the released split on CPU
+            # for this preprocessing step and move indices to the target device
+            # only for training/evaluation.
+            modify_globalMask(args, dataset, split_idx_cpu, run)
+            split_idx = {k: v.to(device) for k, v in split_idx_cpu.items()}
             dataset.graph["all_feat"] = torch.cat(
                 [dataset.graph["node_feat"], dataset.graph["global_feat"]], dim=0
             )

@@ -20,4 +20,7 @@ if not required.exists():
     raise SystemExit(f"Missing offline dataset file: {required}. Run scripts/download.sh before submitting.")
 PY
 
+rm -rf outputs/cora_node_classification
+rm -f scoring/scores.json
+
 RUNS=1 BASELINE_EPOCHS=100 EPOCHS=100 bash scripts/reproduce.sh

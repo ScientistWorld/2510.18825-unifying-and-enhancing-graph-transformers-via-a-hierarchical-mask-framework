@@ -11,7 +11,7 @@
 
 ## Results
 
-The first compute job completed the one-run Cora GCN baseline but exited before M3Dphormer because the evaluator was missing a `json` import. The baseline artifact was written to `outputs/cora_node_classification/gcn.npz`; no method artifact was produced yet.
+The first two compute jobs completed the one-run Cora GCN baseline but exited before M3Dphormer training completed. The latest partial GCN score was 0.8848 accuracy from one run. No method artifact has been produced yet.
 
 Reference Cora targets from the paper:
 
@@ -30,6 +30,7 @@ Reference Cora targets from the paper:
 - Local Python does not have the required graph-learning dependencies, so method execution must happen inside the scheduled container.
 - The default first job uses fewer runs and epochs than the full paper protocol to validate the container and artifact pipeline before spending more GPU budget.
 - Job `f8c0dcf9-7aa` failed in `eval/evaluate_predictions.py` with `NameError: name 'json' is not defined`; fixed in the next turn.
+- Job `3045d354-27f` reached M3Dphormer global-mask construction but failed because GPU split indices were passed into the official CPU global-mask preprocessing; fixed by keeping CPU split copies for mask construction and moving indices to GPU afterward.
 
 ## Deviations from Paper
 
