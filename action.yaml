@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added macro_f1 and log_loss to train/test scoring, completed metric metadata, documented split checks. Notes: log_loss assumes logits align with integer labels; macro_f1 may be noisier on small class slices."
+notes: "Run evaluate_train.sh and evaluate_test.sh against saved final prediction artifacts; populate split scores."
