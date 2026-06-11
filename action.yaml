@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against saved final prediction artifacts; populate split scores."
+notes: "Deterministic stratified complementary halves of paper held-out nodes; 24 train metrics, 24 test metrics; method sets match exactly, no nulls, train/test gaps are small-to-moderate without byte-identical leakage or saturation."
