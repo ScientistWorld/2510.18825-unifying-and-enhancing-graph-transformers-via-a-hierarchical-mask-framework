@@ -10,6 +10,7 @@
 - First scheduled job built the environment and completed the one-run Cora GCN baseline before the evaluator crashed.
 - Fourth scheduled job completed the one-run Cora M3Dphormer run end-to-end and wrote reusable prediction artifacts and scores.
 - Expanded scheduled job completed both the main Cora comparison and the W/O Global ablation from clean outputs.
+- Corrected five-run, 200-epoch scheduled job completed with run-specific split evaluation.
 
 ## Results
 
@@ -23,6 +24,14 @@ The method beats the reproduced baseline and the matched W/O Global ablation, an
 
 Job `e76ddb9b-b76` completed a five-run, 200-epoch attempt, but exposed an artifact-format bug: prediction files saved only the first split's indices, so the evaluator scored all runs on split 0 instead of each run's own released split. The saved five-run scores from that job are invalid and should not be used. The artifact writer and evaluator now store and read run-specific split indices before rerunning the larger protocol.
 
+Job `7db8d925-38c` completed the corrected five-run, 200-epoch reproduction. Final reproduced scores in `scoring/scores.json` are:
+
+- GCN: 0.8744 accuracy, 0.0143 standard deviation.
+- M3Dphormer: 0.8765 accuracy, 0.0173 standard deviation.
+- M3Dphormer W/O Global: 0.8742 accuracy, 0.0233 standard deviation.
+
+The corrected five-run run supports the same qualitative claim as the paper on Cora: the paper method is above the GCN baseline and above the matched W/O Global ablation. The reproduced accuracy margin is smaller than the paper's reported margin.
+
 Reference Cora targets from the paper:
 
 - GCN: 0.8653 accuracy, 0.0161 standard deviation.
@@ -30,9 +39,8 @@ Reference Cora targets from the paper:
 
 ## Remaining
 
-- Increase run count and epochs toward the paper's five-run, 200-epoch Cora protocol.
-- If the larger job succeeds, update `scoring/scores.json` with nonzero run-to-run standard deviations.
-- Additional paper coverage could add more Cora ablations or additional datasets from Table 1.
+- Additional paper coverage could add CiteSeer/PubMed and larger OGB datasets from Table 1.
+- Additional ablations from Table 3 could be implemented with the same artifact/evaluator contract.
 
 ## Issues
 
@@ -44,7 +52,8 @@ Reference Cora targets from the paper:
 - Job `c21976de-34c` succeeded. No runtime issue remains for the default Cora method path.
 - Job `1b86433b-983` succeeded on the expanded main-plus-ablation suite. No runtime issue remains for the Cora core-claim path.
 - Job `e76ddb9b-b76` succeeded operationally, but its five-run scores were invalid because the evaluator reused split 0 test indices for all saved logits. Fixed by storing and evaluating run-specific train/valid/test indices in each NPZ artifact.
+- Job `7db8d925-38c` succeeded with corrected run-specific split evaluation and produced the final five-run Cora scores.
 
 ## Deviations from Paper
 
-- Current core-claim scale: the paper reports five runs of 200 epochs; the completed core-claim job used one run and 100 epochs for both baseline and method. This is a scale reduction for validation only, not a change to the algorithm. A five-run, 200-epoch job is being submitted next.
+- Dataset coverage: the final reproduction covers Cora only. The paper also reports CiteSeer, PubMed, and larger OGB datasets, which were left for future work to keep the environment focused on the core claim.

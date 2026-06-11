@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim
-notes: "Rerun the five-run, 200-epoch Cora suite after fixing artifacts/evaluator to use each run's own released split indices."
+notes: "Reproduced the core Cora claim with five-run, 200-epoch M3Dphormer vs GCN and W/O Global ablation. Environment packaged and validation passes."

@@ -41,5 +41,11 @@
 - The evaluator reused split 0 test indices for all runs; one-run `core_claim` is unaffected, but the five-run scores were discarded.
 - Fixed artifacts to save run-specific train/valid/test indices and prepared a clean rerun of the larger protocol.
 
+### [2026-06-11 22:55] - core_claim
+- Corrected five-run, 200-epoch Cora job completed with run-specific split evaluation.
+- Main Cora results: GCN 0.8744 +/- 0.0143, M3Dphormer 0.8765 +/- 0.0173.
+- W/O Global ablation results: full M3Dphormer 0.8759 +/- 0.0179, W/O Global 0.8742 +/- 0.0233.
+- The method remains above the baseline and matched ablation under the paper-scale Cora protocol, though the reproduced margin is smaller than the paper's reported margin.
+
 ## Stop Justification
-- Not stopped. Current workspace has reached `core_claim`; a larger five-run, 200-epoch job is being submitted to strengthen the reproduction.
+- Stopped at `core_claim`. The reusable environment runs the paper's actual M3Dphormer implementation, evaluates saved outputs without importing method code, and reproduces the main Cora benefit plus W/O Global constraint-side ablation. Broader Table 1 datasets and more ablations remain for future expansion.

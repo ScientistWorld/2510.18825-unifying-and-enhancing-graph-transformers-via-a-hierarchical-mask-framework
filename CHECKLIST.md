@@ -10,4 +10,4 @@
 - [x] Complete first scheduled method run.
 - [x] Compare reproduced scores with paper targets.
 - [x] Add constraint/ablation scoring before claiming `core_claim`.
-- [ ] Run a larger five-run, 200-epoch Cora reproduction with run-specific split evaluation.
+- [x] Run a larger five-run, 200-epoch Cora reproduction with run-specific split evaluation.
