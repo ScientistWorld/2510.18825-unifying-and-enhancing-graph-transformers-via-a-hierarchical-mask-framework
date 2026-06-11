@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: method_runs
-notes: "Run expanded Cora suite from clean outputs: main GCN vs M3Dphormer comparison plus full vs W/O Global ablation, all 1 run and 100 epochs."
+test: false
+milestone: core_claim
+notes: "Run the stronger Cora suite with five runs and 200 epochs: main GCN vs M3Dphormer plus full vs W/O Global ablation."
