@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validated core claim: reproduced M3Dphormer beats GCN on Cora and CiteSeer accuracy and full Cora model beats no-global ablation in scoring/scores.json; split scoring has 24 train and 24 test metrics, matched methods, no nulls, no leakage/saturation."
+notes: "Made scripts/download.sh fetch required Planetoid and M3Dphormer artifacts from pinned public URLs for fresh-clone reproduction."
