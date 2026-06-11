@@ -21,6 +21,8 @@ Job `1b86433b-983` completed the core-claim suite. The one-run 100-epoch results
 
 The method beats the reproduced baseline and the matched W/O Global ablation, and is close to the paper's reported Cora result. This establishes `core_claim` on a scaled one-run Cora setting.
 
+Job `e76ddb9b-b76` completed a five-run, 200-epoch attempt, but exposed an artifact-format bug: prediction files saved only the first split's indices, so the evaluator scored all runs on split 0 instead of each run's own released split. The saved five-run scores from that job are invalid and should not be used. The artifact writer and evaluator now store and read run-specific split indices before rerunning the larger protocol.
+
 Reference Cora targets from the paper:
 
 - GCN: 0.8653 accuracy, 0.0161 standard deviation.
@@ -41,6 +43,7 @@ Reference Cora targets from the paper:
 - Job `1720c4a5-aeb` completed M3Dphormer training but failed while saving artifacts due to a stale `splits` variable name after the split-device fix; fixed to use `splits_cpu`.
 - Job `c21976de-34c` succeeded. No runtime issue remains for the default Cora method path.
 - Job `1b86433b-983` succeeded on the expanded main-plus-ablation suite. No runtime issue remains for the Cora core-claim path.
+- Job `e76ddb9b-b76` succeeded operationally, but its five-run scores were invalid because the evaluator reused split 0 test indices for all saved logits. Fixed by storing and evaluating run-specific train/valid/test indices in each NPZ artifact.
 
 ## Deviations from Paper
 

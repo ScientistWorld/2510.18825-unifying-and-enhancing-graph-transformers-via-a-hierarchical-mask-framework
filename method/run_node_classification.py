@@ -74,7 +74,7 @@ def save_artifact(
     experiment: str,
     method: str,
     labels: torch.Tensor,
-    split_idx: dict[str, torch.Tensor],
+    split_indices: dict[str, torch.Tensor] | list[dict[str, torch.Tensor]],
     logits_by_run: list[np.ndarray],
     metrics: dict[str, float],
     metadata: dict[str, object],
@@ -82,14 +82,24 @@ def save_artifact(
     out_dir = ROOT / "outputs" / experiment
     out_dir.mkdir(parents=True, exist_ok=True)
     npz_path = out_dir / f"{method}.npz"
+    if isinstance(split_indices, dict):
+        split_indices_by_run = [split_indices for _ in logits_by_run]
+    else:
+        split_indices_by_run = split_indices
+    if len(split_indices_by_run) != len(logits_by_run):
+        raise ValueError("Need one split dictionary per saved logits run")
+    first_split = split_indices_by_run[0]
     arrays = {
         "labels": labels.detach().cpu().numpy().reshape(-1),
-        "train_idx": split_idx["train"].detach().cpu().numpy(),
-        "valid_idx": split_idx["valid"].detach().cpu().numpy(),
-        "test_idx": split_idx["test"].detach().cpu().numpy(),
+        "train_idx": first_split["train"].detach().cpu().numpy(),
+        "valid_idx": first_split["valid"].detach().cpu().numpy(),
+        "test_idx": first_split["test"].detach().cpu().numpy(),
     }
-    for i, logits in enumerate(logits_by_run):
+    for i, (logits, run_split) in enumerate(zip(logits_by_run, split_indices_by_run)):
         arrays[f"logits_run_{i}"] = logits
+        arrays[f"train_idx_run_{i}"] = run_split["train"].detach().cpu().numpy()
+        arrays[f"valid_idx_run_{i}"] = run_split["valid"].detach().cpu().numpy()
+        arrays[f"test_idx_run_{i}"] = run_split["test"].detach().cpu().numpy()
     np.savez(npz_path, **arrays)
 
     summary = {
@@ -200,7 +210,7 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
             args.experiment,
             "m3dphormer_wo_global" if args.variant == "wo_global" else "m3dphormer",
             dataset.label[:n].squeeze(1),
-            splits_cpu[0],
+            splits_cpu,
             logits_by_run,
             {
                 "accuracy_mean": float(np.mean(test_scores)),
@@ -276,7 +286,7 @@ def run_gcn(args: argparse.Namespace) -> None:
         args.experiment,
         "gcn",
         labels,
-        splits[0],
+        splits,
         logits_by_run,
         {
             "accuracy_mean": float(np.mean(test_scores)),

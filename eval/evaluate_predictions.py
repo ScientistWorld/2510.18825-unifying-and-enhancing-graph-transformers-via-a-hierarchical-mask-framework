@@ -20,9 +20,12 @@ def accuracy(labels: np.ndarray, logits: np.ndarray, idx: np.ndarray) -> float:
 def evaluate_artifact(path: Path) -> dict[str, float]:
     data = np.load(path)
     labels = data["labels"].reshape(-1)
-    test_idx = data["test_idx"]
     run_keys = sorted(k for k in data.files if k.startswith("logits_run_"))
-    test_acc = [accuracy(labels, data[k], test_idx) for k in run_keys]
+    test_acc = []
+    for run_key in run_keys:
+        run_id = run_key.rsplit("_", 1)[-1]
+        test_idx = data[f"test_idx_run_{run_id}"] if f"test_idx_run_{run_id}" in data.files else data["test_idx"]
+        test_acc.append(accuracy(labels, data[run_key], test_idx))
     return {
         "accuracy": float(np.mean(test_acc)),
         "accuracy_std": float(np.std(test_acc, ddof=1)) if len(test_acc) > 1 else 0.0,

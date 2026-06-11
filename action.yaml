@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run the stronger Cora suite with five runs and 200 epochs: main GCN vs M3Dphormer plus full vs W/O Global ablation."
+notes: "Rerun the five-run, 200-epoch Cora suite after fixing artifacts/evaluator to use each run's own released split indices."

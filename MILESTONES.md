@@ -36,5 +36,10 @@
 - One-run 100-epoch ablation results: full M3Dphormer 0.8951, W/O Global 0.8922.
 - The reproduced method beats the baseline and the ablation, supporting the paper's central multi-scale masking claim on the scaled Cora setting.
 
+### [2026-06-11 22:35] - core_claim
+- Five-run, 200-epoch job completed but revealed an invalid scoring path for multi-run artifacts.
+- The evaluator reused split 0 test indices for all runs; one-run `core_claim` is unaffected, but the five-run scores were discarded.
+- Fixed artifacts to save run-specific train/valid/test indices and prepared a clean rerun of the larger protocol.
+
 ## Stop Justification
 - Not stopped. Current workspace has reached `core_claim`; a larger five-run, 200-epoch job is being submitted to strengthen the reproduction.
