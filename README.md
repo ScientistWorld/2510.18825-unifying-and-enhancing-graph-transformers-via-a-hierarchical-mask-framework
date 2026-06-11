@@ -12,6 +12,7 @@ The paper studies how graph transformers can combine multiple structural interac
 ## Key Results
 
 - On Cora, the paper reports 88.48 +/- 1.94 accuracy for M3Dphormer versus 86.53 +/- 1.61 for GCN.
+- On CiteSeer, the paper reports 77.53 +/- 1.56 accuracy for M3Dphormer versus 75.97 +/- 1.93 for GCN.
 - The paper reports consistent gains across citation, co-purchase, heterophilic, and OGB node-classification datasets.
 - Ablations indicate that local, cluster, and global interaction components each contribute to the final result.
 
@@ -64,12 +65,14 @@ The paper reports the following Cora results under its random split protocol:
 - GCN baseline: 86.53 +/- 1.61 accuracy points.
 - Proposed method: 88.48 +/- 1.94 accuracy points.
 - W/O Global ablation: 87.95 +/- 2.03 accuracy points.
+- CiteSeer GCN baseline: 75.97 +/- 1.93 accuracy points.
+- CiteSeer proposed method: 77.53 +/- 1.56 accuracy points.
 
-The reproduction stores these as decimal fractions in `scoring/reference.json`: 0.8653 for GCN, 0.8848 for the proposed method, and 0.8795 for the no-global ablation.
+The reproduction stores these as decimal fractions in `scoring/reference.json`: 0.8653 for Cora GCN, 0.8848 for the Cora proposed method, 0.8795 for the Cora no-global ablation, 0.7597 for CiteSeer GCN, and 0.7753 for the CiteSeer proposed method.
 
 ## Evaluation Protocol
 
-Use the Cora graph with the paper's released random split file. The training script writes prediction artifacts under `outputs/cora_node_classification/` for the main comparison and `outputs/cora_global_ablation/` for the ablation. The evaluator reads those artifacts, computes test accuracy from saved logits and labels, and writes `scoring/scores.json`.
+Use the Cora and CiteSeer graphs with the paper's released random split files. The training script writes prediction artifacts under `outputs/cora_node_classification/` and `outputs/citeseer_node_classification/` for main comparisons and `outputs/cora_global_ablation/` for the ablation. The evaluator reads those artifacts, computes test accuracy from saved logits and labels, and writes `scoring/scores.json`.
 
 The evaluator is method-agnostic: it does not import from `method/` and does not rerun training. Future methods should write the same artifact format so they can be scored by `scripts/evaluate.sh`.
 
@@ -130,12 +133,36 @@ The evaluator is method-agnostic: it does not import from `method/` and does not
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 8 total (5 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 00:00] - method_runs
+- Implemented and ran the paper's actual M3Dphormer algorithm through the official code path on Cora.
+- Saved reusable prediction artifacts and evaluated them with a method-agnostic evaluator.
+
+### [2026-06-11 00:00] - core_claim
+- Completed a corrected five-run, 200-epoch Cora reproduction using run-specific released splits.
+- Reproduced the qualitative core claim: M3Dphormer outperforms the GCN baseline and the matched W/O Global ablation on Cora.
+- Final scores: GCN 0.8744 accuracy, M3Dphormer 0.8765 accuracy, W/O Global 0.8742 accuracy.
+
+### [2026-06-11 22:15] - core_claim_plus
+- Added and ran CiteSeer with the paper's released split, cached hierarchical masks, and official hyperparameters.
+- Reproduced the qualitative main comparison on a second dataset: M3Dphormer 0.7690 accuracy versus reproduced GCN 0.7645 accuracy.
+- Validation passes with Cora, Cora W/O Global ablation, and CiteSeer scores present in `scoring/scores.json`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.
