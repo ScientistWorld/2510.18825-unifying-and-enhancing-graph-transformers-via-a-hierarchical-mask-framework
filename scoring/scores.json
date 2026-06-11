@@ -3,24 +3,24 @@
     "cora_node_classification": {
       "results": {
         "gcn": {
-          "accuracy": 0.8847858197932054,
-          "accuracy_std": 0.0
+          "accuracy": 0.9066469719350074,
+          "accuracy_std": 0.014298192071291037
         },
         "m3dphormer": {
-          "accuracy": 0.8951255539143279,
-          "accuracy_std": 0.0
+          "accuracy": 0.9246676514032496,
+          "accuracy_std": 0.01757071972432839
         }
       }
     },
     "cora_global_ablation": {
       "results": {
         "m3dphormer": {
-          "accuracy": 0.8951255539143279,
-          "accuracy_std": 0.0
+          "accuracy": 0.9246676514032496,
+          "accuracy_std": 0.01757071972432839
         },
         "m3dphormer_wo_global": {
-          "accuracy": 0.8921713441654358,
-          "accuracy_std": 0.0
+          "accuracy": 0.9246676514032497,
+          "accuracy_std": 0.020915512937232355
         }
       }
     }
