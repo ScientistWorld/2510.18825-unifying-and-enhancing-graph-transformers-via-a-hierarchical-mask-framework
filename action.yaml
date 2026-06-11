@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry after fixing M3Dphormer artifact split reference: clean outputs, run one 100-epoch Cora GCN baseline and one 100-epoch official M3Dphormer run, then evaluate saved logits."
+milestone: method_runs
+notes: "Run expanded Cora suite from clean outputs: main GCN vs M3Dphormer comparison plus full vs W/O Global ablation, all 1 run and 100 epochs."

@@ -11,6 +11,18 @@
           "accuracy_std": 0.0
         }
       }
+    },
+    "cora_global_ablation": {
+      "results": {
+        "m3dphormer": {
+          "accuracy": 0.8951255539143279,
+          "accuracy_std": 0.0
+        },
+        "m3dphormer_wo_global": {
+          "accuracy": 0.8921713441654358,
+          "accuracy_std": 0.0
+        }
+      }
     }
   }
 }
