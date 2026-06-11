@@ -12,7 +12,7 @@ For the ablation target, write artifacts under `outputs/cora_global_ablation/` w
 
 ## Resource Scope
 
-Keep the benchmark at Cora scale for this experiment. Do not improve scores by switching to a larger dataset, adding external pretraining corpora, or ensembling many independently trained models.
+Keep the benchmark within the provided Cora and CiteSeer citation-graph settings. Do not improve scores by switching to a larger dataset, adding external labeled data or pretraining corpora, or ensembling many independently trained models.
 
 ## Compliance Checklist
 

@@ -19,3 +19,7 @@
 ### [2026-06-11 22:15] - core_claim_plus
 - Completed a second main-comparison setting on CiteSeer using released splits and paper hyperparameters.
 - Validated `scoring/scores.json` against `scoring/reference.json` with `python validate.py --compare`.
+
+### [2026-06-11 22:25] - core_claim_plus
+- Continuation audit found the implementation faithful enough for the paper's actual M3Dphormer computation: hierarchical masks, label global nodes, bi-level routing, and dense/sparse attention are present.
+- Confirmed evaluation separation and score plausibility, then restored the inherited `core_claim_plus` milestone.

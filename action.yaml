@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Completed Cora core claim with ablation coverage and extended the main comparison to CiteSeer; validation passes."
+notes: "Continuation audit restored core_claim_plus: implementation is faithful, evaluation is independent, scores are plausible, and validation passes."

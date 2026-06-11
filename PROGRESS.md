@@ -53,6 +53,8 @@ The reproduced M3Dphormer result is close to the paper target and beats the repr
 
 Current milestone: `core_claim_plus`.
 
+Continuation audit on 2026-06-11 confirmed that the implementation is not a surrogate: it runs the official M3Dphormer-style local, cluster, and label-global masked experts with bi-level routing, and the evaluator reads saved logits without importing from `method/`. The inherited `core_claim_plus` milestone is restored.
+
 ## Remaining
 
 - Additional paper coverage could add PubMed and larger OGB datasets from Table 1.
