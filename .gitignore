@@ -29,6 +29,14 @@ checkpoints/
 # scratch by scripts/download.sh. Everything else under data/ IS tracked.
 data/downloads/
 !data/downloads/.gitkeep
+!data/splits/
+!data/splits/*.npy
+
+# Method-side fetched/generated artifacts from the official repository.
+method/M3Dphormer/models/
+method/M3Dphormer/AugEdges/
+method/M3Dphormer/AugEdges_b/
+method/M3Dphormer/results/
 
 # Container artifacts (multi-GB)
 environment/container.sif
@@ -84,6 +92,7 @@ shared/
 .envrc
 .claude/
 .codex/
+.git-shims/
 
 # Agent-generated scaffolding files
 codex/

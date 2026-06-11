@@ -17,4 +17,26 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+name="${1:-gcn}"
+
+case "$name" in
+  gcn)
+    python method/run_node_classification.py \
+      --method gcn \
+      --experiment cora_node_classification \
+      --dataset cora \
+      --lr 0.01 \
+      --wd 0.0005 \
+      --h_dim 64 \
+      --dropout 0.5 \
+      --epochs "${BASELINE_EPOCHS:-200}" \
+      --runs "${RUNS:-1}" \
+      --display_step 50
+    ;;
+  *)
+    echo "Unknown baseline: $name" >&2
+    exit 2
+    ;;
+esac
+
+bash scripts/evaluate.sh cora_node_classification

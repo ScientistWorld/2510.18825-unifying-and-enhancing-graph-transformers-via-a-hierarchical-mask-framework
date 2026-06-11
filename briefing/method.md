@@ -1,15 +1,15 @@
 # Paper's Method
 
-How the paper approaches the problem, i.e. the paper's core contributions.
-
 ## Key Contribution
 
-<!-- What is the paper's main contribution? -->
+The paper proposes M3Dphormer, a graph transformer built around a hierarchical mask framework. The central idea is to unify local, cluster-level, and global graph interactions inside one transformer-style architecture instead of treating these interaction patterns as separate model families.
 
 ## Approach
 
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
+M3Dphormer builds three interaction scopes for each graph. The local scope uses the original graph adjacency. The cluster scope partitions nodes with METIS, adds virtual cluster nodes, and masks attention so nodes interact through their cluster context. The global scope adds label-semantic virtual nodes, with each class represented by multiple global nodes connected to training nodes of that class and to other nodes through the global mask.
+
+Each layer routes information through local, cluster, and global branches with a bi-level gate. The local branch uses a GAT-style local expert, while cluster and global branches use transformer attention under their masks. The official implementation also includes dual dense/sparse attention paths selected by mask density.
 
 ## Main Claims
 
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+The primary claim is that hierarchical masked interaction improves node classification accuracy over standard GNNs and previous graph transformer variants. Secondary claims include that the framework can represent several existing graph-transformer designs, that the cluster/global components each contribute through ablations, and that the dual attention implementation improves practical efficiency.

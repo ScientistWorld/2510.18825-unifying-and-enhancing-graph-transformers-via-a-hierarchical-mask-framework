@@ -1,0 +1,17 @@
+{
+  "experiments": {
+    "cora_node_classification": {
+      "description": "Cora node classification using the paper's random split protocol; values are mean accuracy and standard deviation over five runs from Table 1.",
+      "weight": 1.0,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy_std": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "gcn": {"type": "baseline", "accuracy": 0.8653, "accuracy_std": 0.0161},
+        "m3dphormer": {"type": "proposed", "accuracy": 0.8848, "accuracy_std": 0.0194}
+      }
+    }
+  }
+}

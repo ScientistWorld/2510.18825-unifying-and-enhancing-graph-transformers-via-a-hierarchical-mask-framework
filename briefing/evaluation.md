@@ -1,15 +1,20 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The primary metric for the default reproduction is test accuracy on Cora node classification. Accuracy is the fraction of test nodes whose predicted class matches the ground-truth label; higher is better. For multi-run experiments, report mean accuracy and standard deviation across runs.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The paper reports the following Cora results under its random split protocol:
+
+- GCN baseline: 86.53 +/- 1.61 accuracy points.
+- Proposed method: 88.48 +/- 1.94 accuracy points.
+
+The reproduction stores these as decimal fractions in `scoring/reference.json`: 0.8653 for GCN and 0.8848 for the proposed method.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Use the Cora graph with the paper's released random split file. The training script writes prediction artifacts under `outputs/cora_node_classification/`. The evaluator reads those artifacts, computes test accuracy from saved logits and labels, and writes `scoring/scores.json`.
+
+The evaluator is method-agnostic: it does not import from `method/` and does not rerun training. Future methods should write the same artifact format so they can be scored by `scripts/evaluate.sh`.

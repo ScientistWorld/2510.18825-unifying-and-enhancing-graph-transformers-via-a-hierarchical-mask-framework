@@ -2,36 +2,33 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified the core method: M3Dphormer with local, cluster, and global masks plus bi-level routing.
+- Cloned the official M3Dphormer repository into `method/M3Dphormer` and removed nested git metadata.
+- Added a wrapper that runs the official method on Cora and saves reusable prediction artifacts.
+- Added a method-agnostic evaluator that reads saved logits and computes test accuracy without importing from `method/`.
+- Added environment setup and download scripts for Cora raw files and official released split/mask artifacts.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The first submitted job will smoke-test one-run Cora training for the GCN baseline and M3Dphormer, then write `scoring/scores.json`.
+
+Reference Cora targets from the paper:
+
+- GCN: 0.8653 accuracy, 0.0161 standard deviation.
+- M3Dphormer: 0.8848 accuracy, 0.0194 standard deviation.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first GPU smoke test and inspect `scoring/scores.json`.
+- If the method runs successfully, increase run count and epochs toward the paper's Cora protocol.
+- Add constraint-side scoring before claiming `core_claim`, likely through an ablation or resource-sensitive target from the paper.
+- Document final experiments in `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Local Python does not have the required graph-learning dependencies, so method execution must happen inside the scheduled container.
+- The default first job uses fewer runs and epochs than the full paper protocol to validate the container and artifact pipeline before spending more GPU budget.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- First smoke test scale: the paper reports five runs of 200 epochs; the initial job uses one run and 100 epochs for both baseline and method. This is a scale reduction for validation only, not a change to the algorithm.

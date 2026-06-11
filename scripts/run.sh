@@ -13,8 +13,11 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python - <<'PY'
+from pathlib import Path
+required = Path("/home/user/data/downloads/datasets/Planetoid/Cora/raw/ind.cora.x")
+if not required.exists():
+    raise SystemExit(f"Missing offline dataset file: {required}. Run scripts/download.sh before submitting.")
+PY
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+RUNS=1 BASELINE_EPOCHS=100 EPOCHS=100 bash scripts/reproduce.sh
