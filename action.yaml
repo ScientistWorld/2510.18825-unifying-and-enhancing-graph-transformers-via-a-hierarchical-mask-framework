@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed; cleaned scoring/docs to match completed core_claim_plus artifacts."
+notes: "Final verification passed; method-agnostic docs, scoring, evaluator wiring, and download URLs are ready for gym use."

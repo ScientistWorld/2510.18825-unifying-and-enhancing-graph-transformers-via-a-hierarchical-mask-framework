@@ -27,3 +27,7 @@
 ### [2026-06-11 22:44] - core_claim_plus
 - Final verification kept the milestone at `core_claim_plus` based on completed Cora, Cora ablation, and CiteSeer results.
 - Removed an unscored pending PubMed target from the public scoring contract and confirmed the remaining benchmark surface matches completed artifacts.
+
+### [2026-06-11 22:55] - core_claim_plus
+- Final quality check confirmed problem/solution separation, artifact-based evaluation, train/test evaluator wiring, scoring contracts, and verified download URLs.
+- Removed generated scheduler and trajectory artifacts from the git index; the remaining root metadata device files are system-level and outside the research gym path.
