@@ -9,9 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: about 1 GB. Most of this is the official
-# upstream repository artifacts; the Cora raw files are under 1 MB.
-# Estimated disk usage after extraction: about 1 GB.
+# Estimated total download size: about 10 MB. The Planetoid raw files are
+# small; the largest files are the official M3Dphormer augmentation caches.
 #
 # You do not need to run this script during reproduction — it exists
 # for future portability. Write it to download to workspace-local
@@ -39,23 +38,35 @@ download_planetoid() {
 download_planetoid cora Cora
 download_planetoid citeseer CiteSeer
 
-# Optional official artifacts: cached METIS masks, random splits, and released
-# checkpoints. This is intentionally idempotent and uses the verified upstream
-# repository cited by the paper.
-if [ ! -e data/downloads/M3Dphormer-upstream ]; then
-  git clone https://github.com/null-xyj/M3Dphormer.git data/downloads/M3Dphormer-upstream
-fi
+upstream_commit="0a3acaa5f4927d21d17ee8ab46ecfc4b209e0606"
+upstream_base="https://raw.githubusercontent.com/null-xyj/M3Dphormer/${upstream_commit}"
+
+download_upstream_file() {
+  local rel="$1"
+  local out="data/downloads/M3Dphormer-official/${rel}"
+  mkdir -p "$(dirname "$out")"
+  [ -s "$out" ] || curl -L --fail "${upstream_base}/${rel}" -o "$out"
+}
+
+install_upstream_file() {
+  local rel="$1"
+  local out="$2"
+  local cached="data/downloads/M3Dphormer-official/${rel}"
+  download_upstream_file "$rel"
+  mkdir -p "$(dirname "$out")"
+  [ -s "$out" ] || cp "$cached" "$out"
+}
 
 # The compute nodes have no internet, and the official code expects the
 # released random splits and METIS-augmented masks under method/M3Dphormer.
 mkdir -p method/M3Dphormer/splits method/M3Dphormer/AugEdges method/M3Dphormer/AugEdges_b
-cp --update=none data/downloads/M3Dphormer-upstream/splits/cora-split.npy method/M3Dphormer/splits/cora-split.npy
-cp --update=none data/downloads/M3Dphormer-upstream/AugEdges/cora_128_1.pt method/M3Dphormer/AugEdges/cora_128_1.pt
-cp --update=none data/downloads/M3Dphormer-upstream/AugEdges_b/cora_128_1.pt method/M3Dphormer/AugEdges_b/cora_128_1.pt
-cp --update=none data/downloads/M3Dphormer-upstream/splits/citeseer-split.npy method/M3Dphormer/splits/citeseer-split.npy
-cp --update=none data/downloads/M3Dphormer-upstream/AugEdges/citeseer_192_1.pt method/M3Dphormer/AugEdges/citeseer_192_1.pt
-cp --update=none data/downloads/M3Dphormer-upstream/AugEdges_b/citeseer_192_1.pt method/M3Dphormer/AugEdges_b/citeseer_192_1.pt
+install_upstream_file splits/cora-split.npy method/M3Dphormer/splits/cora-split.npy
+install_upstream_file AugEdges/cora_128_1.pt method/M3Dphormer/AugEdges/cora_128_1.pt
+install_upstream_file AugEdges_b/cora_128_1.pt method/M3Dphormer/AugEdges_b/cora_128_1.pt
+install_upstream_file splits/citeseer-split.npy method/M3Dphormer/splits/citeseer-split.npy
+install_upstream_file AugEdges/citeseer_192_1.pt method/M3Dphormer/AugEdges/citeseer_192_1.pt
+install_upstream_file AugEdges_b/citeseer_192_1.pt method/M3Dphormer/AugEdges_b/citeseer_192_1.pt
 
 mkdir -p data/splits
-cp --update=none data/downloads/M3Dphormer-upstream/splits/cora-split.npy data/splits/cora-split.npy
-cp --update=none data/downloads/M3Dphormer-upstream/splits/citeseer-split.npy data/splits/citeseer-split.npy
+install_upstream_file splits/cora-split.npy data/splits/cora-split.npy
+install_upstream_file splits/citeseer-split.npy data/splits/citeseer-split.npy
