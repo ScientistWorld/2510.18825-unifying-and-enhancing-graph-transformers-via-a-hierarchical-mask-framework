@@ -9,4 +9,5 @@
 - [x] Add method-agnostic evaluator.
 - [x] Complete first scheduled method run.
 - [x] Compare reproduced scores with paper targets.
-- [ ] Add constraint/ablation scoring before claiming `core_claim`.
+- [x] Add constraint/ablation scoring before claiming `core_claim`.
+- [ ] Run a larger five-run, 200-epoch Cora reproduction.

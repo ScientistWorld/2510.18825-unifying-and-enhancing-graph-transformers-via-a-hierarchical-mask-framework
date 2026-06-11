@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -30,5 +30,11 @@
 - One-run reproduced accuracy: GCN 0.8848, M3Dphormer 0.8951.
 - Added a Cora W/O Global ablation target before attempting `core_claim`.
 
+### [2026-06-11 22:15] - core_claim
+- Expanded scheduled job completed the main Cora comparison and the W/O Global ablation.
+- One-run 100-epoch Cora results: GCN 0.8848, M3Dphormer 0.8951.
+- One-run 100-epoch ablation results: full M3Dphormer 0.8951, W/O Global 0.8922.
+- The reproduced method beats the baseline and the ablation, supporting the paper's central multi-scale masking claim on the scaled Cora setting.
+
 ## Stop Justification
-- Not stopped. Current workspace is ready for an initial scheduled run.
+- Not stopped. Current workspace has reached `core_claim`; a larger five-run, 200-epoch job is being submitted to strengthen the reproduction.

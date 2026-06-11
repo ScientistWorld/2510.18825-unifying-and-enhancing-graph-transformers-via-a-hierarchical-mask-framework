@@ -23,5 +23,9 @@ PY
 rm -rf outputs/cora_node_classification outputs/cora_global_ablation
 rm -f scoring/scores.json
 
-RUNS=1 BASELINE_EPOCHS=100 EPOCHS=100 bash scripts/reproduce.sh
-RUNS=1 EPOCHS=100 bash scripts/ablation.sh
+RUNS="${RUNS:-5}"
+EPOCHS="${EPOCHS:-200}"
+BASELINE_EPOCHS="${BASELINE_EPOCHS:-200}"
+
+RUNS="$RUNS" BASELINE_EPOCHS="$BASELINE_EPOCHS" EPOCHS="$EPOCHS" bash scripts/reproduce.sh
+RUNS="$RUNS" EPOCHS="$EPOCHS" bash scripts/ablation.sh

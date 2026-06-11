@@ -9,15 +9,17 @@
 - Added environment setup and download scripts for Cora raw files and official released split/mask artifacts.
 - First scheduled job built the environment and completed the one-run Cora GCN baseline before the evaluator crashed.
 - Fourth scheduled job completed the one-run Cora M3Dphormer run end-to-end and wrote reusable prediction artifacts and scores.
+- Expanded scheduled job completed both the main Cora comparison and the W/O Global ablation from clean outputs.
 
 ## Results
 
-Job `c21976de-34c` completed the initial method run. The one-run 100-epoch smoke-test results were:
+Job `1b86433b-983` completed the core-claim suite. The one-run 100-epoch results were:
 
 - GCN: 0.8848 accuracy.
 - M3Dphormer: 0.8951 accuracy.
+- M3Dphormer W/O Global: 0.8922 accuracy.
 
-The method beats the reproduced baseline and is close to the paper's reported Cora result. This establishes `method_runs`; `core_claim` still needs the added ablation/constraint-side scoring.
+The method beats the reproduced baseline and the matched W/O Global ablation, and is close to the paper's reported Cora result. This establishes `core_claim` on a scaled one-run Cora setting.
 
 Reference Cora targets from the paper:
 
@@ -26,10 +28,9 @@ Reference Cora targets from the paper:
 
 ## Remaining
 
-- Run the Cora W/O Global ablation and inspect the merged `scoring/scores.json`.
-- If the ablation supports the expected degradation, claim `core_claim`.
-- Increase run count and epochs toward the paper's Cora protocol if budget allows.
-- Document final experiments in `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md`.
+- Increase run count and epochs toward the paper's five-run, 200-epoch Cora protocol.
+- If the larger job succeeds, update `scoring/scores.json` with nonzero run-to-run standard deviations.
+- Additional paper coverage could add more Cora ablations or additional datasets from Table 1.
 
 ## Issues
 
@@ -39,7 +40,8 @@ Reference Cora targets from the paper:
 - Job `3045d354-27f` reached M3Dphormer global-mask construction but failed because GPU split indices were passed into the official CPU global-mask preprocessing; fixed by keeping CPU split copies for mask construction and moving indices to GPU afterward.
 - Job `1720c4a5-aeb` completed M3Dphormer training but failed while saving artifacts due to a stale `splits` variable name after the split-device fix; fixed to use `splits_cpu`.
 - Job `c21976de-34c` succeeded. No runtime issue remains for the default Cora method path.
+- Job `1b86433b-983` succeeded on the expanded main-plus-ablation suite. No runtime issue remains for the Cora core-claim path.
 
 ## Deviations from Paper
 
-- First smoke test scale: the paper reports five runs of 200 epochs; the initial job uses one run and 100 epochs for both baseline and method. This is a scale reduction for validation only, not a change to the algorithm.
+- Current core-claim scale: the paper reports five runs of 200 epochs; the completed core-claim job used one run and 100 epochs for both baseline and method. This is a scale reduction for validation only, not a change to the algorithm. A five-run, 200-epoch job is being submitted next.
