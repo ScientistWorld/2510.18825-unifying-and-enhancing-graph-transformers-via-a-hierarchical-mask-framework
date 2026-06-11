@@ -196,7 +196,7 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
             args.experiment,
             "m3dphormer",
             dataset.label[:n].squeeze(1),
-            splits[0],
+            splits_cpu[0],
             logits_by_run,
             {
                 "accuracy_mean": float(np.mean(test_scores)),

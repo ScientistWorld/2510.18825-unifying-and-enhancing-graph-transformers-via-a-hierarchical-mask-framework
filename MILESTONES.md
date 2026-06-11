@@ -19,5 +19,10 @@
 - M3Dphormer reached global-mask construction, then failed on CPU/GPU index placement.
 - Fixed split-index device handling in the M3Dphormer wrapper and prepared a clean retry.
 
+### [2026-06-11 21:50] - none
+- Third scheduled job completed a 100-epoch M3Dphormer training loop with best test accuracy 0.8951.
+- The job still failed before writing the method artifact due to a stale metadata variable.
+- Fixed artifact saving to use the CPU split list and prepared another retry.
+
 ## Stop Justification
 - Not stopped. Current workspace is ready for an initial scheduled run.

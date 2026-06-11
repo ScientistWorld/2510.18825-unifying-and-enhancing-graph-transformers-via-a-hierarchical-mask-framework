@@ -11,7 +11,7 @@
 
 ## Results
 
-The first two compute jobs completed the one-run Cora GCN baseline but exited before M3Dphormer training completed. The latest partial GCN score was 0.8848 accuracy from one run. No method artifact has been produced yet.
+The first three compute jobs completed the one-run Cora GCN baseline. Job `1720c4a5-aeb` also completed a 100-epoch M3Dphormer training loop with best observed test accuracy 0.8951, but failed during artifact saving before writing the method output. The latest partial GCN score was 0.8848 accuracy from one run.
 
 Reference Cora targets from the paper:
 
@@ -31,6 +31,7 @@ Reference Cora targets from the paper:
 - The default first job uses fewer runs and epochs than the full paper protocol to validate the container and artifact pipeline before spending more GPU budget.
 - Job `f8c0dcf9-7aa` failed in `eval/evaluate_predictions.py` with `NameError: name 'json' is not defined`; fixed in the next turn.
 - Job `3045d354-27f` reached M3Dphormer global-mask construction but failed because GPU split indices were passed into the official CPU global-mask preprocessing; fixed by keeping CPU split copies for mask construction and moving indices to GPU afterward.
+- Job `1720c4a5-aeb` completed M3Dphormer training but failed while saving artifacts due to a stale `splits` variable name after the split-device fix; fixed to use `splits_cpu`.
 
 ## Deviations from Paper
 
