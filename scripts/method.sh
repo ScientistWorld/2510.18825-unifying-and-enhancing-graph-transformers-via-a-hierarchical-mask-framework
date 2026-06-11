@@ -10,10 +10,14 @@ set -e
 
 cd /home/user
 
+experiment="${EXPERIMENT:-cora_node_classification}"
+variant="${VARIANT:-full}"
+
 python method/run_node_classification.py \
   --method m3dphormer \
-  --experiment cora_node_classification \
+  --experiment "$experiment" \
   --dataset cora \
+  --variant "$variant" \
   --lr 0.001 \
   --wd 0.0001 \
   --h_dim 128 \
@@ -31,4 +35,4 @@ python method/run_node_classification.py \
   --display_step 50 \
   --split random
 
-bash scripts/evaluate.sh cora_node_classification
+bash scripts/evaluate.sh "$experiment"

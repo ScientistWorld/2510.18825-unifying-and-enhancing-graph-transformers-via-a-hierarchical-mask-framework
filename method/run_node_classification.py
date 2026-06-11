@@ -140,6 +140,9 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
         # global virtual nodes. Cached AugEdges files are used when present.
         augment_graph(args, dataset)
         model = parse_model(args, n, c, d, c * args.global_nodes_per_class, device)
+        if args.variant == "wo_global":
+            for layer in model.layers:
+                layer.attn_moe.disable_global = True
         criterion = nn.NLLLoss()
         logits_by_run: list[np.ndarray] = []
         test_scores: list[float] = []
@@ -167,7 +170,8 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
                 loss_nodes, loss_global = model.cls_loss(
                     logits, dataset.label, dataset.label_global, split_idx["train"], criterion
                 )
-                (loss_nodes + loss_global).backward()
+                loss = loss_nodes if args.variant == "wo_global" else loss_nodes + loss_global
+                loss.backward()
                 optimizer.step()
 
                 model.eval()
@@ -194,7 +198,7 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
         params = sum(p.numel() for p in model.parameters())
         save_artifact(
             args.experiment,
-            "m3dphormer",
+            "m3dphormer_wo_global" if args.variant == "wo_global" else "m3dphormer",
             dataset.label[:n].squeeze(1),
             splits_cpu[0],
             logits_by_run,
@@ -208,6 +212,7 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
                 "epochs": args.epochs,
                 "runs": args.runs,
                 "num_clusters": args.num_clusters,
+                "variant": args.variant,
                 "implements": "M3Dphormer local/cluster/global masks with bi-level routing and dual attention",
             },
         )
@@ -304,6 +309,7 @@ def main() -> None:
     parser.add_argument("--local_type", default="GAT")
     parser.add_argument("--num_clusters", type=int, default=128)
     parser.add_argument("--global_nodes_per_class", type=int, default=1)
+    parser.add_argument("--variant", choices=["full", "wo_global"], default="full")
     parser.add_argument("--learn_global", action="store_true")
     parser.add_argument("--use_cache", action="store_true")
     parser.add_argument("--use_res", action="store_true")

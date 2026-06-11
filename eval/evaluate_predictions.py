@@ -37,13 +37,17 @@ def main() -> None:
     args = parser.parse_args()
 
     exp_dir = ROOT / args.outputs_dir / args.experiment
-    scores = {"experiments": {args.experiment: {"results": {}}}}
+    out_path = ROOT / args.scores
+    if out_path.exists():
+        scores = json.loads(out_path.read_text())
+    else:
+        scores = {"experiments": {}}
+    scores.setdefault("experiments", {})[args.experiment] = {"results": {}}
     for npz_path in sorted(exp_dir.glob("*.npz")):
         method = npz_path.stem
         metrics = evaluate_artifact(npz_path)
         scores["experiments"][args.experiment]["results"][method] = metrics
 
-    out_path = ROOT / args.scores
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))

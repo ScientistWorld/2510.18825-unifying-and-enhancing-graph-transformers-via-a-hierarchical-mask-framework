@@ -8,10 +8,16 @@
 - Added a method-agnostic evaluator that reads saved logits and computes test accuracy without importing from `method/`.
 - Added environment setup and download scripts for Cora raw files and official released split/mask artifacts.
 - First scheduled job built the environment and completed the one-run Cora GCN baseline before the evaluator crashed.
+- Fourth scheduled job completed the one-run Cora M3Dphormer run end-to-end and wrote reusable prediction artifacts and scores.
 
 ## Results
 
-The first three compute jobs completed the one-run Cora GCN baseline. Job `1720c4a5-aeb` also completed a 100-epoch M3Dphormer training loop with best observed test accuracy 0.8951, but failed during artifact saving before writing the method output. The latest partial GCN score was 0.8848 accuracy from one run.
+Job `c21976de-34c` completed the initial method run. The one-run 100-epoch smoke-test results were:
+
+- GCN: 0.8848 accuracy.
+- M3Dphormer: 0.8951 accuracy.
+
+The method beats the reproduced baseline and is close to the paper's reported Cora result. This establishes `method_runs`; `core_claim` still needs the added ablation/constraint-side scoring.
 
 Reference Cora targets from the paper:
 
@@ -20,9 +26,9 @@ Reference Cora targets from the paper:
 
 ## Remaining
 
-- Run the first GPU smoke test and inspect `scoring/scores.json`.
-- If the method runs successfully, increase run count and epochs toward the paper's Cora protocol.
-- Add constraint-side scoring before claiming `core_claim`, likely through an ablation or resource-sensitive target from the paper.
+- Run the Cora W/O Global ablation and inspect the merged `scoring/scores.json`.
+- If the ablation supports the expected degradation, claim `core_claim`.
+- Increase run count and epochs toward the paper's Cora protocol if budget allows.
 - Document final experiments in `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md`.
 
 ## Issues
@@ -32,6 +38,7 @@ Reference Cora targets from the paper:
 - Job `f8c0dcf9-7aa` failed in `eval/evaluate_predictions.py` with `NameError: name 'json' is not defined`; fixed in the next turn.
 - Job `3045d354-27f` reached M3Dphormer global-mask construction but failed because GPU split indices were passed into the official CPU global-mask preprocessing; fixed by keeping CPU split copies for mask construction and moving indices to GPU afterward.
 - Job `1720c4a5-aeb` completed M3Dphormer training but failed while saving artifacts due to a stale `splits` variable name after the split-device fix; fixed to use `splits_cpu`.
+- Job `c21976de-34c` succeeded. No runtime issue remains for the default Cora method path.
 
 ## Deviations from Paper
 

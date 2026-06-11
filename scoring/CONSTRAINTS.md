@@ -8,6 +8,8 @@ Use the provided Cora graph and the released split file at `data/splits/cora-spl
 
 Write prediction artifacts in the existing `outputs/cora_node_classification/*.npz` format and score them with `scripts/evaluate.sh`. Do not modify `eval/` to special-case a method. The evaluator must remain method-agnostic and must read saved outputs rather than rerunning a method.
 
+For the ablation target, write artifacts under `outputs/cora_global_ablation/` with the same `.npz` format. The full and ablated systems must use the same Cora split and training budget so the comparison isolates the ablated interaction source.
+
 ## Resource Scope
 
 Keep the benchmark at Cora scale for this experiment. Do not improve scores by switching to a larger dataset, adding external pretraining corpora, or ensembling many independently trained models.
@@ -17,5 +19,6 @@ Keep the benchmark at Cora scale for this experiment. Do not improve scores by s
 - [ ] Uses `data/splits/cora-split.npy` for train/validation/test nodes.
 - [ ] Does not use test labels during training or model selection.
 - [ ] Scores are produced by `scripts/evaluate.sh`.
+- [ ] Ablation artifacts use the same split and training budget as the full method.
 - [ ] `eval/` does not import from `method/`.
 - [ ] No external labeled data or ensemble scaling is used for this experiment.

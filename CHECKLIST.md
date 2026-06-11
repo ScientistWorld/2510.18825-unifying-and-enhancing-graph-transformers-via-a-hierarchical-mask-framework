@@ -7,6 +7,6 @@
 - [x] Add portable download script for Cora and official artifacts.
 - [x] Add method wrapper that writes prediction artifacts.
 - [x] Add method-agnostic evaluator.
-- [ ] Complete first scheduled method run.
-- [ ] Compare reproduced scores with paper targets.
+- [x] Complete first scheduled method run.
+- [x] Compare reproduced scores with paper targets.
 - [ ] Add constraint/ablation scoring before claiming `core_claim`.

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -23,6 +23,12 @@
 - Third scheduled job completed a 100-epoch M3Dphormer training loop with best test accuracy 0.8951.
 - The job still failed before writing the method artifact due to a stale metadata variable.
 - Fixed artifact saving to use the CPU split list and prepared another retry.
+
+### [2026-06-11 22:00] - method_runs
+- Fourth scheduled job completed the GCN baseline and official M3Dphormer on Cora.
+- M3Dphormer wrote prediction artifacts and `scoring/scores.json`.
+- One-run reproduced accuracy: GCN 0.8848, M3Dphormer 0.8951.
+- Added a Cora W/O Global ablation target before attempting `core_claim`.
 
 ## Stop Justification
 - Not stopped. Current workspace is ready for an initial scheduled run.

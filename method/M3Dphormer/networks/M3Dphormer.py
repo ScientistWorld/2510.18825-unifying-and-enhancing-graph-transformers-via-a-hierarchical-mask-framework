@@ -61,6 +61,7 @@ class BiAttentionMoeLayer(nn.Module):
         zeros_(self.alpha)
 
     def forward(self, inputs, edge_masks, need_weights=False):
+        disable_global = getattr(self, "disable_global", False)
         
         num_ori_nodes = edge_masks[0][0].max() + 1
         num_cluster = edge_masks[1][0].max() + 1 - num_ori_nodes
@@ -77,12 +78,18 @@ class BiAttentionMoeLayer(nn.Module):
         
         weights[num_ori_nodes:num_ori_nodes+num_cluster, 0] = 1.
         weights[num_ori_nodes+num_cluster:, 1] = 1.
+        if disable_global:
+            weights[:num_ori_nodes, 0] = 1.
+            weights[:num_ori_nodes, 1] = 0.
+            weights[num_ori_nodes+num_cluster:, 1] = 0.
         
         alpha = torch.zeros(inputs.size(0), device=inputs.device).unsqueeze(-1)
         alpha[:num_ori_nodes] = F.sigmoid((inputs[:num_ori_nodes] * self.alpha).sum(dim=-1, keepdim=True)) # [N, 1]
         
         results *= alpha
         for i, expert in enumerate(self.router_experts):
+            if disable_global and i == 1:
+                continue
             out, _ = expert(inputs, edge_masks[i+1], need_weights)
             results += (1. - alpha) * weights[:,i].unsqueeze(-1) * out
         
