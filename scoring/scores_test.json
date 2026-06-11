@@ -37,7 +37,7 @@
         }
       }
     },
-    "cora_global_ablation": {
+    "cora_matched_ablation": {
       "results": {
         "m3dphormer": {
           "accuracy": 0.8699441297841872,

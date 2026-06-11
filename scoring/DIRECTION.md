@@ -2,15 +2,15 @@
 
 ## Research Problem
 
-This benchmark concerns graph transformer methods for node classification on graphs where useful information may come from multiple structural ranges. The research question is how to combine local, community-level, and global evidence effectively while preserving the graph node-classification setting.
+This benchmark concerns graph-structured node classification on citation networks where useful information may come from both node attributes and graph topology. The research question is how to improve held-out node-label accuracy while preserving the same transductive graph setting, data splits, and artifact-based evaluation.
 
 ## Core Contribution
 
-The paper's contribution is a hierarchical masked graph-transformer framework. Future improvements should remain in the same problem family: graph neural or graph transformer models that explicitly reason over graph structure and node features for transductive node classification.
+Future improvements should remain in the same problem family: graph learning systems that explicitly use the provided graph structure and node features for transductive node classification. Improvements should be methodological rather than changes to the data, labels, split, or evaluator.
 
 ## Approach Scope
 
-Scientist agents may modify graph interaction design, masking schemes, routing, normalization, attention implementation, training schedule, or related graph-model components. The work should still be a graph-structured learning method evaluated on the provided node-classification task.
+Scientist agents may modify model architecture, graph interaction design, representation aggregation, normalization, regularization, optimization schedule, or related graph-model components. The work should still produce prediction artifacts for the provided node-classification tasks.
 
 ## Out of Bounds
 

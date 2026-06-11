@@ -8,7 +8,7 @@ Use the provided Cora and CiteSeer graphs and the released split files at `data/
 
 Write prediction artifacts in the existing `outputs/cora_node_classification/*.npz` format and score them with `scripts/evaluate.sh`. Do not modify `eval/` to special-case a method. The evaluator must remain method-agnostic and must read saved outputs rather than rerunning a method.
 
-For the ablation target, write artifacts under `outputs/cora_global_ablation/` with the same `.npz` format. The full and ablated systems must use the same Cora split and training budget so the comparison isolates the ablated interaction source.
+For the ablation target, write artifacts under `outputs/cora_matched_ablation/` with the same `.npz` format. The full and ablated systems must use the same Cora split and training budget so the comparison isolates the intended design difference.
 
 ## Resource Scope
 

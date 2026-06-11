@@ -1,11 +1,11 @@
 #!/bin/bash
-# Run the Cora W/O Global ablation from Table 3.
+# Run the Cora matched ablation from Table 3.
 
 set -e
 
 cd /home/user
 
-experiment="${EXPERIMENT:-cora_global_ablation}"
+experiment="${EXPERIMENT:-cora_matched_ablation}"
 
 EXPERIMENT="$experiment" VARIANT=full RUNS="${RUNS:-1}" EPOCHS="${EPOCHS:-200}" bash scripts/method.sh
 EXPERIMENT="$experiment" VARIANT=wo_global RUNS="${RUNS:-1}" EPOCHS="${EPOCHS:-200}" bash scripts/method.sh

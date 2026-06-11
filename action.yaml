@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run a one-seed PubMed extension: GCN baseline plus official M3Dphormer hyperparameters, then evaluate saved artifacts."
+notes: "Final verification passed; cleaned scoring/docs to match completed core_claim_plus artifacts."

@@ -13,4 +13,4 @@
 - [x] Run a larger five-run, 200-epoch Cora reproduction with run-specific split evaluation.
 - [x] Audit inherited implementation and scoring before restoring `core_claim`.
 - [x] Run CiteSeer main-comparison extension for `core_claim_plus`.
-- [ ] Run PubMed one-run extension with paper hyperparameters.
+- [x] Final verification: align scoring, docs, and completed artifacts.

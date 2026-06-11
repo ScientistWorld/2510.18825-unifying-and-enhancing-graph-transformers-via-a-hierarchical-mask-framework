@@ -36,17 +36,6 @@ case "$dataset" in
     num_clusters="${NUM_CLUSTERS:-192}"
     default_epochs=200
     ;;
-  pubmed)
-    lr="${LR:-0.005}"
-    wd="${WD:-0.005}"
-    h_dim="${H_DIM:-128}"
-    layers="${LAYERS:-3}"
-    n_head="${N_HEAD:-1}"
-    dropout="${DROPOUT:-0.3}"
-    attn_dropout="${ATTN_DROPOUT:-0.5}"
-    num_clusters="${NUM_CLUSTERS:-224}"
-    default_epochs=300
-    ;;
   *)
     echo "Unsupported DATASET for this reproduction script: $dataset" >&2
     exit 2

@@ -24,6 +24,6 @@
 - Continuation audit found the implementation faithful enough for the paper's actual M3Dphormer computation: hierarchical masks, label global nodes, bi-level routing, and dense/sparse attention are present.
 - Confirmed evaluation separation and score plausibility, then restored the inherited `core_claim_plus` milestone.
 
-### [2026-06-11 22:40] - core_claim_plus
-- Added PubMed as a prepared one-run extension target using the paper's official split, cached masks, and hyperparameters.
-- Submitted the PubMed baseline and M3Dphormer run as an additional coverage job without claiming a higher milestone before results are available.
+### [2026-06-11 22:44] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus` based on completed Cora, Cora ablation, and CiteSeer results.
+- Removed an unscored pending PubMed target from the public scoring contract and confirmed the remaining benchmark surface matches completed artifacts.

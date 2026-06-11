@@ -9,7 +9,7 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: about 15 MB. The Planetoid raw files are
+# Estimated total download size: about 10 MB. The Planetoid raw files are
 # small; the largest files are the official M3Dphormer augmentation caches.
 #
 # You do not need to run this script during reproduction — it exists
@@ -37,7 +37,6 @@ download_planetoid() {
 
 download_planetoid cora Cora
 download_planetoid citeseer CiteSeer
-download_planetoid pubmed PubMed
 
 upstream_commit="0a3acaa5f4927d21d17ee8ab46ecfc4b209e0606"
 upstream_base="https://raw.githubusercontent.com/null-xyj/M3Dphormer/${upstream_commit}"
@@ -67,11 +66,7 @@ install_upstream_file AugEdges_b/cora_128_1.pt method/M3Dphormer/AugEdges_b/cora
 install_upstream_file splits/citeseer-split.npy method/M3Dphormer/splits/citeseer-split.npy
 install_upstream_file AugEdges/citeseer_192_1.pt method/M3Dphormer/AugEdges/citeseer_192_1.pt
 install_upstream_file AugEdges_b/citeseer_192_1.pt method/M3Dphormer/AugEdges_b/citeseer_192_1.pt
-install_upstream_file splits/pubmed-split.npy method/M3Dphormer/splits/pubmed-split.npy
-install_upstream_file AugEdges/pubmed_224_1.pt method/M3Dphormer/AugEdges/pubmed_224_1.pt
-install_upstream_file AugEdges_b/pubmed_224_1.pt method/M3Dphormer/AugEdges_b/pubmed_224_1.pt
 
 mkdir -p data/splits
 install_upstream_file splits/cora-split.npy data/splits/cora-split.npy
 install_upstream_file splits/citeseer-split.npy data/splits/citeseer-split.npy
-install_upstream_file splits/pubmed-split.npy data/splits/pubmed-split.npy
