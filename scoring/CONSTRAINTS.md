@@ -2,7 +2,7 @@
 
 ## Data
 
-Use the provided Cora graph and the released split file at `data/splits/cora-split.npy`. Do not replace the split, add external labeled nodes, or train on the test labels. The benchmark is meant to compare methods under the same transductive node-classification setting.
+Use the provided Cora and CiteSeer graphs and the released split files at `data/splits/cora-split.npy` and `data/splits/citeseer-split.npy`. Do not replace the split, add external labeled nodes, or train on the test labels. The benchmark is meant to compare methods under the same transductive node-classification setting.
 
 ## Evaluation
 
@@ -17,6 +17,7 @@ Keep the benchmark at Cora scale for this experiment. Do not improve scores by s
 ## Compliance Checklist
 
 - [ ] Uses `data/splits/cora-split.npy` for train/validation/test nodes.
+- [ ] Uses `data/splits/citeseer-split.npy` for CiteSeer train/validation/test nodes.
 - [ ] Does not use test labels during training or model selection.
 - [ ] Scores are produced by `scripts/evaluate.sh`.
 - [ ] Ablation artifacts use the same split and training budget as the full method.

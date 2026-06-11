@@ -37,6 +37,7 @@ download_planetoid() {
 }
 
 download_planetoid cora Cora
+download_planetoid citeseer CiteSeer
 
 # Optional official artifacts: cached METIS masks, random splits, and released
 # checkpoints. This is intentionally idempotent and uses the verified upstream
@@ -51,3 +52,10 @@ mkdir -p method/M3Dphormer/splits method/M3Dphormer/AugEdges method/M3Dphormer/A
 cp --update=none data/downloads/M3Dphormer-upstream/splits/cora-split.npy method/M3Dphormer/splits/cora-split.npy
 cp --update=none data/downloads/M3Dphormer-upstream/AugEdges/cora_128_1.pt method/M3Dphormer/AugEdges/cora_128_1.pt
 cp --update=none data/downloads/M3Dphormer-upstream/AugEdges_b/cora_128_1.pt method/M3Dphormer/AugEdges_b/cora_128_1.pt
+cp --update=none data/downloads/M3Dphormer-upstream/splits/citeseer-split.npy method/M3Dphormer/splits/citeseer-split.npy
+cp --update=none data/downloads/M3Dphormer-upstream/AugEdges/citeseer_192_1.pt method/M3Dphormer/AugEdges/citeseer_192_1.pt
+cp --update=none data/downloads/M3Dphormer-upstream/AugEdges_b/citeseer_192_1.pt method/M3Dphormer/AugEdges_b/citeseer_192_1.pt
+
+mkdir -p data/splits
+cp --update=none data/downloads/M3Dphormer-upstream/splits/cora-split.npy data/splits/cora-split.npy
+cp --update=none data/downloads/M3Dphormer-upstream/splits/citeseer-split.npy data/splits/citeseer-split.npy

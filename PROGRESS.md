@@ -11,6 +11,8 @@
 - Fourth scheduled job completed the one-run Cora M3Dphormer run end-to-end and wrote reusable prediction artifacts and scores.
 - Expanded scheduled job completed both the main Cora comparison and the W/O Global ablation from clean outputs.
 - Corrected five-run, 200-epoch scheduled job completed with run-specific split evaluation.
+- Continuation audit verified that the existing Cora reproduction uses the official M3Dphormer computation rather than a surrogate, and that the evaluator reads saved artifacts without importing from `method/`.
+- Added a CiteSeer main-comparison target using the paper's released split, cached mask artifacts, and official CiteSeer hyperparameters. A compute job is pending to determine whether this reaches `core_claim_plus`.
 
 ## Results
 
@@ -39,7 +41,8 @@ Reference Cora targets from the paper:
 
 ## Remaining
 
-- Additional paper coverage could add CiteSeer/PubMed and larger OGB datasets from Table 1.
+- Run the new CiteSeer main-comparison job and inspect whether M3Dphormer beats the reproduced GCN baseline.
+- Additional paper coverage could add PubMed and larger OGB datasets from Table 1.
 - Additional ablations from Table 3 could be implemented with the same artifact/evaluator contract.
 
 ## Issues

@@ -18,13 +18,15 @@ set -e
 cd /home/user
 
 name="${1:-gcn}"
+dataset="${DATASET:-cora}"
+experiment="${EXPERIMENT:-${dataset}_node_classification}"
 
 case "$name" in
   gcn)
     python method/run_node_classification.py \
       --method gcn \
-      --experiment cora_node_classification \
-      --dataset cora \
+      --experiment "$experiment" \
+      --dataset "$dataset" \
       --lr 0.01 \
       --wd 0.0005 \
       --h_dim 64 \
@@ -39,4 +41,4 @@ case "$name" in
     ;;
 esac
 
-bash scripts/evaluate.sh cora_node_classification
+bash scripts/evaluate.sh "$experiment"

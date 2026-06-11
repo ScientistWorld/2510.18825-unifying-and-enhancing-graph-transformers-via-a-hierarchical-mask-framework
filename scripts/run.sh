@@ -15,17 +15,15 @@ cd /home/user
 
 python - <<'PY'
 from pathlib import Path
-required = Path("/home/user/data/downloads/datasets/Planetoid/Cora/raw/ind.cora.x")
+required = Path("/home/user/data/downloads/datasets/Planetoid/CiteSeer/raw/ind.citeseer.x")
 if not required.exists():
     raise SystemExit(f"Missing offline dataset file: {required}. Run scripts/download.sh before submitting.")
 PY
 
-rm -rf outputs/cora_node_classification outputs/cora_global_ablation
-rm -f scoring/scores.json
+rm -rf outputs/citeseer_node_classification
 
 RUNS="${RUNS:-5}"
 EPOCHS="${EPOCHS:-200}"
 BASELINE_EPOCHS="${BASELINE_EPOCHS:-200}"
 
-RUNS="$RUNS" BASELINE_EPOCHS="$BASELINE_EPOCHS" EPOCHS="$EPOCHS" bash scripts/reproduce.sh
-RUNS="$RUNS" EPOCHS="$EPOCHS" bash scripts/ablation.sh
+DATASET=citeseer EXPERIMENT=citeseer_node_classification RUNS="$RUNS" BASELINE_EPOCHS="$BASELINE_EPOCHS" EPOCHS="$EPOCHS" bash scripts/reproduce.sh

@@ -51,8 +51,11 @@ def fix_seed(seed: int) -> None:
     torch.backends.cudnn.benchmark = False
 
 
-def load_cora_splits() -> list[dict[str, torch.Tensor]]:
-    split = np.load(ROOT / "data" / "splits" / "cora-split.npy", allow_pickle=True)
+def load_released_splits(dataset: str) -> list[dict[str, torch.Tensor]]:
+    split_path = ROOT / "data" / "splits" / f"{dataset}-split.npy"
+    if not split_path.exists():
+        raise FileNotFoundError(f"Missing released split file: {split_path}")
+    split = np.load(split_path, allow_pickle=True)
     out = []
     for run_split in split:
         out.append(
@@ -135,7 +138,7 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
             dataset.label = dataset.label.unsqueeze(-1)
         dataset.label = dataset.label.to(device)
 
-        splits_cpu = load_cora_splits()[: args.runs]
+        splits_cpu = load_released_splits(args.dataset)[: args.runs]
 
         n = dataset.graph["num_nodes"]
         c = max(dataset.label.max().item() + 1, dataset.label.shape[1])
@@ -245,9 +248,10 @@ class GCN(nn.Module):
 
 def run_gcn(args: argparse.Namespace) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
-    data = Planetoid(root=str(DATA_ROOT / "Planetoid"), name="cora")[0].to(device)
+    planetoid_name = {"cora": "Cora", "citeseer": "CiteSeer", "pubmed": "PubMed"}[args.dataset]
+    data = Planetoid(root=str(DATA_ROOT / "Planetoid"), name=planetoid_name)[0].to(device)
     labels = data.y
-    splits = [{k: v.to(device) for k, v in s.items()} for s in load_cora_splits()[: args.runs]]
+    splits = [{k: v.to(device) for k, v in s.items()} for s in load_released_splits(args.dataset)[: args.runs]]
     logits_by_run: list[np.ndarray] = []
     test_scores: list[float] = []
     last_model = None

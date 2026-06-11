@@ -12,5 +12,6 @@ The paper studies how graph transformers can combine multiple structural interac
 ## Key Results
 
 - On Cora, the paper reports 88.48 +/- 1.94 accuracy for M3Dphormer versus 86.53 +/- 1.61 for GCN.
+- On CiteSeer, the paper reports 77.53 +/- 1.56 accuracy for M3Dphormer versus 75.97 +/- 1.93 for GCN.
 - The paper reports consistent gains across citation, co-purchase, heterophilic, and OGB node-classification datasets.
 - Ablations indicate that local, cluster, and global interaction components each contribute to the final result.

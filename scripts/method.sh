@@ -12,23 +12,51 @@ cd /home/user
 
 experiment="${EXPERIMENT:-cora_node_classification}"
 variant="${VARIANT:-full}"
+dataset="${DATASET:-cora}"
+
+case "$dataset" in
+  cora)
+    lr="${LR:-0.001}"
+    wd="${WD:-0.0001}"
+    h_dim="${H_DIM:-128}"
+    layers="${LAYERS:-3}"
+    n_head="${N_HEAD:-2}"
+    dropout="${DROPOUT:-0.5}"
+    attn_dropout="${ATTN_DROPOUT:-0.3}"
+    num_clusters="${NUM_CLUSTERS:-128}"
+    ;;
+  citeseer)
+    lr="${LR:-0.001}"
+    wd="${WD:-0.0001}"
+    h_dim="${H_DIM:-128}"
+    layers="${LAYERS:-2}"
+    n_head="${N_HEAD:-4}"
+    dropout="${DROPOUT:-0.7}"
+    attn_dropout="${ATTN_DROPOUT:-0.3}"
+    num_clusters="${NUM_CLUSTERS:-192}"
+    ;;
+  *)
+    echo "Unsupported DATASET for this reproduction script: $dataset" >&2
+    exit 2
+    ;;
+esac
 
 python method/run_node_classification.py \
   --method m3dphormer \
   --experiment "$experiment" \
-  --dataset cora \
+  --dataset "$dataset" \
   --variant "$variant" \
-  --lr 0.001 \
-  --wd 0.0001 \
-  --h_dim 128 \
-  --layers 3 \
-  --n_head 2 \
-  --dropout 0.5 \
-  --attn_dropout 0.3 \
+  --lr "$lr" \
+  --wd "$wd" \
+  --h_dim "$h_dim" \
+  --layers "$layers" \
+  --n_head "$n_head" \
+  --dropout "$dropout" \
+  --attn_dropout "$attn_dropout" \
   --norm_type rms \
   --norm_pos pre \
   --local_type GAT \
-  --num_clusters 128 \
+  --num_clusters "$num_clusters" \
   --use_res \
   --epochs "${EPOCHS:-200}" \
   --runs "${RUNS:-1}" \

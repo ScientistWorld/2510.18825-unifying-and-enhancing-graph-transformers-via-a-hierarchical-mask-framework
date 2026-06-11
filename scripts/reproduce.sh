@@ -18,6 +18,9 @@ set -e
 
 cd /home/user
 
-RUNS="${RUNS:-1}" BASELINE_EPOCHS="${BASELINE_EPOCHS:-200}" bash scripts/baseline.sh gcn
-RUNS="${RUNS:-1}" EPOCHS="${EPOCHS:-200}" bash scripts/method.sh
-bash scripts/evaluate.sh cora_node_classification
+dataset="${DATASET:-cora}"
+experiment="${EXPERIMENT:-${dataset}_node_classification}"
+
+DATASET="$dataset" EXPERIMENT="$experiment" RUNS="${RUNS:-1}" BASELINE_EPOCHS="${BASELINE_EPOCHS:-200}" bash scripts/baseline.sh gcn
+DATASET="$dataset" EXPERIMENT="$experiment" RUNS="${RUNS:-1}" EPOCHS="${EPOCHS:-200}" bash scripts/method.sh
+bash scripts/evaluate.sh "$experiment"
