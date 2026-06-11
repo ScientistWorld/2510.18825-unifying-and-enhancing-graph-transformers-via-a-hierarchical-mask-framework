@@ -13,6 +13,7 @@
 - Corrected five-run, 200-epoch scheduled job completed with run-specific split evaluation.
 - Continuation audit verified that the existing Cora reproduction uses the official M3Dphormer computation rather than a surrogate, and that the evaluator reads saved artifacts without importing from `method/`.
 - Added and ran a CiteSeer main-comparison target using the paper's released split, cached mask artifacts, and official CiteSeer hyperparameters. This extends the core claim to a second dataset.
+- Added a PubMed main-comparison target using the paper's released split, cached mask artifacts, and official PubMed hyperparameters; the next scheduled job will run a one-seed extension because full five-run PubMed is likely too expensive for the remaining GPU budget.
 
 ## Results
 
@@ -57,7 +58,8 @@ Continuation audit on 2026-06-11 confirmed that the implementation is not a surr
 
 ## Remaining
 
-- Additional paper coverage could add PubMed and larger OGB datasets from Table 1.
+- Additional paper coverage beyond the pending PubMed job could add larger OGB and non-citation datasets from Table 1.
+- The next scheduled job is intended to replace the pending PubMed note with actual baseline and M3Dphormer scores.
 - Additional ablations from Table 3 could be implemented with the same artifact/evaluator contract.
 - The environment is already usable as a research gym at the current milestone.
 

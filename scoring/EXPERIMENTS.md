@@ -11,3 +11,7 @@ This experiment tests whether the full system outperforms a matched ablated vers
 ## citeseer_node_classification
 
 This experiment repeats the main held-out node-label prediction comparison on a second citation graph. It checks whether the observed improvement is not limited to a single dataset while keeping the same artifact format and scoring metric.
+
+## pubmed_node_classification
+
+This experiment repeats the main held-out node-label prediction comparison on a larger citation graph. It provides a higher-scale check of the same classification objective and artifact contract used by the smaller citation-network experiments.

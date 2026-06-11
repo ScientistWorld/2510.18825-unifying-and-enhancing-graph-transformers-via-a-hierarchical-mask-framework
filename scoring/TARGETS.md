@@ -23,3 +23,11 @@ Tests whether the main node-classification comparison also holds on CiteSeer und
 - **Metric:** `accuracy` (higher is better)
 - **Stability metric:** `accuracy_std` (lower is better)
 - **How to run:** run `scripts/evaluate.sh citeseer_node_classification` after a method has written prediction artifacts to `outputs/citeseer_node_classification/`.
+
+## Extension: pubmed_node_classification
+
+Tests whether the main node-classification comparison also holds on the larger PubMed citation graph under the paper's released split protocol and hyperparameters.
+
+- **Metric:** `accuracy` (higher is better)
+- **Stability metric:** `accuracy_std` (lower is better)
+- **How to run:** run `scripts/evaluate.sh pubmed_node_classification` after a method has written prediction artifacts to `outputs/pubmed_node_classification/`.

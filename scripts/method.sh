@@ -34,12 +34,26 @@ case "$dataset" in
     dropout="${DROPOUT:-0.7}"
     attn_dropout="${ATTN_DROPOUT:-0.3}"
     num_clusters="${NUM_CLUSTERS:-192}"
+    default_epochs=200
+    ;;
+  pubmed)
+    lr="${LR:-0.005}"
+    wd="${WD:-0.005}"
+    h_dim="${H_DIM:-128}"
+    layers="${LAYERS:-3}"
+    n_head="${N_HEAD:-1}"
+    dropout="${DROPOUT:-0.3}"
+    attn_dropout="${ATTN_DROPOUT:-0.5}"
+    num_clusters="${NUM_CLUSTERS:-224}"
+    default_epochs=300
     ;;
   *)
     echo "Unsupported DATASET for this reproduction script: $dataset" >&2
     exit 2
     ;;
 esac
+
+default_epochs="${default_epochs:-200}"
 
 python method/run_node_classification.py \
   --method m3dphormer \
@@ -58,7 +72,7 @@ python method/run_node_classification.py \
   --local_type GAT \
   --num_clusters "$num_clusters" \
   --use_res \
-  --epochs "${EPOCHS:-200}" \
+  --epochs "${EPOCHS:-$default_epochs}" \
   --runs "${RUNS:-1}" \
   --display_step 50 \
   --split random

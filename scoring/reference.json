@@ -2,7 +2,7 @@
   "experiments": {
     "cora_node_classification": {
       "description": "Cora node classification using the paper's random split protocol; values are mean accuracy and standard deviation over five runs from Table 1.",
-      "weight": 0.45,
+      "weight": 0.35,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
@@ -33,7 +33,7 @@
     },
     "citeseer_node_classification": {
       "description": "CiteSeer node classification using the paper's random split protocol; values are mean accuracy and standard deviation over five runs from Table 1.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
@@ -62,9 +62,40 @@
         "m3dphormer": {"type": "proposed", "accuracy": 0.7753, "accuracy_std": 0.0156}
       }
     },
+    "pubmed_node_classification": {
+      "description": "PubMed node classification using the paper's random split protocol; values are mean accuracy and standard deviation over five runs from Table 1.",
+      "weight": 0.2,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Overall held-out node-label accuracy, the paper's headline scientific quantity."
+        },
+        "macro_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Class-balanced F1 score that penalizes majority-class shortcuts hidden by aggregate accuracy."
+        },
+        "log_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Cross-entropy on saved logits, penalizing confidently wrong predictions and over-tuned decision boundaries."
+        },
+        "accuracy_std": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Run-to-run standard deviation of accuracy across available seeds."
+        }
+      },
+      "results": {
+        "gcn": {"type": "baseline", "accuracy": 0.8851, "accuracy_std": 0.0028},
+        "m3dphormer": {"type": "proposed", "accuracy": 0.8996, "accuracy_std": 0.0049}
+      }
+    },
     "cora_global_ablation": {
       "description": "Cora ablation from Table 3 testing whether removing the global expert degrades node-classification accuracy.",
-      "weight": 0.3,
+      "weight": 0.25,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
