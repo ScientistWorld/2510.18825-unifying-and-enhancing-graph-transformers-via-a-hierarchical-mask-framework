@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Made scripts/download.sh fetch required Planetoid and M3Dphormer artifacts from pinned public URLs for fresh-clone reproduction."
+notes: "Run a one-seed PubMed extension: GCN baseline plus official M3Dphormer hyperparameters, then evaluate saved artifacts."
