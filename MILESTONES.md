@@ -48,4 +48,4 @@
 - The method remains above the baseline and matched ablation under the paper-scale Cora protocol, though the reproduced margin is smaller than the paper's reported margin.
 
 ## Stop Justification
-- Stopped at `core_claim`. The reusable environment runs the paper's actual M3Dphormer implementation, evaluates saved outputs without importing method code, and reproduces the main Cora benefit plus W/O Global constraint-side ablation. Broader Table 1 datasets and more ablations remain for future expansion.
+- Completed at milestone `core_claim`.
