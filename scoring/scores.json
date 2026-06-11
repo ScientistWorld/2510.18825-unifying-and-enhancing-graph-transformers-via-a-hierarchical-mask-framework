@@ -5,6 +5,10 @@
         "gcn": {
           "accuracy": 0.8847858197932054,
           "accuracy_std": 0.0
+        },
+        "m3dphormer": {
+          "accuracy": 0.8951255539143279,
+          "accuracy_std": 0.0
         }
       }
     }

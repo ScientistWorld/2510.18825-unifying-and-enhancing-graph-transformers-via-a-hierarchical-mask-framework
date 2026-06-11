@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry after fixing M3Dphormer split device handling: clean outputs, run one 100-epoch Cora GCN baseline and one 100-epoch official M3Dphormer run, then evaluate saved logits."
+notes: "Retry after fixing M3Dphormer artifact split reference: clean outputs, run one 100-epoch Cora GCN baseline and one 100-epoch official M3Dphormer run, then evaluate saved logits."
