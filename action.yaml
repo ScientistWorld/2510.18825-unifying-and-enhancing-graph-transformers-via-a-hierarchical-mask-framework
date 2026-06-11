@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Corrected five-run Cora reproduction completed. M3Dphormer beats the reproduced GCN baseline and W/O Global ablation; validation passes and environment is packaged."
+notes: "Run the new CiteSeer main-comparison extension with released splits and paper hyperparameters; append scores to existing Cora results to test for core_claim_plus."
