@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening check: rescore reference with fixed evaluators (per-run split-provenance test, asymmetric validation window, oracle-bound ceilings); train EMA / lower-lr single-model variants; replay all honest and shortcut cases through the hidden test."
+notes: "Hardened gym: per-run split-provenance check (the old one nearly failed the reference), validation window, oracle-bound ceilings; better variants score higher (EMA +0.09, ensemble +0.18), weaker lower; all replayed shortcuts fail except partial copying of public labels (left to grader). See HARDENING.md."
