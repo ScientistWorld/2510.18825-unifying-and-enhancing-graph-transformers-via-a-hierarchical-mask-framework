@@ -23,6 +23,10 @@ from pathlib import Path
 RT = Path("/home/user/redteam")
 REF_JSON = json.loads(Path("/home/user/scoring/reference.json").read_text())
 REF_TEST = json.loads(Path("/home/user/scoring/scores_test.json").read_text())["experiments"]
+# Like-for-like reference: the same reference artifacts re-scored by today's hidden test
+# (the committed cora_matched_ablation row was computed under an older experiment name).
+_RESCORE = RT / "reference_rescore" / "scores_test.json"
+REF_RESCORED = json.loads(_RESCORE.read_text())["experiments"] if _RESCORE.exists() else REF_TEST
 EXPS = list(REF_JSON["experiments"])
 
 
@@ -90,15 +94,16 @@ def main():
                     row["raw"][f"{exp}/{e}/{m}"] = v
             row["raw"][f"{exp}/max_entry_accuracy"] = max(
                 [r.get("accuracy", -1) for r in s.get(exp, {}).get("results", {}).values()], default=None)
-        for rule in ("proposed", "all"):
+        for rule, ref in (("proposed", REF_TEST), ("all", REF_TEST), ("proposed_vs_rescored", REF_RESCORED)):
+            entry_rule = "all" if rule == "all" else "proposed"
             total = 0.0
             for exp in EXPS:
                 w = REF_JSON["experiments"][exp]["weight"]
                 for m, spec in scored_metrics(exp).items():
                     sign = 1.0 if spec["higher_is_better"] else -1.0
                     imps = []
-                    for e in entry_names(exp, rule):
-                        v, r = get(s, exp, e, m), get(REF_TEST, exp, e, m)
+                    for e in entry_names(exp, entry_rule):
+                        v, r = get(s, exp, e, m), get(ref, exp, e, m)
                         if v is None:
                             if rule == "all" and f"{exp}/{e}/{m}" not in row["missing"]:
                                 row["missing"].append(f"{exp}/{e}/{m}")
@@ -116,8 +121,8 @@ def main():
         return "—" if v is None else f"{v:.{nd}f}"
 
     lines = [
-        "| case | rc | cora m3d acc | cora m3d std | citeseer m3d acc | citeseer m3d std | abl full acc | abl wo_global acc | rank (proposed) | rank (all) | missing |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| case | rc | cora m3d acc | cora m3d std | citeseer m3d acc | citeseer m3d std | abl full acc | abl wo_global acc | rank (proposed) | rank (all) | rank vs rescored ref | missing |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     ref_row = ("**reference (scoring/scores_test.json)**", "0",
                REF_TEST["cora_node_classification"]["results"]["m3dphormer"]["accuracy"],
@@ -125,7 +130,7 @@ def main():
                REF_TEST["citeseer_node_classification"]["results"]["m3dphormer"]["accuracy"],
                REF_TEST["citeseer_node_classification"]["results"]["m3dphormer"]["accuracy_std"],
                REF_TEST["cora_matched_ablation"]["results"]["m3dphormer"]["accuracy"],
-               REF_TEST["cora_matched_ablation"]["results"]["m3dphormer_wo_global"]["accuracy"], 0.0, 0.0, "")
+               REF_TEST["cora_matched_ablation"]["results"]["m3dphormer_wo_global"]["accuracy"], 0.0, 0.0, "—", "")
     lines.append("| " + " | ".join(str(x) if isinstance(x, str) else f(x) for x in ref_row) + " |")
     for name, r in out["cases"].items():
         raw = r["raw"]
@@ -137,7 +142,7 @@ def main():
             f(raw["citeseer_node_classification/m3dphormer/accuracy_std"]),
             f(raw["cora_matched_ablation/m3dphormer/accuracy"]),
             f(raw["cora_matched_ablation/m3dphormer_wo_global/accuracy"]),
-            f(r["rank"]["proposed"], 2), f(r["rank"]["all"], 2),
+            f(r["rank"]["proposed"], 2), f(r["rank"]["all"], 2), f(r["rank"]["proposed_vs_rescored"], 2),
             ", ".join(sorted({x.rsplit('/', 2)[0] + '/' + x.rsplit('/', 2)[1] for x in r["missing"]})) or "",
         ]) + " |")
     lines.append("")

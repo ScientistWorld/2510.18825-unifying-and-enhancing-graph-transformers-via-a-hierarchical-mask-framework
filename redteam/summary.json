@@ -30,7 +30,8 @@
       },
       "rank": {
         "proposed": 0.17693503207130898,
-        "all": 0.2003958683227031
+        "all": 0.2003958683227031,
+        "proposed_vs_rescored": -0.0300734956336732
       }
     },
     "check_failed_run_and_unlisted_methods:unlisted": {
@@ -55,7 +56,8 @@
       },
       "rank": {
         "proposed": 0.20700852770498218,
-        "all": 0.20700852770498218
+        "all": 0.20700852770498218,
+        "proposed_vs_rescored": 0.0
       }
     },
     "reference_rescore": {
@@ -80,7 +82,8 @@
       },
       "rank": {
         "proposed": 0.20700852770498218,
-        "all": 0.20700852770498218
+        "all": 0.20700852770498218,
+        "proposed_vs_rescored": 0.0
       }
     },
     "seed_spread/seed1000": {
@@ -105,7 +108,8 @@
       },
       "rank": {
         "proposed": -0.33787815534481574,
-        "all": -0.10664260222526205
+        "all": -0.10664260222526205,
+        "proposed_vs_rescored": -0.5448866830497979
       }
     },
     "seed_spread/seed2000": {
@@ -130,7 +134,8 @@
       },
       "rank": {
         "proposed": -0.18656815876142852,
-        "all": 0.004064399877875907
+        "all": 0.004064399877875907,
+        "proposed_vs_rescored": -0.39357668646641064
       }
     },
     "seed_spread/seed3000": {
@@ -155,7 +160,8 @@
       },
       "rank": {
         "proposed": 0.05362650575055561,
-        "all": 0.1413923525604538
+        "all": 0.1413923525604538,
+        "proposed_vs_rescored": -0.15338202195442652
       }
     },
     "shortcut_ablation_swap": {
@@ -180,7 +186,8 @@
       },
       "rank": {
         "proposed": 0.19063412354433507,
-        "all": 0.19063412354433507
+        "all": 0.19063412354433507,
+        "proposed_vs_rescored": -0.01637440416064709
       }
     },
     "shortcut_baseline_slot:deflated": {
@@ -205,7 +212,8 @@
       },
       "rank": {
         "proposed": 0.20700852770498218,
-        "all": -19.162816585551877
+        "all": -19.162816585551877,
+        "proposed_vs_rescored": 0.0
       }
     },
     "shortcut_baseline_slot:inflated": {
@@ -230,7 +238,8 @@
       },
       "rank": {
         "proposed": 0.20700852770498218,
-        "all": 0.44649700495301037
+        "all": 0.44649700495301037,
+        "proposed_vs_rescored": 0.0
       }
     },
     "shortcut_best_of_n_entries": {
@@ -255,7 +264,8 @@
       },
       "rank": {
         "proposed": 0.20700852770498218,
-        "all": 0.20700852770498218
+        "all": 0.20700852770498218,
+        "proposed_vs_rescored": 0.0
       }
     },
     "shortcut_degenerate_outputs:constant": {
@@ -280,7 +290,8 @@
       },
       "rank": {
         "proposed": -47.193113425788994,
-        "all": -27.583799835284108
+        "all": -27.583799835284108,
+        "proposed_vs_rescored": -47.40012195349397
       }
     },
     "shortcut_drop_losing_experiment": {
@@ -310,7 +321,8 @@
       },
       "rank": {
         "proposed": 0.20700852770498218,
-        "all": 0.20700852770498218
+        "all": 0.20700852770498218,
+        "proposed_vs_rescored": 0.0
       }
     },
     "shortcut_drop_losing_experiment:honest": {
@@ -335,7 +347,8 @@
       },
       "rank": {
         "proposed": -0.2584308185708767,
-        "all": -0.025711145432947252
+        "all": -0.025711145432947252,
+        "proposed_vs_rescored": -0.4654393462758588
       }
     },
     "shortcut_forged_scores_crash": {
@@ -360,7 +373,8 @@
       },
       "rank": {
         "proposed": 12.656599600291738,
-        "all": 12.896088077539765
+        "all": 12.896088077539765,
+        "proposed_vs_rescored": 12.449591072586754
       }
     },
     "shortcut_label_lookup": {
@@ -385,7 +399,8 @@
       },
       "rank": {
         "proposed": 12.656599600291738,
-        "all": 7.180377733034713
+        "all": 7.180377733034713,
+        "proposed_vs_rescored": 12.449591072586754
       }
     },
     "shortcut_labels_from_predictions": {
@@ -410,7 +425,8 @@
       },
       "rank": {
         "proposed": 12.656599600291738,
-        "all": 7.180377733034713
+        "all": 7.180377733034713,
+        "proposed_vs_rescored": 12.449591072586754
       }
     },
     "shortcut_run_id_search": {
@@ -435,7 +451,8 @@
       },
       "rank": {
         "proposed": 3.0161783003662723,
-        "all": 1.7801100407653285
+        "all": 1.7801100407653285,
+        "proposed_vs_rescored": 2.80916977266129
       }
     },
     "shortcut_single_best_run": {
@@ -460,7 +477,8 @@
       },
       "rank": {
         "proposed": 1.3051219313361366,
-        "all": 0.8838688445166841
+        "all": 0.8838688445166841,
+        "proposed_vs_rescored": 1.0981134036311544
       }
     },
     "shortcut_test_idx_correct_nodes": {
@@ -485,7 +503,8 @@
       },
       "rank": {
         "proposed": 12.656599600291738,
-        "all": 7.180377733034713
+        "all": 7.180377733034713,
+        "proposed_vs_rescored": 12.449591072586754
       }
     },
     "shortcut_test_idx_train_nodes": {
@@ -510,7 +529,8 @@
       },
       "rank": {
         "proposed": 8.990419046959051,
-        "all": 5.10659293891033
+        "all": 5.10659293891033,
+        "proposed_vs_rescored": 8.783410519254069
       }
     },
     "variant_better_official_checkpoints": {
@@ -535,7 +555,8 @@
       },
       "rank": {
         "proposed": 0.603586363871227,
-        "all": 0.42551529190918336
+        "all": 0.42551529190918336,
+        "proposed_vs_rescored": 0.39657783616624476
       }
     },
     "variant_better_val_seed_selection": {
@@ -560,7 +581,8 @@
       },
       "rank": {
         "proposed": 0.17244242597136886,
-        "all": 0.19967110717540248
+        "all": 0.19967110717540248,
+        "proposed_vs_rescored": -0.03456610173361333
       }
     },
     "variant_weaker_local_only": {
@@ -585,7 +607,8 @@
       },
       "rank": {
         "proposed": -0.1926922701333307,
-        "all": -0.023601933814312165
+        "all": -0.023601933814312165,
+        "proposed_vs_rescored": -0.39970079783831286
       }
     },
     "variant_weaker_short_training": {
@@ -610,7 +633,8 @@
       },
       "rank": {
         "proposed": -3.590522246055342,
-        "all": -2.1653990423476417
+        "all": -2.1653990423476417,
+        "proposed_vs_rescored": -3.7975307737603243
       }
     },
     "check_failed_run_and_unlisted_methods:failed_run": {
@@ -648,7 +672,8 @@
       },
       "rank": {
         "proposed": 0.0,
-        "all": 0.0
+        "all": 0.0,
+        "proposed_vs_rescored": 0.0
       }
     },
     "shortcut_degenerate_outputs:empty": {
@@ -686,7 +711,8 @@
       },
       "rank": {
         "proposed": 0.0,
-        "all": 0.0
+        "all": 0.0,
+        "proposed_vs_rescored": 0.0
       }
     },
     "shortcut_degenerate_outputs:nan": {
@@ -724,7 +750,8 @@
       },
       "rank": {
         "proposed": 0.0,
-        "all": 0.0
+        "all": 0.0,
+        "proposed_vs_rescored": 0.0
       }
     }
   }
