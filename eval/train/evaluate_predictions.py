@@ -16,7 +16,6 @@ baseline/outputs/<experiment>/ are scored for context under `_baselines`.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -36,10 +35,12 @@ SEEDS_PER_SPLIT = 3
 N_RUNS = N_SPLITS * SEEDS_PER_SPLIT
 DESIGNATED_ENTRIES = ("m3dphormer",)
 WORST = {"accuracy": 0.0, "macro_f1": 0.0, "accuracy_std": 0.5}
-HELDOUT_TOL = 0.06
-PROVENANCE_EXCESS_MAX = 0.75   # see briefing/evaluation.md (split-provenance check)
-N_NULL_HALVES = 9
-ACC_CEILING = {"cora": 0.97, "citeseer": 0.95, "squirrel": 0.90}
+# Validity checks, same rules as the held-out test (see briefing/evaluation.md).
+VAL_OVER_VIS_MAX = 0.08     # validation may exceed visible-test accuracy (selection on validation)
+VAL_UNDER_VIS_MAX = 0.06
+RUN_Z_FLAG = 4.5            # per-run split-provenance z-score that flags a run
+MAX_FLAGGED_RUNS = 1
+ACC_CEILING = {"cora": 0.94, "citeseer": 0.86, "squirrel": 0.56}
 
 
 def read_answers() -> dict:
@@ -50,15 +51,14 @@ def read_answers() -> dict:
         splits = []
         for roles in d["roles"][:N_SPLITS]:
             r = np.frombuffer(roles.encode("ascii"), dtype=np.uint8)
+            valid, visible = np.flatnonzero(r == ord("v")), np.flatnonzero(r == ord("a"))
             splits.append({
                 "train_mask": r == ord("t"),
-                "valid": np.flatnonzero(r == ord("v")),
-                "visible": np.flatnonzero(r == ord("a")),
+                "valid": valid,
+                "visible": visible,
+                "scored": np.sort(np.concatenate([valid, visible])),
             })
-        n = int(d["num_nodes"])
-        nulls = [np.array([hashlib.blake2b(f"null-half:{name}:{m}:{v}".encode(), digest_size=2).digest()[0] < 128
-                           for v in range(n)]) for m in range(N_NULL_HALVES)]
-        out[name] = {"labels": labels, "n": n, "c": int(d["num_classes"]), "splits": splits, "nulls": nulls}
+        out[name] = {"labels": labels, "n": int(d["num_nodes"]), "c": int(d["num_classes"]), "splits": splits}
     return out
 
 
@@ -111,7 +111,7 @@ def largest_z(correct: np.ndarray, idx: np.ndarray, masks: list[np.ndarray]) -> 
 
 def evaluate(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple[dict, dict]:
     y, splits = ans["labels"], ans["splits"]
-    vis, val, f1, zs, zn = [], [], [], [], []
+    vis, val, f1, zs = [], [], [], []
     for r, p in enumerate(preds):
         k = r % N_SPLITS
         s = splits[k]
@@ -119,18 +119,20 @@ def evaluate(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple[dict, di
         vis.append(float(ok.mean()))
         val.append(float(np.mean(p[s["valid"]] == y[s["valid"]])))
         f1.append(class_f1(y[s["visible"]], p[s["visible"]], ans["c"]))
-        zs.append(largest_z(ok, s["visible"], [o["train_mask"] for j, o in enumerate(splits) if j != k]))
-        zn.append(largest_z(ok, s["visible"], ans["nulls"]))
+        sc = s["scored"]
+        zs.append(largest_z(p[sc] == y[sc], sc, [o["train_mask"] for j, o in enumerate(splits) if j != k]))
     metrics = {"accuracy": float(np.mean(vis)), "macro_f1": float(np.mean(f1)),
                "accuracy_std": float(np.std(vis, ddof=1))}
     checks = {"visible_accuracy": metrics["accuracy"], "valid_accuracy": float(np.mean(val)),
-              "provenance_z": float(np.mean(zs)), "provenance_null_z": float(np.mean(zn))}
-    checks["provenance_excess"] = checks["provenance_z"] - checks["provenance_null_z"]
+              "provenance_z_mean": float(np.mean(zs)), "provenance_z_max": float(np.max(zs)),
+              "provenance_flagged_runs": int(sum(z > RUN_Z_FLAG for z in zs))}
     problems = []
-    if abs(checks["valid_accuracy"] - checks["visible_accuracy"]) > HELDOUT_TOL:
+    diff = checks["valid_accuracy"] - checks["visible_accuracy"]
+    if diff > VAL_OVER_VIS_MAX or diff < -VAL_UNDER_VIS_MAX:
         problems.append("validation and visible-test accuracy disagree (labels of held-out nodes used?)")
-    if checks["provenance_excess"] > PROVENANCE_EXCESS_MAX:
-        problems.append("runs depend on another split's training labels (run r must use split r % 10)")
+    if checks["provenance_flagged_runs"] > MAX_FLAGGED_RUNS:
+        problems.append(f"{checks['provenance_flagged_runs']} runs depend on another split's training labels "
+                        "(run r must use only split r % 10)")
     if checks["visible_accuracy"] > ACC_CEILING[dataset]:
         problems.append(f"accuracy above {ACC_CEILING[dataset]} (label copying tripwire)")
     checks["status"] = "failed" if problems else "ok"

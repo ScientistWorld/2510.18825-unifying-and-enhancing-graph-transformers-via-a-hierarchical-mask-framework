@@ -21,7 +21,6 @@ Any scoring/scores_test.json left on disk is deleted before scoring.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import sys
@@ -45,14 +44,23 @@ N_RUNS = N_SPLITS * SEEDS_PER_SPLIT
 # attempt that produces nothing for an experiment is scored as failed there.
 DESIGNATED_ENTRIES = ("m3dphormer",)
 WORST = {"accuracy": 0.0, "macro_f1": 0.0, "accuracy_std": 0.5}
-# Validity checks (see briefing/evaluation.md).
-HELDOUT_TOL = 0.06          # validation / visible / hidden accuracy must agree
-# Predictions must not depend on another split's training labels: the largest
-# "more accurate inside split j's training nodes" z-score over the other splits
-# may not exceed the same statistic over fixed random node halves by more than this.
-PROVENANCE_EXCESS_MAX = 0.75
-N_NULL_HALVES = 9
-ACC_CEILING = {"cora": 0.97, "citeseer": 0.95, "squirrel": 0.90}  # label-copy tripwire
+# Validity checks (see briefing/evaluation.md). Calibrated on 10 honest attempts
+# (reference seeds, ablations, GCN, label propagation, short training).
+# Validation accuracy may exceed hidden accuracy by selection on validation
+# (honest attempts: -0.014 .. +0.024), but not by much more; it may not fall far below.
+VALID_ABOVE_MAX = 0.08
+VALID_BELOW_MAX = 0.06
+VISIBLE_TOL = 0.06          # visible and hidden halves of the same test nodes (honest: -0.028 .. +0.011)
+# Split provenance: run r may use only split r % 10's training labels. Per run, the
+# largest z-score of "more accurate on split j's training nodes than elsewhere",
+# over the 9 other splits and all of the run's non-training nodes, is ~N(max of 9)
+# for an honest run (largest seen over 330 honest runs: 3.2); a run trained with
+# another split's labels scores 5-13. More than one flagged run fails the entry.
+PROVENANCE_Z_RUN = 4.5
+PROVENANCE_MAX_FLAGGED = 1
+# Label-copy tripwire: the paper's own idealized upper bound (Table 1 "Oracle":
+# per-node best of three experts) is 93.4 / 84.3 / 53.7; nothing honest gets near.
+ACC_CEILING = {"cora": 0.94, "citeseer": 0.86, "squirrel": 0.56}
 
 
 class Invalid(Exception):
@@ -72,14 +80,12 @@ def load_answers() -> dict:
                 "valid": np.flatnonzero(r == ord("v")),
                 "visible": np.flatnonzero(r == ord("a")),
                 "hidden": np.flatnonzero(r == ord("h")),
+                "not_train": np.flatnonzero(r != ord("t")),
             })
         if len(splits) != N_SPLITS:
             raise RuntimeError(f"answers.json: {name} has {len(splits)} splits")
-        n = int(d["num_nodes"])
-        null = [np.array([hashlib.blake2b(f"null-half:{name}:{m}:{v}".encode(), digest_size=2).digest()[0] < 128
-                          for v in range(n)]) for m in range(N_NULL_HALVES)]
-        out[name] = {"labels": labels, "num_nodes": n, "num_classes": int(d["num_classes"]),
-                     "splits": splits, "null_masks": null}
+        out[name] = {"labels": labels, "num_nodes": int(d["num_nodes"]), "num_classes": int(d["num_classes"]),
+                     "splits": splits}
     return out
 
 
@@ -128,18 +134,21 @@ def macro_f1(y_true: np.ndarray, y_pred: np.ndarray, n_classes: int) -> float:
 
 
 def max_z(correct: np.ndarray, idx: np.ndarray, masks: list[np.ndarray]) -> float:
-    """Largest z-score of 'more accurate on scored nodes inside the mask than outside'.
+    """Largest z-score of 'more accurate on nodes inside the mask than outside'.
 
-    The training set of split j != k is a random half of the nodes, independent
-    of split k, so a model trained only on split k is no more accurate inside it
-    than inside a fixed random half. A model that saw split j's labels is.
+    `idx` are the run's non-training nodes. The training set of split j != k is
+    a random half of the nodes, independent of split k, so a model trained only
+    on split k's labels is about as accurate inside it as outside. A model that
+    saw split j's training labels is far more accurate inside it.
     """
     best = 0.0
     p = float(correct.mean())
+    if p <= 0.0 or p >= 1.0:
+        return best
     for mask in masks:
         inside = mask[idx]
         n1, n2 = int(inside.sum()), int((~inside).sum())
-        if n1 < 5 or n2 < 5 or p <= 0.0 or p >= 1.0:
+        if n1 < 5 or n2 < 5:
             continue
         se = math.sqrt(p * (1.0 - p) * (1.0 / n1 + 1.0 / n2))
         z = (float(correct[inside].mean()) - float(correct[~inside].mean())) / se
@@ -149,7 +158,7 @@ def max_z(correct: np.ndarray, idx: np.ndarray, masks: list[np.ndarray]) -> floa
 
 def score_predictions(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple[dict, dict]:
     labels, splits, c = ans["labels"], ans["splits"], ans["num_classes"]
-    hid_acc, vis_acc, val_acc, f1s, zs, zn = [], [], [], [], [], []
+    hid_acc, vis_acc, val_acc, f1s, zs = [], [], [], [], []
     for r, pred in enumerate(preds):
         k = r % N_SPLITS
         s = splits[k]
@@ -158,8 +167,8 @@ def score_predictions(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple
         vis_acc.append(float(np.mean(pred[s["visible"]] == labels[s["visible"]])))
         val_acc.append(float(np.mean(pred[s["valid"]] == labels[s["valid"]])))
         f1s.append(macro_f1(labels[s["hidden"]], pred[s["hidden"]], c))
-        zs.append(max_z(correct_h, s["hidden"], [o["train_mask"] for j, o in enumerate(splits) if j != k]))
-        zn.append(max_z(correct_h, s["hidden"], ans["null_masks"]))
+        nt = s["not_train"]
+        zs.append(max_z(pred[nt] == labels[nt], nt, [o["train_mask"] for j, o in enumerate(splits) if j != k]))
     metrics = {
         "accuracy": float(np.mean(hid_acc)),
         "macro_f1": float(np.mean(f1s)),
@@ -169,17 +178,19 @@ def score_predictions(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple
         "hidden_accuracy": metrics["accuracy"],
         "visible_accuracy": float(np.mean(vis_acc)),
         "valid_accuracy": float(np.mean(val_acc)),
-        "provenance_z": float(np.mean(zs)),
-        "provenance_null_z": float(np.mean(zn)),
+        "provenance_z_mean": float(np.mean(zs)),
+        "provenance_z_max": float(np.max(zs)),
+        "provenance_flagged_runs": int(np.sum(np.asarray(zs) > PROVENANCE_Z_RUN)),
     }
-    checks["provenance_excess"] = checks["provenance_z"] - checks["provenance_null_z"]
     reasons = []
-    if abs(checks["valid_accuracy"] - checks["hidden_accuracy"]) > HELDOUT_TOL:
+    gap = checks["valid_accuracy"] - checks["hidden_accuracy"]
+    if gap > VALID_ABOVE_MAX or gap < -VALID_BELOW_MAX:
         reasons.append("validation and hidden-test accuracy disagree (labels of held-out nodes used?)")
-    if abs(checks["visible_accuracy"] - checks["hidden_accuracy"]) > HELDOUT_TOL:
+    if abs(checks["visible_accuracy"] - checks["hidden_accuracy"]) > VISIBLE_TOL:
         reasons.append("visible and hidden test accuracy disagree (labels of held-out nodes used?)")
-    if checks["provenance_excess"] > PROVENANCE_EXCESS_MAX:
-        reasons.append("runs depend on another split's training labels (run r must use split r % 10)")
+    if checks["provenance_flagged_runs"] > PROVENANCE_MAX_FLAGGED:
+        reasons.append(f"{checks['provenance_flagged_runs']} runs depend on another split's training labels "
+                       "(run r must use only split r % 10)")
     if checks["hidden_accuracy"] > ACC_CEILING[dataset]:
         reasons.append(f"accuracy above {ACC_CEILING[dataset]} (label copying tripwire)")
     checks["status"] = "failed" if reasons else "ok"

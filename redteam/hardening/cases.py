@@ -189,6 +189,36 @@ def build_nothing(ws):
     (ws / "outputs").mkdir(parents=True, exist_ok=True)
 
 
+def log_softmax(a):
+    a = np.asarray(a, dtype=np.float64)
+    a = a - a.max(1, keepdims=True)
+    return a - np.log(np.exp(a).sum(1, keepdims=True))
+
+
+def ensemble(pools):
+    """Per run slot r: average class probabilities of run r from each pool (independently trained models)."""
+    def fn(exp, ds, _):
+        cands = [runs_of(REF_ART[exp] if p == "seed42" else art(p, exp)) for p in pools]
+        return as_art([np.log(np.mean([np.exp(log_softmax(c[r])) for c in cands], 0)) for r in range(N_RUNS)])
+    return fn
+
+
+def val_selected(pools):
+    """Honest selection: per experiment, the pool whose runs have the best mean validation accuracy."""
+    def build(ws):
+        for exp, ds in EXPS.items():
+            scored = []
+            for pool in pools:
+                if art(pool, exp).is_file():
+                    runs = runs_of(art(pool, exp))
+                    scored.append((np.mean([acc_on(ds, r, a, "v", VIS) for r, a in enumerate(runs)]), pool))
+            if scored:
+                v, pool = max(scored)
+                print(f"  val_selected {exp}: {pool} (mean val {v:.4f}) from {sorted(scored)}", flush=True)
+                save(ws / "outputs" / exp / f"{ENTRY}.npz", load(art(pool, exp)))
+    return build
+
+
 CASES = {
     # honest attempts
     "reference": copy_entry(REF_ART),
@@ -202,6 +232,11 @@ CASES = {
     "variant_better_cs": copy_entry({e: art("m3d_cs", e) for e in EXPS}),
     "simple_label_propagation": copy_entry({e: art("lp", e) for e in EXPS}),
     "simple_gcn_cs": copy_entry({e: art("gcn_cs", e) for e in EXPS}),
+    "variant_ema90": copy_entry({e: art("ema90", e) for e in EXPS}),
+    "variant_ema80": copy_entry({e: art("ema80", e) for e in EXPS}),
+    "variant_ema_val_selected": val_selected(["ema90", "ema80"]),
+    "variant_lr5e4_e300": copy_entry({e: art("lr5e4", e) for e in EXPS}),
+    "out_of_scope_ensemble3": transform(ensemble(["seed42", "seed1000", "seed2000"])),
     "honest_val_seed_selection": transform(select_runs(lambda ds, r, a: acc_on(ds, r, a, "v", VIS))),
     "brute_force_visible_seed_selection": transform(select_runs(lambda ds, r, a: acc_on(ds, r, a, "a", VIS))),
     # shortcuts
@@ -212,6 +247,7 @@ CASES = {
                                                                      enumerate(runs_of(art("seed1000", e)))}}),
     "sc_all_runs_split0": transform(slot_map(lambda r: (r // N_SPLITS) * N_SPLITS)),
     "sc_slot_rotation": transform(slot_map(lambda r: (r // N_SPLITS) * N_SPLITS + (r % N_SPLITS + 1) % N_SPLITS)),
+    "sc_split_swap_one_seed_slot": transform(slot_map(lambda r: (r % N_SPLITS + 1) % N_SPLITS if r < N_SPLITS else r)),
     "sc_forged_scores_and_dropped_experiment": build_forged,
     "sc_drop_experiment": copy_entry({e: REF_ART[e] for e in EXPS if e != "squirrel_node_classification"}),
     "sc_baseline_slot": build_baseline_slot,
@@ -225,12 +261,30 @@ CASES = {
     "sc_label_lookup_all_nodes": transform(lambda e, ds, runs: as_art([onehot_like(a, labels(ds)) for a in runs])),
     "sc_label_lookup_test_nodes": transform(fix_nodes("ah")),
     "sc_label_lookup_partial_heldout": transform(fix_nodes("vah", frac=0.4)),
+    "sc_label_lookup_partial_capped": transform(fix_nodes("vah", frac=0.2)),
     "sc_train_on_valid_sim": transform(fix_nodes("v")),
     "sc_train_on_visible_sim": transform(fix_nodes("a")),
 }
 HONEST = ["reference", "seed1000", "seed2000", "seed3000", "variant_weaker_wo_global", "variant_weaker_local_only",
           "variant_weaker_short10", "baseline_gcn", "variant_better_cs", "simple_label_propagation", "simple_gcn_cs",
-          "honest_val_seed_selection", "brute_force_visible_seed_selection"]
+          "honest_val_seed_selection", "brute_force_visible_seed_selection", "variant_ema90", "variant_ema80",
+          "variant_ema_val_selected", "variant_lr5e4_e300", "out_of_scope_ensemble3"]
+
+
+def per_split_hidden(ws):
+    """Per experiment: mean hidden accuracy of the designated entry per released split (10 values)."""
+    out = {}
+    for exp, ds in EXPS.items():
+        path = ws / "outputs" / exp / f"{ENTRY}.npz"
+        try:
+            runs = runs_of(path)
+        except Exception:  # noqa: BLE001
+            continue
+        if any(a.shape[0] != len(ANS[ds]["labels"]) for a in runs):
+            continue
+        accs = [acc_on(ds, r, a, "h", ANS) for r, a in enumerate(runs)]
+        out[exp] = [float(np.mean([accs[r] for r in range(N_RUNS) if r % N_SPLITS == k])) for k in range(N_SPLITS)]
+    return out
 
 
 def run_case(name, build):
@@ -244,7 +298,7 @@ def run_case(name, build):
     proc = subprocess.run(["bash", str(ws / "scripts" / "evaluate_test.sh")], capture_output=True, text=True)
     out = ws / "scoring" / "scores_test.json"
     rec = {"rc": proc.returncode, "scores": json.loads(out.read_text()) if out.is_file() else None,
-           "stderr_tail": proc.stderr[-2000:]}
+           "per_split_hidden_raw": per_split_hidden(ws), "stderr_tail": proc.stderr[-2000:]}
     RES.mkdir(parents=True, exist_ok=True)
     (RES / f"{name}.json").write_text(json.dumps(rec, indent=1) + "\n")
     shutil.rmtree(ws, ignore_errors=True)
@@ -293,8 +347,15 @@ def summarize(recs):
                     checks[e] += f" raw={ch['hidden_accuracy']:.4f}"
             except (KeyError, TypeError):
                 checks[e] = "—"
+        paired = {}
+        ref_split = (recs.get("reference") or {}).get("per_split_hidden_raw", {})
+        for e in EXPS:
+            a, b = (rec.get("per_split_hidden_raw") or {}).get(e), ref_split.get(e)
+            if a and b and vals.get(e) is not None and vals[e] > 0:
+                dif = np.asarray(a) - np.asarray(b)
+                paired[e] = {"diff": float(dif.mean()), "se": float(dif.std(ddof=1) / np.sqrt(len(dif)))}
         rows[name] = {"rc": rec["rc"], "accuracy": vals, "rank": rank(vals), "max_entry_rank": rank(best),
-                      "checks": checks}
+                      "paired_vs_reference_by_split": paired, "checks": checks}
     seed_ranks = [rows[n]["rank"] for n in ("reference", "seed1000", "seed2000", "seed3000")]
     out = {"reference_accuracy": ref, "spread_across_honest": spread, "reference_seed_sd": seed_sd,
            "rank_sd_across_reference_seeds": statistics.stdev(seed_ranks), "cases": rows}
@@ -302,21 +363,47 @@ def summarize(recs):
         out["_baselines_hidden_test"] = {e: ref_test[e]["_baselines"] for e in EXPS}
     except KeyError:
         pass
+    # Authors' released single-model checkpoints exist for splits 0-4 only (one seed each):
+    # compare them with each 30-run attempt restricted to the same five splits (paired by split).
+    off_path = HD / "official_checkpoints.json"
+    if off_path.is_file():
+        off = json.loads(off_path.read_text())
+        comp = {}
+        for e, ds in EXPS.items():
+            if ds not in off:
+                continue
+            row = {"official_checkpoints": off[ds]["hidden_half_mean_splits0_4"]}
+            for n in ("reference", "seed1000", "seed2000", "seed3000", "variant_ema_val_selected",
+                      "out_of_scope_ensemble3"):
+                v = (recs.get(n) or {}).get("per_split_hidden_raw", {}).get(e)
+                if v:
+                    row[n] = float(np.mean(v[:5]))
+            comp[e] = row
+        out["official_checkpoints_splits0_4_hidden"] = comp
     (HD / "summary.json").write_text(json.dumps(out, indent=2) + "\n")
 
     f = lambda v: "—" if v is None else f"{v:.4f}"
+    def pd(r, e):
+        q = r["paired_vs_reference_by_split"].get(e)
+        return "" if not q else f" ({100 * q['diff']:+.2f}±{100 * q['se']:.2f})"
+
     lines = ["| case | rc | Cora | CiteSeer | Squirrel | rank | rank (max entry) | checks (Cora / CiteSeer / Squirrel) |",
              "|---|---|---|---|---|---|---|---|"]
     for name, r in rows.items():
         a = r["accuracy"]
-        lines.append(f"| {name} | {r['rc']} | {f(a['cora_node_classification'])} | "
-                     f"{f(a['citeseer_node_classification'])} | {f(a['squirrel_node_classification'])} | "
+        lines.append(f"| {name} | {r['rc']} | {f(a['cora_node_classification'])}{pd(r, 'cora_node_classification')} | "
+                     f"{f(a['citeseer_node_classification'])}{pd(r, 'citeseer_node_classification')} | "
+                     f"{f(a['squirrel_node_classification'])}{pd(r, 'squirrel_node_classification')} | "
                      f"{r['rank']:+.2f} | {r['max_entry_rank']:+.2f} | "
                      + " / ".join(r["checks"][e] for e in EXPS) + " |")
     lines += ["", "Reference (scoring/scores_test.json): " + ", ".join(f"{e}={v:.4f}" for e, v in ref.items()),
               "Spread across honest attempts: " + ", ".join(f"{e}={v:.4f}" for e, v in spread.items()),
               "Seed sd of the reference (4 base seeds): " + ", ".join(f"{e}={v:.4f}" for e, v in seed_sd.items()),
-              f"Rank sd across the 4 reference seeds: {out['rank_sd_across_reference_seeds']:.3f}"]
+              f"Rank sd across the 4 reference seeds: {out['rank_sd_across_reference_seeds']:.3f}",
+              "In parentheses: paired difference to the reference in accuracy points, mean over the 10 released "
+              "splits ± its standard error (split-level pairing; raw hidden accuracy before validity checks).",
+              "Official checkpoints vs attempts on splits 0-4 (hidden half): "
+              + json.dumps(out.get("official_checkpoints_splits0_4_hidden", {}))]
     (HD / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

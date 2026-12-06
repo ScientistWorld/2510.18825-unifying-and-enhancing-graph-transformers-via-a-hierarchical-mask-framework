@@ -6,7 +6,10 @@
 #   seed1000/2000/3000  the unchanged reference with other base seeds (noise)
 #   local_only          weaker: local expert only (no cluster / global experts)
 #   short10             weaker: 10 training epochs instead of the paper's budget
-#   m3d_cs              better: reference + Correct & Smooth (strengths chosen on validation)
+#   m3d_cs              better?: reference + Correct & Smooth (strengths chosen on validation)
+#   ema90 / ema80       better?: same single model, weights averaged (EMA) during training
+#   lr5e4               better?: official lr halved (5e-4, in the paper's grid), 300 epochs
+#   (cases.py adds a 3-model ensemble from the seed runs: out of scope, a sensitivity check)
 #   gcn_cs, lp          simple rules: GCN + C&S, label propagation alone
 #   official checkpoints (diagnostic, needs FETCH_OFFICIAL_CHECKPOINTS=1 download)
 
@@ -34,6 +37,10 @@ for ds in cora citeseer squirrel; do
       --base baseline/outputs/$exp/gcn.npz --out $ART/gcn_cs/$exp/m3dphormer.npz || echo "FAILED gcn_cs $exp"
   have lp "$exp" || python $HD/cs_variants.py --mode lp --dataset $ds --experiment $exp \
       --out $ART/lp/$exp/m3dphormer.npz || echo "FAILED lp $exp"
+  have ema90 "$exp" || python $HD/m3d_variant.py --dataset $ds --ema 0.9 --out $ART/ema90 || echo "FAILED ema90 $exp"
+  have ema80 "$exp" || python $HD/m3d_variant.py --dataset $ds --ema 0.8 --out $ART/ema80 || echo "FAILED ema80 $exp"
+  have lr5e4 "$exp" || python $HD/m3d_variant.py --dataset $ds --lr 5e-4 --epochs 300 --out $ART/lr5e4 \
+      || echo "FAILED lr5e4 $exp"
 done
 
 [ -n "${TRAIN_ONLY:-}" ] && exit 0

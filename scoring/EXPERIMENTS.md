@@ -1,13 +1,15 @@
 # Experiment Overview
 
+All three experiments measure the same thing on different graphs: how accurately a method labels held-out nodes when it is given the graph, the node features and the labels of one split's training nodes. Each is averaged over 30 runs (10 released splits x 3 seeds) and scored on a fixed hidden half of each split's test nodes. Runs that use labels they should not see (another split's training nodes, validation or test nodes) fail the experiment.
+
 ## cora_node_classification
 
-This experiment tests whether a reproduced graph learning system succeeds on the paper's compact citation-network benchmark under the same released data split. It measures overall task success through held-out node-label accuracy and reports run-to-run variability when multiple runs are available.
-
-## cora_matched_ablation
-
-This experiment tests whether the full submitted system outperforms a matched ablated version on the same Cora split and training budget. Its purpose is to check that the reported gain is tied to the modeled design difference rather than unrelated data, split, or compute choices.
+A compact citation graph where linked papers usually share a topic. It tests whether a method is at least as good as standard graph neural networks in the regime where local evidence is strong. Simple baselines are already close to the reference here, so gains are small and must be consistent across splits.
 
 ## citeseer_node_classification
 
-This experiment repeats the main held-out node-label prediction comparison on a second citation graph. It checks whether the observed improvement is not limited to a single dataset while keeping the same artifact format and scoring metric.
+A second, sparser citation graph with weaker homophily and many poorly connected nodes. It checks that an improvement is not specific to one dataset; here the reference is clearly ahead of the standard baseline.
+
+## squirrel_node_classification
+
+A heterophilous Wikipedia page network (the filtered version without duplicate nodes), where linked pages often have different labels and accuracies are low. It is where the paper's own method is weakest and where combining evidence beyond the immediate neighbourhood matters most, so it leaves the most room for a better method.

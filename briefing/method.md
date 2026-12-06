@@ -8,7 +8,7 @@ The paper proposes M3Dphormer, a graph transformer built around a hierarchical m
 
 M3Dphormer builds three interaction scopes for each graph. The local scope uses the original graph adjacency. The cluster scope partitions nodes with METIS, adds virtual cluster nodes, and masks attention so nodes interact through their cluster context. The global scope adds label-semantic virtual nodes, with each class represented by multiple global nodes connected to training nodes of that class and to other nodes through the global mask.
 
-Each layer routes information through local, cluster, and global branches with a bi-level gate. The local branch uses a GAT-style local expert, while cluster and global branches use transformer attention under their masks. The official implementation also includes dual dense/sparse attention paths selected by mask density.
+Each layer routes information through local, cluster, and global branches with a bi-level gate. The local branch uses a GAT-style local expert (a GCN-style one on Squirrel, per the official configuration), while cluster and global branches use transformer attention under their masks. Training minimises cross-entropy on the split's training nodes plus the label-semantic global nodes, and each run keeps the epoch with the best validation accuracy. The official implementation also includes dual dense/sparse attention paths selected by mask density.
 
 ## Main Claims
 

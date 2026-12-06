@@ -1,12 +1,15 @@
 #!/bin/bash
-# Hardening job. Trains everything first (reference first and alone), then
-# scores; each stage reports failure without blocking the next one, so a
-# scoring bug can be fixed and rescored without retraining.
+# Hardening job (final iteration). The reference and baseline artifacts from the
+# previous job are reused: no code they run on changed (only eval/ did), so the
+# reference is rescored, not retrained (delete outputs/ and baseline/outputs/ to
+# retrain from scratch; scripts/reproduce.sh then trains the reference first and alone).
+#   1. score the reference with the fixed evaluators (train + hidden test)
+#   2. train the extra variants (EMA, lower learning rate) into tmp/hardening/art/
+#   3. replay every honest / shortcut case through the hidden test and rank it
+# Each stage reports failure without blocking the next one.
 
 cd /home/user
 
-python eval/test/build_answers.py || echo "STAGE FAILED: build_answers"
-TRAIN_ONLY=1 bash scripts/reproduce.sh || echo "STAGE FAILED: reference + baseline training"
-TRAIN_ONLY=1 bash redteam/hardening/run_all.sh || echo "STAGE FAILED: hardening training"
 bash scripts/reproduce.sh || echo "STAGE FAILED: reference scoring"
+TRAIN_ONLY=1 bash redteam/hardening/run_all.sh || echo "STAGE FAILED: hardening training"
 bash redteam/hardening/run_all.sh || echo "STAGE FAILED: hardening cases"

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening verification: rebuild hidden-test answers, train reference (30 runs x Cora/CiteSeer/Squirrel), GCN + W/O Global baselines, 3 extra reference seeds, weaker/better variants, then score and replay all shortcut cases through the new hidden test."
+notes: "Hardening check: rescore reference with fixed evaluators (per-run split-provenance test, asymmetric validation window, oracle-bound ceilings); train EMA / lower-lr single-model variants; replay all honest and shortcut cases through the hidden test."
