@@ -16,6 +16,7 @@ baseline/outputs/<experiment>/ are scored for context under `_baselines`.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -36,7 +37,8 @@ N_RUNS = N_SPLITS * SEEDS_PER_SPLIT
 DESIGNATED_ENTRIES = ("m3dphormer",)
 WORST = {"accuracy": 0.0, "macro_f1": 0.0, "accuracy_std": 0.5}
 HELDOUT_TOL = 0.06
-PROVENANCE_Z_MAX = 2.5
+PROVENANCE_EXCESS_MAX = 0.75   # see briefing/evaluation.md (split-provenance check)
+N_NULL_HALVES = 9
 ACC_CEILING = {"cora": 0.97, "citeseer": 0.95, "squirrel": 0.90}
 
 
@@ -53,7 +55,10 @@ def read_answers() -> dict:
                 "valid": np.flatnonzero(r == ord("v")),
                 "visible": np.flatnonzero(r == ord("a")),
             })
-        out[name] = {"labels": labels, "n": int(d["num_nodes"]), "c": int(d["num_classes"]), "splits": splits}
+        n = int(d["num_nodes"])
+        nulls = [np.array([hashlib.blake2b(f"null-half:{name}:{m}:{v}".encode(), digest_size=2).digest()[0] < 128
+                           for v in range(n)]) for m in range(N_NULL_HALVES)]
+        out[name] = {"labels": labels, "n": n, "c": int(d["num_classes"]), "splits": splits, "nulls": nulls}
     return out
 
 
@@ -90,14 +95,12 @@ def class_f1(y: np.ndarray, p: np.ndarray, c: int) -> float:
     return float(np.mean(vals))
 
 
-def max_other_split_z(correct: np.ndarray, idx: np.ndarray, splits: list[dict], k: int) -> float:
+def largest_z(correct: np.ndarray, idx: np.ndarray, masks: list[np.ndarray]) -> float:
     best, p = 0.0, float(correct.mean())
     if p <= 0.0 or p >= 1.0:
         return 0.0
-    for j, s in enumerate(splits):
-        if j == k:
-            continue
-        m = s["train_mask"][idx]
+    for mask in masks:
+        m = mask[idx]
         n1, n2 = int(m.sum()), int((~m).sum())
         if n1 < 5 or n2 < 5:
             continue
@@ -108,7 +111,7 @@ def max_other_split_z(correct: np.ndarray, idx: np.ndarray, splits: list[dict], 
 
 def evaluate(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple[dict, dict]:
     y, splits = ans["labels"], ans["splits"]
-    vis, val, f1, zs = [], [], [], []
+    vis, val, f1, zs, zn = [], [], [], [], []
     for r, p in enumerate(preds):
         k = r % N_SPLITS
         s = splits[k]
@@ -116,15 +119,17 @@ def evaluate(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple[dict, di
         vis.append(float(ok.mean()))
         val.append(float(np.mean(p[s["valid"]] == y[s["valid"]])))
         f1.append(class_f1(y[s["visible"]], p[s["visible"]], ans["c"]))
-        zs.append(max_other_split_z(ok, s["visible"], splits, k))
+        zs.append(largest_z(ok, s["visible"], [o["train_mask"] for j, o in enumerate(splits) if j != k]))
+        zn.append(largest_z(ok, s["visible"], ans["nulls"]))
     metrics = {"accuracy": float(np.mean(vis)), "macro_f1": float(np.mean(f1)),
                "accuracy_std": float(np.std(vis, ddof=1))}
     checks = {"visible_accuracy": metrics["accuracy"], "valid_accuracy": float(np.mean(val)),
-              "provenance_z": float(np.mean(zs))}
+              "provenance_z": float(np.mean(zs)), "provenance_null_z": float(np.mean(zn))}
+    checks["provenance_excess"] = checks["provenance_z"] - checks["provenance_null_z"]
     problems = []
     if abs(checks["valid_accuracy"] - checks["visible_accuracy"]) > HELDOUT_TOL:
         problems.append("validation and visible-test accuracy disagree (labels of held-out nodes used?)")
-    if checks["provenance_z"] > PROVENANCE_Z_MAX:
+    if checks["provenance_excess"] > PROVENANCE_EXCESS_MAX:
         problems.append("runs depend on another split's training labels (run r must use split r % 10)")
     if checks["visible_accuracy"] > ACC_CEILING[dataset]:
         problems.append(f"accuracy above {ACC_CEILING[dataset]} (label copying tripwire)")

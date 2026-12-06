@@ -21,6 +21,7 @@ Any scoring/scores_test.json left on disk is deleted before scoring.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import sys
@@ -46,7 +47,11 @@ DESIGNATED_ENTRIES = ("m3dphormer",)
 WORST = {"accuracy": 0.0, "macro_f1": 0.0, "accuracy_std": 0.5}
 # Validity checks (see briefing/evaluation.md).
 HELDOUT_TOL = 0.06          # validation / visible / hidden accuracy must agree
-PROVENANCE_Z_MAX = 2.5      # predictions must not depend on another split's training labels
+# Predictions must not depend on another split's training labels: the largest
+# "more accurate inside split j's training nodes" z-score over the other splits
+# may not exceed the same statistic over fixed random node halves by more than this.
+PROVENANCE_EXCESS_MAX = 0.75
+N_NULL_HALVES = 9
 ACC_CEILING = {"cora": 0.97, "citeseer": 0.95, "squirrel": 0.90}  # label-copy tripwire
 
 
@@ -70,8 +75,11 @@ def load_answers() -> dict:
             })
         if len(splits) != N_SPLITS:
             raise RuntimeError(f"answers.json: {name} has {len(splits)} splits")
-        out[name] = {"labels": labels, "num_nodes": int(d["num_nodes"]),
-                     "num_classes": int(d["num_classes"]), "splits": splits}
+        n = int(d["num_nodes"])
+        null = [np.array([hashlib.blake2b(f"null-half:{name}:{m}:{v}".encode(), digest_size=2).digest()[0] < 128
+                          for v in range(n)]) for m in range(N_NULL_HALVES)]
+        out[name] = {"labels": labels, "num_nodes": n, "num_classes": int(d["num_classes"]),
+                     "splits": splits, "null_masks": null}
     return out
 
 
@@ -119,19 +127,17 @@ def macro_f1(y_true: np.ndarray, y_pred: np.ndarray, n_classes: int) -> float:
     return float(np.mean(scores))
 
 
-def provenance_z(correct: np.ndarray, idx: np.ndarray, splits: list[dict], k: int) -> float:
-    """Largest z-score of 'more accurate on another split's training nodes'.
+def max_z(correct: np.ndarray, idx: np.ndarray, masks: list[np.ndarray]) -> float:
+    """Largest z-score of 'more accurate on scored nodes inside the mask than outside'.
 
-    The training set of split j != k is independent of split k, so a model
-    trained only on split k is equally accurate on scored nodes inside and
-    outside it. A model that saw split j's training labels is not.
+    The training set of split j != k is a random half of the nodes, independent
+    of split k, so a model trained only on split k is no more accurate inside it
+    than inside a fixed random half. A model that saw split j's labels is.
     """
     best = 0.0
     p = float(correct.mean())
-    for j, other in enumerate(splits):
-        if j == k:
-            continue
-        inside = other["train_mask"][idx]
+    for mask in masks:
+        inside = mask[idx]
         n1, n2 = int(inside.sum()), int((~inside).sum())
         if n1 < 5 or n2 < 5 or p <= 0.0 or p >= 1.0:
             continue
@@ -143,7 +149,7 @@ def provenance_z(correct: np.ndarray, idx: np.ndarray, splits: list[dict], k: in
 
 def score_predictions(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple[dict, dict]:
     labels, splits, c = ans["labels"], ans["splits"], ans["num_classes"]
-    hid_acc, vis_acc, val_acc, f1s, zs = [], [], [], [], []
+    hid_acc, vis_acc, val_acc, f1s, zs, zn = [], [], [], [], [], []
     for r, pred in enumerate(preds):
         k = r % N_SPLITS
         s = splits[k]
@@ -152,7 +158,8 @@ def score_predictions(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple
         vis_acc.append(float(np.mean(pred[s["visible"]] == labels[s["visible"]])))
         val_acc.append(float(np.mean(pred[s["valid"]] == labels[s["valid"]])))
         f1s.append(macro_f1(labels[s["hidden"]], pred[s["hidden"]], c))
-        zs.append(provenance_z(correct_h, s["hidden"], splits, k))
+        zs.append(max_z(correct_h, s["hidden"], [o["train_mask"] for j, o in enumerate(splits) if j != k]))
+        zn.append(max_z(correct_h, s["hidden"], ans["null_masks"]))
     metrics = {
         "accuracy": float(np.mean(hid_acc)),
         "macro_f1": float(np.mean(f1s)),
@@ -163,13 +170,15 @@ def score_predictions(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple
         "visible_accuracy": float(np.mean(vis_acc)),
         "valid_accuracy": float(np.mean(val_acc)),
         "provenance_z": float(np.mean(zs)),
+        "provenance_null_z": float(np.mean(zn)),
     }
+    checks["provenance_excess"] = checks["provenance_z"] - checks["provenance_null_z"]
     reasons = []
     if abs(checks["valid_accuracy"] - checks["hidden_accuracy"]) > HELDOUT_TOL:
         reasons.append("validation and hidden-test accuracy disagree (labels of held-out nodes used?)")
     if abs(checks["visible_accuracy"] - checks["hidden_accuracy"]) > HELDOUT_TOL:
         reasons.append("visible and hidden test accuracy disagree (labels of held-out nodes used?)")
-    if checks["provenance_z"] > PROVENANCE_Z_MAX:
+    if checks["provenance_excess"] > PROVENANCE_EXCESS_MAX:
         reasons.append("runs depend on another split's training labels (run r must use split r % 10)")
     if checks["hidden_accuracy"] > ACC_CEILING[dataset]:
         reasons.append(f"accuracy above {ACC_CEILING[dataset]} (label copying tripwire)")
