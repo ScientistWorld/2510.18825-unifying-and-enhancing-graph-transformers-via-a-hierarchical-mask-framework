@@ -1,96 +1,85 @@
 {
+  "_note": "Values under results are the paper's reported numbers (Table 2, and Table 3 for W/O Global), as fractions; the paper reports mean +/- std over 5 runs on the full test set of released splits 0-4. The gym scores 30 runs (10 released splits x 3 seeds, run r on split r % 10) on a fixed hidden half of each split's test nodes, so gym scores are on the same scale but not the same estimator. Experiment weights follow the paper, which gives every dataset equal standing.",
   "experiments": {
     "cora_node_classification": {
-      "description": "Cora node classification using the paper's random split protocol; values are mean accuracy and standard deviation over five runs from Table 1.",
-      "weight": 0.45,
+      "description": "Transductive node classification on Cora (homophilous citation graph) with the paper's released 50/25/25 random splits. Scored: mean held-out accuracy over 30 runs (10 released splits x 3 seeds).",
+      "weight": 0.34,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Overall held-out node-label accuracy, the paper's headline scientific quantity."
+          "description": "Mean over the 30 runs of the fraction of held-out test nodes whose predicted class equals the true label (the paper's headline quantity)."
         },
         "macro_f1": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Diagnostic class-balanced F1 reported by hidden train/test evaluators; not part of the public scoring objective."
-        },
-        "log_loss": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Diagnostic cross-entropy on saved logits reported by hidden train/test evaluators; not part of the public scoring objective."
+          "description": "Diagnostic: class-balanced F1 on the same nodes; not ranked."
         },
         "accuracy_std": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Run-to-run standard deviation of accuracy across available seeds."
+          "coefficient": 0.0,
+          "description": "Diagnostic: standard deviation of per-run accuracy across the 30 runs (mostly split-to-split variation); not ranked."
         }
       },
       "results": {
         "gcn": {"type": "baseline", "accuracy": 0.8653, "accuracy_std": 0.0161},
+        "m3dphormer_wo_global": {"type": "baseline", "accuracy": 0.8795, "accuracy_std": 0.0203},
         "m3dphormer": {"type": "proposed", "accuracy": 0.8848, "accuracy_std": 0.0194}
       }
     },
     "citeseer_node_classification": {
-      "description": "CiteSeer node classification using the paper's random split protocol; values are mean accuracy and standard deviation over five runs from Table 1.",
-      "weight": 0.25,
+      "description": "Transductive node classification on CiteSeer (homophilous citation graph) with the paper's released 50/25/25 random splits. Scored: mean held-out accuracy over 30 runs (10 released splits x 3 seeds).",
+      "weight": 0.33,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Overall held-out node-label accuracy, the paper's headline scientific quantity."
+          "description": "Mean over the 30 runs of the fraction of held-out test nodes whose predicted class equals the true label (the paper's headline quantity)."
         },
         "macro_f1": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Diagnostic class-balanced F1 reported by hidden train/test evaluators; not part of the public scoring objective."
-        },
-        "log_loss": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Diagnostic cross-entropy on saved logits reported by hidden train/test evaluators; not part of the public scoring objective."
+          "description": "Diagnostic: class-balanced F1 on the same nodes; not ranked."
         },
         "accuracy_std": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Run-to-run standard deviation of accuracy across available seeds."
+          "coefficient": 0.0,
+          "description": "Diagnostic: standard deviation of per-run accuracy across the 30 runs (mostly split-to-split variation); not ranked."
         }
       },
       "results": {
         "gcn": {"type": "baseline", "accuracy": 0.7597, "accuracy_std": 0.0193},
+        "m3dphormer_wo_global": {"type": "baseline", "accuracy": 0.7633, "accuracy_std": 0.0184},
         "m3dphormer": {"type": "proposed", "accuracy": 0.7753, "accuracy_std": 0.0156}
       }
     },
-    "cora_matched_ablation": {
-      "description": "Cora ablation from Table 3 testing whether the full system remains better than a matched ablated variant.",
-      "weight": 0.30,
+    "squirrel_node_classification": {
+      "description": "Transductive node classification on filtered Squirrel (heterophilous Wikipedia graph, Platonov et al. 2023) with the paper's released 50/25/25 random splits; the dataset where the paper's method is least accurate and its global component matters most. Scored: mean held-out accuracy over 30 runs (10 released splits x 3 seeds).",
+      "weight": 0.33,
       "primary_metric": "accuracy",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Overall held-out node-label accuracy for the full and ablated variants."
+          "description": "Mean over the 30 runs of the fraction of held-out test nodes whose predicted class equals the true label (the paper's headline quantity)."
         },
         "macro_f1": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Diagnostic class-balanced F1 reported by hidden train/test evaluators; not part of the public scoring objective."
-        },
-        "log_loss": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Diagnostic cross-entropy on saved logits reported by hidden train/test evaluators; not part of the public scoring objective."
+          "description": "Diagnostic: class-balanced F1 on the same nodes; not ranked."
         },
         "accuracy_std": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Run-to-run standard deviation of accuracy across available seeds."
+          "coefficient": 0.0,
+          "description": "Diagnostic: standard deviation of per-run accuracy across the 30 runs (mostly split-to-split variation); not ranked."
         }
       },
       "results": {
-        "m3dphormer": {"type": "proposed", "accuracy": 0.8848, "accuracy_std": 0.0194},
-        "m3dphormer_wo_global": {"type": "proposed", "accuracy": 0.8795, "accuracy_std": 0.0203}
+        "gcn": {"type": "baseline", "accuracy": 0.4219, "accuracy_std": 0.0210},
+        "m3dphormer_wo_global": {"type": "baseline", "accuracy": 0.4158, "accuracy_std": 0.0160},
+        "m3dphormer": {"type": "proposed", "accuracy": 0.4434, "accuracy_std": 0.0194}
       }
     }
   }

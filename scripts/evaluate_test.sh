@@ -1,19 +1,16 @@
 #!/bin/bash
-# Evaluate the held-out anti-shortcut test slice from saved prediction artifacts.
+# Hidden-test scoring of every prediction artifact on disk.
 #
-# Usage mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_test.sh [experiment]
+#   bash scripts/evaluate_test.sh          (no arguments)
 #
-# With no experiment argument, every experiment and method entry present in
-# scoring/scores_train.json is scored on the held-out slice. If train scores do
-# not exist, this falls back to enumerating artifacts from disk for standalone
-# smoke use.
+# Scores outputs/<experiment>/*.npz for every experiment defined by the hidden
+# evaluator (eval/test/), against answers that live only in eval/test/. Writes
+# scoring/scores_test.json (any old copy is deleted first). Each entry is scored
+# independently; a missing, malformed or invalid artifact gets worst values.
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
-
-experiment="${1:-all}"
-python eval/test/evaluate_predictions.py --experiment "$experiment" --scores scoring/scores_test.json
+python eval/test/evaluate_predictions.py --scores scoring/scores_test.json

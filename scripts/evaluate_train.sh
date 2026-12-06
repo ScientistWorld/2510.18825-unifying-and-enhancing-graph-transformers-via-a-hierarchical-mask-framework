@@ -1,18 +1,17 @@
 #!/bin/bash
-# Evaluate the visible anti-shortcut train slice from saved prediction artifacts.
+# Visible-slice scoring of every prediction artifact on disk.
 #
-# Usage mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_train.sh [experiment]
+#   bash scripts/evaluate_train.sh [experiment]
 #
-# With no experiment argument, all experiments from scoring/reference.json are
-# scored. The evaluator enumerates method artifacts from outputs/<experiment>/*.npz
-# and writes scoring/scores_train.json.
+# Scores outputs/<experiment>/*.npz on the visible half of each released split's
+# test nodes and writes scoring/scores_train.json. With no argument every
+# experiment is scored. Baseline artifacts under baseline/outputs/ are reported
+# for context under `_baselines`.
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
-
 experiment="${1:-all}"
 python eval/train/evaluate_predictions.py --experiment "$experiment" --scores scoring/scores_train.json

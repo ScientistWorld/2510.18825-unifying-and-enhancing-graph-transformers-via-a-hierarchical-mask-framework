@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Run the paper method or a baseline and save prediction artifacts.
+"""Run the paper method (M3Dphormer) or a baseline and save prediction artifacts.
 
-The M3Dphormer path uses the official implementation in method/M3Dphormer.
-The evaluator intentionally lives in eval/ and only reads the artifacts saved
-here, so future methods can be swapped in without importing this file.
+The M3Dphormer path uses the official implementation in method/M3Dphormer
+(hierarchical local / cluster / label-global masks, bi-level expert routing,
+dual dense/sparse attention) with the official per-dataset hyperparameters.
+The evaluator lives in eval/ and only reads the saved logits.
+
+Protocol: run r (r = 0 .. runs-1) trains on released split r % 10 with seed
+seed + r, selects the epoch with the best validation accuracy, and saves the
+logits of all real nodes at that epoch as logits_run_<r>.
 """
 
 from __future__ import annotations
@@ -20,7 +25,6 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch_geometric.datasets import Planetoid
 from torch_geometric.nn import GCNConv
 from torch_geometric.utils import add_self_loops, remove_self_loops, to_undirected
 
@@ -56,63 +60,59 @@ def load_released_splits(dataset: str) -> list[dict[str, torch.Tensor]]:
     if not split_path.exists():
         raise FileNotFoundError(f"Missing released split file: {split_path}")
     split = np.load(split_path, allow_pickle=True)
-    out = []
-    for run_split in split:
-        out.append(
-            {
-                "train": torch.from_numpy(np.asarray(run_split["train"])).long(),
-                "valid": torch.from_numpy(np.asarray(run_split["valid"])).long(),
-                "test": torch.from_numpy(np.asarray(run_split["test"])).long(),
-            }
-        )
-    return out
+    return [
+        {k: torch.from_numpy(np.asarray(s[k])).long() for k in ("train", "valid", "test")}
+        for s in split
+    ]
+
+
+N_SPLITS = 10  # the gym protocol uses the first 10 released splits
+
+
+def run_plan(args: argparse.Namespace, n_available: int) -> list[tuple[int, int]]:
+    """(split index, seed) for every run: run r uses split r % 10 and seed + r."""
+    if n_available < N_SPLITS:
+        raise ValueError(f"need {N_SPLITS} released splits, found {n_available}")
+    return [(r % N_SPLITS, args.seed + r) for r in range(args.runs)]
 
 
 def accuracy(labels: torch.Tensor, logits: torch.Tensor, idx: torch.Tensor) -> float:
-    pred = logits[idx].argmax(dim=-1)
-    return float((pred == labels[idx]).float().mean().item())
+    return float((logits[idx].argmax(dim=-1) == labels[idx]).float().mean().item())
 
 
-def save_artifact(
-    experiment: str,
-    method: str,
-    labels: torch.Tensor,
-    split_indices: dict[str, torch.Tensor] | list[dict[str, torch.Tensor]],
-    logits_by_run: list[np.ndarray],
-    metrics: dict[str, float],
-    metadata: dict[str, object],
-) -> None:
-    out_dir = ROOT / "outputs" / experiment
+def save_artifact(args: argparse.Namespace, name: str, logits_by_run: list[np.ndarray],
+                  plan: list[tuple[int, int]], metadata: dict) -> None:
+    out_dir = ROOT / args.outputs_root / args.experiment
     out_dir.mkdir(parents=True, exist_ok=True)
-    npz_path = out_dir / f"{method}.npz"
-    if isinstance(split_indices, dict):
-        split_indices_by_run = [split_indices for _ in logits_by_run]
-    else:
-        split_indices_by_run = split_indices
-    if len(split_indices_by_run) != len(logits_by_run):
-        raise ValueError("Need one split dictionary per saved logits run")
-    first_split = split_indices_by_run[0]
-    arrays = {
-        "labels": labels.detach().cpu().numpy().reshape(-1),
-        "train_idx": first_split["train"].detach().cpu().numpy(),
-        "valid_idx": first_split["valid"].detach().cpu().numpy(),
-        "test_idx": first_split["test"].detach().cpu().numpy(),
-    }
-    for i, (logits, run_split) in enumerate(zip(logits_by_run, split_indices_by_run)):
-        arrays[f"logits_run_{i}"] = logits
-        arrays[f"train_idx_run_{i}"] = run_split["train"].detach().cpu().numpy()
-        arrays[f"valid_idx_run_{i}"] = run_split["valid"].detach().cpu().numpy()
-        arrays[f"test_idx_run_{i}"] = run_split["test"].detach().cpu().numpy()
-    np.savez(npz_path, **arrays)
-
+    arrays = {f"logits_run_{r}": logits.astype(np.float32) for r, logits in enumerate(logits_by_run)}
+    np.savez(out_dir / f"{name}.npz", **arrays)
     summary = {
-        "experiment": experiment,
-        "method": method,
-        "artifact": str(npz_path.relative_to(ROOT)),
-        "metrics_from_training": metrics,
+        "experiment": args.experiment,
+        "entry": name,
+        "artifact": str((out_dir / f"{name}.npz").relative_to(ROOT)),
+        "runs": [{"run": r, "split": k, "seed": s} for r, (k, s) in enumerate(plan)],
         "metadata": metadata,
     }
-    (out_dir / f"{method}.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (out_dir / f"{name}.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(f"saved {out_dir / f'{name}.npz'}", flush=True)
+
+
+def patch_local_only() -> None:
+    """Variant switch: route every layer through the local (adjacency) expert only."""
+    mod = sys.modules["networks.M3Dphormer"]
+    cls = mod.BiAttentionMoeLayer
+    if getattr(cls, "_local_only_patched", False):
+        return
+    orig = cls.forward
+
+    def forward(self, inputs, edge_masks, need_weights=False):
+        if getattr(self, "local_only", False):
+            out, _ = self.share_experts[0](inputs, edge_masks[0], need_weights)
+            return out
+        return orig(self, inputs, edge_masks, need_weights)
+
+    cls.forward = forward
+    cls._local_only_patched = True
 
 
 def run_m3dphormer(args: argparse.Namespace) -> None:
@@ -138,7 +138,8 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
             dataset.label = dataset.label.unsqueeze(-1)
         dataset.label = dataset.label.to(device)
 
-        splits_cpu = load_released_splits(args.dataset)[: args.runs]
+        splits_cpu = load_released_splits(args.dataset)
+        plan = run_plan(args, len(splits_cpu))
 
         n = dataset.graph["num_nodes"]
         c = max(dataset.label.max().item() + 1, dataset.label.shape[1])
@@ -147,35 +148,35 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
         dataset.graph["edge_index"], _ = remove_self_loops(dataset.graph["edge_index"])
         dataset.graph["edge_index"], _ = add_self_loops(dataset.graph["edge_index"], num_nodes=n)
         dataset.graph["edge_index"] = dataset.graph["edge_index"].to(device)
-        dataset.graph["node_feat"] = dataset.graph["node_feat"].to(device)
+        dataset.graph["node_feat"] = dataset.graph["node_feat"].float().to(device)
 
-        # Official preprocessing: METIS cluster virtual nodes plus label-semantic
-        # global virtual nodes. Cached AugEdges files are used when present.
+        # Official preprocessing: METIS cluster virtual nodes (cached AugEdges file
+        # from the official release) plus label-semantic global virtual nodes.
         augment_graph(args, dataset)
         model = parse_model(args, n, c, d, c * args.global_nodes_per_class, device)
-        if args.variant == "wo_global":
-            for layer in model.layers:
+        patch_local_only()
+        for layer in model.layers:
+            if args.variant in ("wo_global", "local_only"):
                 layer.attn_moe.disable_global = True
+            if args.variant == "local_only":
+                layer.attn_moe.local_only = True
         criterion = nn.NLLLoss()
         logits_by_run: list[np.ndarray] = []
-        test_scores: list[float] = []
+        val_scores: list[float] = []
 
-        for run, split_idx_cpu in enumerate(splits_cpu):
-            fix_seed(args.seed + run)
-            # The official global-mask helper builds label-semantic virtual
-            # nodes with CPU labels/features, so keep the released split on CPU
-            # for this preprocessing step and move indices to the target device
-            # only for training/evaluation.
+        for run, (k, seed) in enumerate(plan):
+            split_idx_cpu = splits_cpu[k]
+            fix_seed(seed)
+            # The official global-mask helper builds label-semantic virtual nodes
+            # from the training nodes of this split (CPU tensors).
             modify_globalMask(args, dataset, split_idx_cpu, run)
-            split_idx = {k: v.to(device) for k, v in split_idx_cpu.items()}
+            split_idx = {key: v.to(device) for key, v in split_idx_cpu.items()}
             dataset.graph["all_feat"] = torch.cat(
-                [dataset.graph["node_feat"], dataset.graph["global_feat"]], dim=0
+                [dataset.graph["node_feat"], dataset.graph["global_feat"].float()], dim=0
             )
             model.reset_parameters()
             optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.wd)
-            best_val = -1.0
-            best_logits = None
-            best_test = -1.0
+            best_val, best_logits = -1.0, None
             for epoch in range(1, args.epochs + 1):
                 model.train()
                 optimizer.zero_grad()
@@ -183,7 +184,7 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
                 loss_nodes, loss_global = model.cls_loss(
                     logits, dataset.label, dataset.label_global, split_idx["train"], criterion
                 )
-                loss = loss_nodes if args.variant == "wo_global" else loss_nodes + loss_global
+                loss = loss_nodes if args.variant in ("wo_global", "local_only") else loss_nodes + loss_global
                 loss.backward()
                 optimizer.step()
 
@@ -193,42 +194,25 @@ def run_m3dphormer(args: argparse.Namespace) -> None:
                         model(dataset.graph["all_feat"], dataset.graph["edge_masks"]), dim=-1
                     )
                     val = float(eval_acc(dataset.label[split_idx["valid"]], eval_logits[split_idx["valid"]]).item())
-                    test = float(eval_acc(dataset.label[split_idx["test"]], eval_logits[split_idx["test"]]).item())
                 if val > best_val:
                     best_val = val
-                    best_test = test
                     best_logits = eval_logits[:n].detach().cpu().numpy()
                 if epoch % args.display_step == 0:
-                    print(
-                        f"m3dphormer run={run} epoch={epoch} val={val:.4f} "
-                        f"test={test:.4f} best_test={best_test:.4f}",
-                        flush=True,
-                    )
+                    print(f"m3dphormer[{args.variant}] {args.dataset} run={run} split={k} epoch={epoch} "
+                          f"val={val:.4f} best_val={best_val:.4f}", flush=True)
             assert best_logits is not None
             logits_by_run.append(best_logits)
-            test_scores.append(best_test)
+            val_scores.append(best_val)
+            print(f"m3dphormer[{args.variant}] {args.dataset} run={run} split={k} seed={seed} "
+                  f"best_val={best_val:.4f}", flush=True)
 
-        params = sum(p.numel() for p in model.parameters())
-        save_artifact(
-            args.experiment,
-            "m3dphormer_wo_global" if args.variant == "wo_global" else "m3dphormer",
-            dataset.label[:n].squeeze(1),
-            splits_cpu,
-            logits_by_run,
-            {
-                "accuracy_mean": float(np.mean(test_scores)),
-                "accuracy_std": float(np.std(test_scores, ddof=1)) if len(test_scores) > 1 else 0.0,
-                "params_M": params / 1_000_000,
-            },
-            {
-                "dataset": args.dataset,
-                "epochs": args.epochs,
-                "runs": args.runs,
-                "num_clusters": args.num_clusters,
-                "variant": args.variant,
-                "implements": "M3Dphormer local/cluster/global masks with bi-level routing and dual attention",
-            },
-        )
+        name = args.name or ("m3dphormer" if args.variant == "full" else f"m3dphormer_{args.variant}")
+        save_artifact(args, name, logits_by_run, plan, {
+            "dataset": args.dataset, "variant": args.variant, "epochs": args.epochs,
+            "num_clusters": args.num_clusters, "params_M": sum(p.numel() for p in model.parameters()) / 1e6,
+            "val_accuracy_mean": float(np.mean(val_scores)),
+            "implements": "M3Dphormer local/cluster/global masks with bi-level routing and dual attention",
+        })
     finally:
         os.chdir(old_cwd)
 
@@ -248,65 +232,49 @@ class GCN(nn.Module):
 
 def run_gcn(args: argparse.Namespace) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
-    planetoid_name = {"cora": "Cora", "citeseer": "CiteSeer", "pubmed": "PubMed"}[args.dataset]
-    data = Planetoid(root=str(DATA_ROOT / "Planetoid"), name=planetoid_name)[0].to(device)
-    labels = data.y
-    splits = [{k: v.to(device) for k, v in s.items()} for s in load_released_splits(args.dataset)[: args.runs]]
+    load_dataset = load_upstream_symbol("data", "load_dataset")
+    dataset = load_dataset(str(DATA_ROOT), args.dataset)
+    labels = dataset.label.reshape(-1).long().to(device)
+    x = dataset.graph["node_feat"].float().to(device)
+    edge_index = to_undirected(dataset.graph["edge_index"])
+    edge_index, _ = remove_self_loops(edge_index)
+    edge_index = edge_index.to(device)
+    splits = [{k: v.to(device) for k, v in s.items()} for s in load_released_splits(args.dataset)]
+    plan = run_plan(args, len(splits))
     logits_by_run: list[np.ndarray] = []
-    test_scores: list[float] = []
-    last_model = None
-    for run, split_idx in enumerate(splits):
-        fix_seed(args.seed + run)
-        model = GCN(data.x.size(1), args.h_dim, int(labels.max().item() + 1), args.dropout).to(device)
-        last_model = model
+    for run, (k, seed) in enumerate(plan):
+        split_idx = splits[k]
+        fix_seed(seed)
+        model = GCN(x.size(1), args.h_dim, int(labels.max().item() + 1), args.dropout).to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=args.wd)
-        best_val = -1.0
-        best_test = -1.0
-        best_logits = None
+        best_val, best_logits = -1.0, None
         for epoch in range(1, args.epochs + 1):
             model.train()
             optimizer.zero_grad()
-            logits = model(data.x, data.edge_index)
-            loss = F.cross_entropy(logits[split_idx["train"]], labels[split_idx["train"]])
-            loss.backward()
+            logits = model(x, edge_index)
+            F.cross_entropy(logits[split_idx["train"]], labels[split_idx["train"]]).backward()
             optimizer.step()
             model.eval()
             with torch.no_grad():
-                eval_logits = model(data.x, data.edge_index)
+                eval_logits = model(x, edge_index)
                 val = accuracy(labels, eval_logits, split_idx["valid"])
-                test = accuracy(labels, eval_logits, split_idx["test"])
             if val > best_val:
-                best_val = val
-                best_test = test
-                best_logits = eval_logits.detach().cpu().numpy()
-            if epoch % args.display_step == 0:
-                print(f"gcn run={run} epoch={epoch} val={val:.4f} test={test:.4f}", flush=True)
+                best_val, best_logits = val, eval_logits.detach().cpu().numpy()
         assert best_logits is not None
         logits_by_run.append(best_logits)
-        test_scores.append(best_test)
-
-    params = sum(p.numel() for p in last_model.parameters()) if last_model is not None else 0
-    save_artifact(
-        args.experiment,
-        "gcn",
-        labels,
-        splits,
-        logits_by_run,
-        {
-            "accuracy_mean": float(np.mean(test_scores)),
-            "accuracy_std": float(np.std(test_scores, ddof=1)) if len(test_scores) > 1 else 0.0,
-            "params_M": params / 1_000_000,
-        },
-        {"dataset": args.dataset, "epochs": args.epochs, "runs": args.runs},
-    )
+        print(f"gcn {args.dataset} run={run} split={k} seed={seed} best_val={best_val:.4f}", flush=True)
+    save_artifact(args, args.name or "gcn", logits_by_run, plan,
+                  {"dataset": args.dataset, "epochs": args.epochs, "model": "2-layer PyG GCN"})
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--method", choices=["m3dphormer", "gcn"], required=True)
     parser.add_argument("--experiment", default="cora_node_classification")
-    parser.add_argument("--dataset", default="cora")
-    parser.add_argument("--runs", type=int, default=1)
+    parser.add_argument("--dataset", default="cora", choices=["cora", "citeseer", "squirrel"])
+    parser.add_argument("--outputs_root", default="outputs")
+    parser.add_argument("--name", default=None, help="artifact name (file stem); default from method/variant")
+    parser.add_argument("--runs", type=int, default=30)
     parser.add_argument("--epochs", type=int, default=200)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--cpu", action="store_true")
@@ -323,7 +291,7 @@ def main() -> None:
     parser.add_argument("--local_type", default="GAT")
     parser.add_argument("--num_clusters", type=int, default=128)
     parser.add_argument("--global_nodes_per_class", type=int, default=1)
-    parser.add_argument("--variant", choices=["full", "wo_global"], default="full")
+    parser.add_argument("--variant", choices=["full", "wo_global", "local_only"], default="full")
     parser.add_argument("--learn_global", action="store_true")
     parser.add_argument("--use_cache", action="store_true")
     parser.add_argument("--use_res", action="store_true")

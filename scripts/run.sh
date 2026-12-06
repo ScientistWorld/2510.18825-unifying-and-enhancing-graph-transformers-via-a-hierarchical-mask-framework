@@ -1,12 +1,12 @@
 #!/bin/bash
-# Final lightweight verification: re-score completed reproduction artifacts.
-
-set -e
+# Hardening job. Trains everything first (reference first and alone), then
+# scores; each stage reports failure without blocking the next one, so a
+# scoring bug can be fixed and rescored without retraining.
 
 cd /home/user
 
-bash scripts/evaluate.sh cora_node_classification
-bash scripts/evaluate.sh cora_matched_ablation
-bash scripts/evaluate.sh citeseer_node_classification
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+python eval/test/build_answers.py || echo "STAGE FAILED: build_answers"
+TRAIN_ONLY=1 bash scripts/reproduce.sh || echo "STAGE FAILED: reference + baseline training"
+TRAIN_ONLY=1 bash redteam/hardening/run_all.sh || echo "STAGE FAILED: hardening training"
+bash scripts/reproduce.sh || echo "STAGE FAILED: reference scoring"
+bash redteam/hardening/run_all.sh || echo "STAGE FAILED: hardening cases"

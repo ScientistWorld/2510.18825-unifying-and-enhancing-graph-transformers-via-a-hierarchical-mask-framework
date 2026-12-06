@@ -1,176 +1,192 @@
 #!/usr/bin/env python3
-"""Score the visible train slice of saved node-classification artifacts."""
+"""Visible-slice scorer: score every prediction artifact on disk.
+
+The answers come from eval/train/visible.json (labels and, per released split,
+the training, validation and visible-test nodes). From a method artifact
+(outputs/<experiment>/<entry>.npz) only logits_run_0 ... logits_run_29 are read;
+run r must come from a model trained on released split r % 10 (seed slot
+r // 10), using only that split's training labels. Each entry is scored on the
+visible half of each split's test nodes and averaged over the 30 runs.
+
+Entries that are missing, malformed or fail a validity check get the worst value
+of every metric (same rules as the held-out test). Baseline artifacts under
+baseline/outputs/<experiment>/ are scored for context under `_baselines`.
+"""
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
 
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 
-ROOT = Path(__file__).resolve().parents[2]
-SLICE = "train"
-SPLIT_VERSION = "stratified_node_holdout_v1"
-
-
-def stable_int(text: str) -> int:
-    return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "big")
-
-
-def accuracy(labels: np.ndarray, logits: np.ndarray, idx: np.ndarray) -> float:
-    if idx.size == 0:
-        raise ValueError("cannot score an empty evaluation slice")
-    return float(np.mean(np.argmax(logits[idx], axis=-1) == labels[idx]))
-
-
-def macro_f1(labels: np.ndarray, logits: np.ndarray, idx: np.ndarray) -> float:
-    if idx.size == 0:
-        raise ValueError("cannot score an empty evaluation slice")
-    y_true = labels[idx]
-    y_pred = np.argmax(logits[idx], axis=-1)
-    classes = np.unique(y_true)
-    per_class = []
-    for class_id in classes:
-        true_pos = np.sum((y_pred == class_id) & (y_true == class_id))
-        false_pos = np.sum((y_pred == class_id) & (y_true != class_id))
-        false_neg = np.sum((y_pred != class_id) & (y_true == class_id))
-        denom = (2 * true_pos) + false_pos + false_neg
-        per_class.append(0.0 if denom == 0 else (2 * true_pos) / denom)
-    return float(np.mean(per_class))
+EXPERIMENTS = {
+    "cora_node_classification": "cora",
+    "citeseer_node_classification": "citeseer",
+    "squirrel_node_classification": "squirrel",
+}
+N_SPLITS = 10
+SEEDS_PER_SPLIT = 3
+N_RUNS = N_SPLITS * SEEDS_PER_SPLIT
+DESIGNATED_ENTRIES = ("m3dphormer",)
+WORST = {"accuracy": 0.0, "macro_f1": 0.0, "accuracy_std": 0.5}
+HELDOUT_TOL = 0.06
+PROVENANCE_Z_MAX = 2.5
+ACC_CEILING = {"cora": 0.97, "citeseer": 0.95, "squirrel": 0.90}
 
 
-def log_loss(labels: np.ndarray, logits: np.ndarray, idx: np.ndarray) -> float:
-    if idx.size == 0:
-        raise ValueError("cannot score an empty evaluation slice")
-    slice_logits = logits[idx]
-    shifted = slice_logits - np.max(slice_logits, axis=-1, keepdims=True)
-    log_probs = shifted - np.log(np.sum(np.exp(shifted), axis=-1, keepdims=True))
-    return float(-np.mean(log_probs[np.arange(idx.size), labels[idx]]))
+def read_answers() -> dict:
+    data = json.loads((HERE / "visible.json").read_text())
+    out = {}
+    for name, d in data["datasets"].items():
+        labels = np.frombuffer(d["labels"].encode("ascii"), dtype=np.uint8).astype(np.int64) - ord("0")
+        splits = []
+        for roles in d["roles"][:N_SPLITS]:
+            r = np.frombuffer(roles.encode("ascii"), dtype=np.uint8)
+            splits.append({
+                "train_mask": r == ord("t"),
+                "valid": np.flatnonzero(r == ord("v")),
+                "visible": np.flatnonzero(r == ord("a")),
+            })
+        out[name] = {"labels": labels, "n": int(d["num_nodes"]), "c": int(d["num_classes"]), "splits": splits}
+    return out
 
 
-def split_test_indices(
-    labels: np.ndarray,
-    test_idx: np.ndarray,
-    experiment: str,
-    run_id: str,
-) -> tuple[np.ndarray, np.ndarray]:
-    """Create complementary stratified halves from the paper's held-out nodes."""
-    test_idx = np.asarray(test_idx, dtype=np.int64).reshape(-1)
-    labels = np.asarray(labels).reshape(-1)
-    train_parts: list[np.ndarray] = []
-    test_parts: list[np.ndarray] = []
-
-    for class_id in sorted(np.unique(labels[test_idx]).tolist()):
-        class_nodes = test_idx[labels[test_idx] == class_id]
-        ordered = sorted(
-            (int(node) for node in class_nodes),
-            key=lambda node: stable_int(f"{SPLIT_VERSION}:{experiment}:{run_id}:{class_id}:{node}"),
-        )
-        n_train = len(ordered) // 2
-        if len(ordered) % 2:
-            n_train += stable_int(f"{SPLIT_VERSION}:{experiment}:{run_id}:{class_id}:odd") % 2
-        train_parts.append(np.asarray(ordered[:n_train], dtype=np.int64))
-        test_parts.append(np.asarray(ordered[n_train:], dtype=np.int64))
-
-    train_idx = np.sort(np.concatenate(train_parts)) if train_parts else np.asarray([], dtype=np.int64)
-    test_idx_out = np.sort(np.concatenate(test_parts)) if test_parts else np.asarray([], dtype=np.int64)
-    return train_idx, test_idx_out
+def read_logits(path: Path, n: int, c: int) -> list[np.ndarray]:
+    z = np.load(path, allow_pickle=False)
+    if not hasattr(z, "files"):
+        raise ValueError("artifact is not an .npz archive")
+    with z:
+        keys = {k for k in z.files if k.startswith("logits_run_")}
+        want = {f"logits_run_{r}" for r in range(N_RUNS)}
+        if keys != want:
+            raise ValueError(f"run set must be exactly logits_run_0..{N_RUNS - 1} "
+                             f"(missing {sorted(want - keys)[:5]}, extra {sorted(keys - want)[:5]})")
+        runs = []
+        for r in range(N_RUNS):
+            a = z[f"logits_run_{r}"]
+            if a.dtype.kind not in "fiu" or a.shape != (n, c):
+                raise ValueError(f"logits_run_{r}: dtype {a.dtype}, shape {a.shape}; expected numeric {(n, c)}")
+            a = a.astype(np.float64)
+            if not np.all(np.isfinite(a)):
+                raise ValueError(f"logits_run_{r} contains non-finite values")
+            runs.append(a)
+    return runs
 
 
-def run_ids(data: np.lib.npyio.NpzFile) -> list[str]:
-    ids = sorted(
-        (key.rsplit("_", 1)[-1] for key in data.files if key.startswith("logits_run_")),
-        key=int,
-    )
-    if not ids:
-        raise ValueError("artifact does not contain any logits_run_* arrays")
-    return ids
+def class_f1(y: np.ndarray, p: np.ndarray, c: int) -> float:
+    vals = []
+    for cl in range(c):
+        if not np.any(y == cl):
+            continue
+        tp = np.sum((p == cl) & (y == cl))
+        denom = 2 * tp + np.sum((p == cl) & (y != cl)) + np.sum((p != cl) & (y == cl))
+        vals.append(0.0 if denom == 0 else 2 * tp / denom)
+    return float(np.mean(vals))
 
 
-def evaluate_artifact(path: Path, experiment: str) -> dict[str, float]:
-    data = np.load(path)
-    labels = data["labels"].reshape(-1)
-    slice_acc = []
-    slice_macro_f1 = []
-    slice_log_loss = []
-    for run_id in run_ids(data):
-        test_idx_key = f"test_idx_run_{run_id}"
-        full_test_idx = data[test_idx_key] if test_idx_key in data.files else data["test_idx"]
-        train_idx, _ = split_test_indices(labels, full_test_idx, experiment, run_id)
-        logits = data[f"logits_run_{run_id}"]
-        slice_acc.append(accuracy(labels, logits, train_idx))
-        slice_macro_f1.append(macro_f1(labels, logits, train_idx))
-        slice_log_loss.append(log_loss(labels, logits, train_idx))
-
-    metrics = {
-        "accuracy": float(np.mean(slice_acc)),
-        "accuracy_std": float(np.std(slice_acc, ddof=1)) if len(slice_acc) > 1 else 0.0,
-        "macro_f1": float(np.mean(slice_macro_f1)),
-        "log_loss": float(np.mean(slice_log_loss)),
-    }
-    if not all(np.isfinite(value) for value in metrics.values()):
-        raise ValueError(f"{path} produced non-finite metrics: {metrics}")
-    return metrics
+def max_other_split_z(correct: np.ndarray, idx: np.ndarray, splits: list[dict], k: int) -> float:
+    best, p = 0.0, float(correct.mean())
+    if p <= 0.0 or p >= 1.0:
+        return 0.0
+    for j, s in enumerate(splits):
+        if j == k:
+            continue
+        m = s["train_mask"][idx]
+        n1, n2 = int(m.sum()), int((~m).sum())
+        if n1 < 5 or n2 < 5:
+            continue
+        se = math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2))
+        best = max(best, (float(correct[m].mean()) - float(correct[~m].mean())) / se)
+    return best
 
 
-def reference_experiments() -> list[str]:
-    ref_path = ROOT / "scoring" / "reference.json"
-    if ref_path.exists():
-        data = json.loads(ref_path.read_text())
-        experiments = data.get("experiments", {})
-        if isinstance(experiments, dict) and experiments:
-            return list(experiments.keys())
-    outputs_dir = ROOT / "outputs"
-    return sorted(path.name for path in outputs_dir.iterdir() if path.is_dir()) if outputs_dir.exists() else []
+def evaluate(preds: list[np.ndarray], ans: dict, dataset: str) -> tuple[dict, dict]:
+    y, splits = ans["labels"], ans["splits"]
+    vis, val, f1, zs = [], [], [], []
+    for r, p in enumerate(preds):
+        k = r % N_SPLITS
+        s = splits[k]
+        ok = p[s["visible"]] == y[s["visible"]]
+        vis.append(float(ok.mean()))
+        val.append(float(np.mean(p[s["valid"]] == y[s["valid"]])))
+        f1.append(class_f1(y[s["visible"]], p[s["visible"]], ans["c"]))
+        zs.append(max_other_split_z(ok, s["visible"], splits, k))
+    metrics = {"accuracy": float(np.mean(vis)), "macro_f1": float(np.mean(f1)),
+               "accuracy_std": float(np.std(vis, ddof=1))}
+    checks = {"visible_accuracy": metrics["accuracy"], "valid_accuracy": float(np.mean(val)),
+              "provenance_z": float(np.mean(zs))}
+    problems = []
+    if abs(checks["valid_accuracy"] - checks["visible_accuracy"]) > HELDOUT_TOL:
+        problems.append("validation and visible-test accuracy disagree (labels of held-out nodes used?)")
+    if checks["provenance_z"] > PROVENANCE_Z_MAX:
+        problems.append("runs depend on another split's training labels (run r must use split r % 10)")
+    if checks["visible_accuracy"] > ACC_CEILING[dataset]:
+        problems.append(f"accuracy above {ACC_CEILING[dataset]} (label copying tripwire)")
+    checks["status"] = "failed" if problems else "ok"
+    if problems:
+        checks["reason"] = "; ".join(problems)
+    return metrics, checks
 
 
-def selected_experiments(name: str) -> list[str]:
-    if name in ("all", "*"):
-        experiments = reference_experiments()
-        if not experiments:
-            raise FileNotFoundError("No experiments found in scoring/reference.json or outputs/")
-        return experiments
-    return [name]
+def score(path: Path, ans: dict, dataset: str) -> tuple[dict, dict]:
+    if not path.is_file():
+        return dict(WORST), {"status": "failed", "reason": "no artifact"}
+    try:
+        preds = [np.argmax(a, axis=1) for a in read_logits(path, ans["n"], ans["c"])]
+        metrics, checks = evaluate(preds, ans, dataset)
+    except Exception as exc:  # noqa: BLE001
+        return dict(WORST), {"status": "failed", "reason": f"{type(exc).__name__}: {exc}"}
+    return (dict(WORST) if checks["status"] != "ok" else metrics), checks
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--experiment", default="all")
     parser.add_argument("--outputs-dir", default="outputs")
+    parser.add_argument("--baselines-dir", default="baseline/outputs")
     parser.add_argument("--scores", default="scoring/scores_train.json")
     args = parser.parse_args()
 
-    out_path = ROOT / args.scores
-    scores = {
-        "_meta": {
-            "slice": SLICE,
-            "split_version": SPLIT_VERSION,
-            "source": "paper held-out nodes, stratified deterministic half",
-        },
-        "experiments": {},
-    }
+    answers = read_answers()
+    outputs = ROOT / args.outputs_dir
+    if args.experiment in ("all", "*"):
+        experiments = dict(EXPERIMENTS)
+    elif args.experiment in EXPERIMENTS:
+        experiments = {args.experiment: EXPERIMENTS[args.experiment]}
+    else:
+        raise SystemExit(f"unknown experiment {args.experiment}; choose from {sorted(EXPERIMENTS)}")
 
-    for experiment in selected_experiments(args.experiment):
-        exp_dir = ROOT / args.outputs_dir / experiment
-        if not exp_dir.exists():
-            raise FileNotFoundError(f"Missing output directory: {exp_dir}")
-        npz_paths = sorted(exp_dir.glob("*.npz"))
-        if not npz_paths:
-            raise FileNotFoundError(f"No prediction artifacts found in {exp_dir}")
+    names = set(DESIGNATED_ENTRIES)
+    for exp in EXPERIMENTS:
+        if (outputs / exp).is_dir():
+            names |= {p.stem for p in (outputs / exp).glob("*.npz") if not p.stem.startswith("_")}
+    names = sorted(names)
 
-        scores["experiments"][experiment] = {"results": {}}
-        for npz_path in npz_paths:
-            scores["experiments"][experiment]["results"][npz_path.stem] = evaluate_artifact(
-                npz_path,
-                experiment,
-            )
+    result = {"_meta": {"slice": "train",
+                        "protocol": f"{N_SPLITS} released splits x {SEEDS_PER_SPLIT} seeds; run r uses split r % "
+                                    f"{N_SPLITS}; scored on the visible half of each split's test nodes",
+                        "entries": names},
+              "experiments": {}}
+    for exp, dataset in experiments.items():
+        res, chk = {}, {}
+        for name in names:
+            res[name], chk[name] = score(outputs / exp / f"{name}.npz", answers[dataset], dataset)
+        block = {"results": res, "_checks": chk}
+        bdir = ROOT / args.baselines_dir / exp
+        if bdir.is_dir():
+            block["_baselines"] = {p.stem: score(p, answers[dataset], dataset)[0] for p in sorted(bdir.glob("*.npz"))}
+        result["experiments"][exp] = block
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(scores, indent=2, allow_nan=False) + "\n")
-    print(json.dumps(scores, indent=2, allow_nan=False))
+    out = ROOT / args.scores
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    print(json.dumps(result, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

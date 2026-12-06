@@ -1,17 +1,13 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Run the GCN baseline (fixed, untuned 2-layer PyG GCN) on the same protocol.
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   DATASET=cora|citeseer|squirrel bash scripts/baseline.sh [gcn]
+#
+# Writes baseline/outputs/<dataset>_node_classification/gcn.npz (30 runs, run r
+# on released split r % 10). Baselines live outside outputs/, which holds only
+# the entries being ranked; scripts/evaluate_train.sh reports them under
+# `_baselines`. The hidden test scores its own frozen copy (eval/test/).
 
 set -e
 
@@ -27,18 +23,17 @@ case "$name" in
       --method gcn \
       --experiment "$experiment" \
       --dataset "$dataset" \
+      --outputs_root "${OUTPUTS_ROOT:-baseline/outputs}" \
       --lr 0.01 \
       --wd 0.0005 \
       --h_dim 64 \
       --dropout 0.5 \
       --epochs "${BASELINE_EPOCHS:-200}" \
-      --runs "${RUNS:-1}" \
-      --display_step 50
+      --runs "${RUNS:-30}" \
+      --seed "${SEED:-42}"
     ;;
   *)
     echo "Unknown baseline: $name" >&2
     exit 2
     ;;
 esac
-
-bash scripts/evaluate.sh "$experiment"

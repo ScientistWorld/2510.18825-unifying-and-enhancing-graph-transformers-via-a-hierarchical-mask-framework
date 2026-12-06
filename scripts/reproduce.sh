@@ -1,26 +1,40 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the gym reference end to end (run inside the compute container,
+# after scripts/download.sh, working directory /home/user, one GPU).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+#   bash scripts/reproduce.sh
 #
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# 1. reference method (M3Dphormer, seed 42) on Cora, CiteSeer and Squirrel
+#    -> outputs/<experiment>/m3dphormer.npz (the only ranked entries)
+# 2. baselines: GCN and the paper's W/O Global ablation
+#    -> baseline/outputs/<experiment>/{gcn,m3dphormer_wo_global}.npz
+# 3. freeze the baselines for the hidden test, then score train and test slices.
+# The reference runs first and alone. Existing artifacts are kept (delete them
+# to retrain); set FORCE=1 to retrain everything; TRAIN_ONLY=1 skips scoring.
 
 set -e
 
 cd /home/user
 
-dataset="${DATASET:-cora}"
-experiment="${EXPERIMENT:-${dataset}_node_classification}"
+need() { [ -n "${FORCE:-}" ] || [ ! -s "$1" ]; }
 
-DATASET="$dataset" EXPERIMENT="$experiment" RUNS="${RUNS:-1}" BASELINE_EPOCHS="${BASELINE_EPOCHS:-200}" bash scripts/baseline.sh gcn
-DATASET="$dataset" EXPERIMENT="$experiment" RUNS="${RUNS:-1}" EPOCHS="${EPOCHS:-200}" bash scripts/method.sh
-bash scripts/evaluate.sh "$experiment"
+for ds in cora citeseer squirrel; do
+  exp="${ds}_node_classification"
+  if need "outputs/$exp/m3dphormer.npz"; then
+    DATASET=$ds SKIP_EVAL=1 bash scripts/method.sh
+  fi
+done
+for ds in cora citeseer squirrel; do
+  exp="${ds}_node_classification"
+  if need "baseline/outputs/$exp/gcn.npz"; then DATASET=$ds bash scripts/baseline.sh gcn; fi
+  if need "baseline/outputs/$exp/m3dphormer_wo_global.npz"; then DATASET=$ds bash scripts/ablation.sh; fi
+done
+
+[ -n "${TRAIN_ONLY:-}" ] && exit 0
+bash scripts/evaluate.sh
+bash scripts/evaluate_train.sh
+# Gym-side steps (eval/test/ is the hidden test; skipped where it is absent).
+if [ -f eval/test/freeze_baselines.py ]; then
+  python eval/test/freeze_baselines.py
+  bash scripts/evaluate_test.sh
+fi

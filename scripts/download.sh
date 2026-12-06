@@ -1,21 +1,13 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Run on a node with internet access BEFORE building the container or
+# submitting compute jobs. Idempotent: every fetch is skipped if the file exists.
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: about 10 MB. The Planetoid raw files are
-# small; the largest files are the official M3Dphormer augmentation caches.
-#
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# Estimated total download size: about 15 MB (Planetoid Cora/CiteSeer raw files,
+# the filtered Squirrel graph, and the official M3Dphormer split / METIS caches).
+# Optional: FETCH_OFFICIAL_CHECKPOINTS=1 also fetches the authors' released
+# M3Dphormer weights (about 330 MB) used only by the hardening diagnostics.
 
 set -euo pipefail
 
@@ -38,6 +30,12 @@ download_planetoid() {
 download_planetoid cora Cora
 download_planetoid citeseer CiteSeer
 
+# Filtered Squirrel (Platonov et al., ICLR 2023), the version the paper uses.
+mkdir -p data/downloads/datasets/Hetero
+[ -s data/downloads/datasets/Hetero/squirrel_filtered.npz ] || curl -L --fail \
+  "https://github.com/yandex-research/heterophilous-graphs/raw/main/data/squirrel_filtered.npz" \
+  -o data/downloads/datasets/Hetero/squirrel_filtered.npz
+
 upstream_commit="0a3acaa5f4927d21d17ee8ab46ecfc4b209e0606"
 upstream_base="https://raw.githubusercontent.com/null-xyj/M3Dphormer/${upstream_commit}"
 
@@ -59,14 +57,20 @@ install_upstream_file() {
 
 # The compute nodes have no internet, and the official code expects the
 # released random splits and METIS-augmented masks under method/M3Dphormer.
-mkdir -p method/M3Dphormer/splits method/M3Dphormer/AugEdges method/M3Dphormer/AugEdges_b
-install_upstream_file splits/cora-split.npy method/M3Dphormer/splits/cora-split.npy
-install_upstream_file AugEdges/cora_128_1.pt method/M3Dphormer/AugEdges/cora_128_1.pt
-install_upstream_file AugEdges_b/cora_128_1.pt method/M3Dphormer/AugEdges_b/cora_128_1.pt
-install_upstream_file splits/citeseer-split.npy method/M3Dphormer/splits/citeseer-split.npy
-install_upstream_file AugEdges/citeseer_192_1.pt method/M3Dphormer/AugEdges/citeseer_192_1.pt
-install_upstream_file AugEdges_b/citeseer_192_1.pt method/M3Dphormer/AugEdges_b/citeseer_192_1.pt
+mkdir -p method/M3Dphormer/splits method/M3Dphormer/AugEdges method/M3Dphormer/AugEdges_b data/splits
+for spec in cora:128 citeseer:192 squirrel:96; do
+  ds="${spec%%:*}"; p="${spec##*:}"
+  install_upstream_file "splits/${ds}-split.npy" "method/M3Dphormer/splits/${ds}-split.npy"
+  install_upstream_file "AugEdges/${ds}_${p}_1.pt" "method/M3Dphormer/AugEdges/${ds}_${p}_1.pt"
+  install_upstream_file "AugEdges_b/${ds}_${p}_1.pt" "method/M3Dphormer/AugEdges_b/${ds}_${p}_1.pt"
+  # data/splits/*.npy are also committed; this restores them if missing.
+  install_upstream_file "splits/${ds}-split.npy" "data/splits/${ds}-split.npy"
+done
 
-mkdir -p data/splits
-install_upstream_file splits/cora-split.npy data/splits/cora-split.npy
-install_upstream_file splits/citeseer-split.npy data/splits/citeseer-split.npy
+if [ "${FETCH_OFFICIAL_CHECKPOINTS:-0}" = "1" ]; then
+  for ds in cora citeseer squirrel; do
+    for k in 0 1 2 3 4; do
+      install_upstream_file "models/${ds}/M3Dphormer_${k}.pt" "method/M3Dphormer/models/${ds}/M3Dphormer_${k}.pt"
+    done
+  done
+fi
