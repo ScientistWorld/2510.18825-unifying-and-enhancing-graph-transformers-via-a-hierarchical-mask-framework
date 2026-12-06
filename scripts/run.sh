@@ -1,15 +1,12 @@
 #!/bin/bash
-# Hardening job (final iteration). The reference and baseline artifacts from the
-# previous job are reused: no code they run on changed (only eval/ did), so the
-# reference is rescored, not retrained (delete outputs/ and baseline/outputs/ to
-# retrain from scratch; scripts/reproduce.sh then trains the reference first and alone).
-#   1. score the reference with the fixed evaluators (train + hidden test)
-#   2. train the extra variants (EMA, lower learning rate) into tmp/hardening/art/
-#   3. replay every honest / shortcut case through the hidden test and rank it
-# Each stage reports failure without blocking the next one.
+# Reproduce the gym reference end to end (compute container, workspace at
+# /home/user, one GPU, data fetched beforehand by scripts/download.sh).
+# Trains the reference first and alone, then the baselines, then scores the
+# visible slice and the hidden test (see scripts/reproduce.sh). Existing
+# artifacts are kept; set FORCE=1 to retrain.
+# The hardening checks (variants and shortcut cases) are run separately with
+#   bash redteam/hardening/run_all.sh
 
 cd /home/user
 
-bash scripts/reproduce.sh || echo "STAGE FAILED: reference scoring"
-TRAIN_ONLY=1 bash redteam/hardening/run_all.sh || echo "STAGE FAILED: hardening training"
-bash redteam/hardening/run_all.sh || echo "STAGE FAILED: hardening cases"
+bash scripts/reproduce.sh

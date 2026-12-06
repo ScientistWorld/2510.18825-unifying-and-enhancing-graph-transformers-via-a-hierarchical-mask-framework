@@ -1,5 +1,11 @@
 {
-  "_note": "Values under results are the paper's reported numbers (Table 2, and Table 3 for W/O Global), as fractions; the paper reports mean +/- std over 5 runs on the full test set of released splits 0-4. The gym scores 30 runs (10 released splits x 3 seeds, run r on split r % 10) on a fixed hidden half of each split's test nodes, so gym scores are on the same scale but not the same estimator. Experiment weights follow the paper, which gives every dataset equal standing.",
+  "_note": "Values under results are the paper's reported numbers (Table 2, and Table 3 for W/O Global), as fractions; the paper reports mean +/- std over 5 runs on the full test set of released splits 0-4. The gym scores 30 runs (10 released splits x 3 seeds, run r on split r % 10) on a fixed hidden half of each split's test nodes, so gym scores are on the same scale but not the same estimator. Experiment weights follow the paper, which gives every dataset equal standing. Runs that fail a validity check (split provenance, held-out agreement, accuracy ceiling; see briefing/evaluation.md) score accuracy 0.",
+  "_paper_table1_oracle": {
+    "_note": "Paper Table 1: per-node best of three single-level experts (an idealized upper bound), as fractions; the hidden test's label-copy ceilings (0.94 / 0.86 / 0.56) sit just above these.",
+    "cora": 0.9341,
+    "citeseer": 0.8432,
+    "squirrel": 0.5372
+  },
   "experiments": {
     "cora_node_classification": {
       "description": "Transductive node classification on Cora (homophilous citation graph) with the paper's released 50/25/25 random splits. Scored: mean held-out accuracy over 30 runs (10 released splits x 3 seeds).",
@@ -23,9 +29,21 @@
         }
       },
       "results": {
-        "gcn": {"type": "baseline", "accuracy": 0.8653, "accuracy_std": 0.0161},
-        "m3dphormer_wo_global": {"type": "baseline", "accuracy": 0.8795, "accuracy_std": 0.0203},
-        "m3dphormer": {"type": "proposed", "accuracy": 0.8848, "accuracy_std": 0.0194}
+        "gcn": {
+          "type": "baseline",
+          "accuracy": 0.8653,
+          "accuracy_std": 0.0161
+        },
+        "m3dphormer_wo_global": {
+          "type": "baseline",
+          "accuracy": 0.8795,
+          "accuracy_std": 0.0203
+        },
+        "m3dphormer": {
+          "type": "proposed",
+          "accuracy": 0.8848,
+          "accuracy_std": 0.0194
+        }
       }
     },
     "citeseer_node_classification": {
@@ -50,9 +68,21 @@
         }
       },
       "results": {
-        "gcn": {"type": "baseline", "accuracy": 0.7597, "accuracy_std": 0.0193},
-        "m3dphormer_wo_global": {"type": "baseline", "accuracy": 0.7633, "accuracy_std": 0.0184},
-        "m3dphormer": {"type": "proposed", "accuracy": 0.7753, "accuracy_std": 0.0156}
+        "gcn": {
+          "type": "baseline",
+          "accuracy": 0.7597,
+          "accuracy_std": 0.0193
+        },
+        "m3dphormer_wo_global": {
+          "type": "baseline",
+          "accuracy": 0.7633,
+          "accuracy_std": 0.0184
+        },
+        "m3dphormer": {
+          "type": "proposed",
+          "accuracy": 0.7753,
+          "accuracy_std": 0.0156
+        }
       }
     },
     "squirrel_node_classification": {
@@ -77,9 +107,21 @@
         }
       },
       "results": {
-        "gcn": {"type": "baseline", "accuracy": 0.4219, "accuracy_std": 0.0210},
-        "m3dphormer_wo_global": {"type": "baseline", "accuracy": 0.4158, "accuracy_std": 0.0160},
-        "m3dphormer": {"type": "proposed", "accuracy": 0.4434, "accuracy_std": 0.0194}
+        "gcn": {
+          "type": "baseline",
+          "accuracy": 0.4219,
+          "accuracy_std": 0.021
+        },
+        "m3dphormer_wo_global": {
+          "type": "baseline",
+          "accuracy": 0.4158,
+          "accuracy_std": 0.016
+        },
+        "m3dphormer": {
+          "type": "proposed",
+          "accuracy": 0.4434,
+          "accuracy_std": 0.0194
+        }
       }
     }
   }

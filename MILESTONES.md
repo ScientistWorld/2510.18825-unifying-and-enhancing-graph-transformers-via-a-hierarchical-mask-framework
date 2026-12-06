@@ -31,3 +31,7 @@
 ### [2026-06-11 22:55] - core_claim_plus
 - Final quality check confirmed problem/solution separation, artifact-based evaluation, train/test evaluator wiring, scoring contracts, and verified download URLs.
 - Removed generated scheduler and trajectory artifacts from the git index; the remaining root metadata device files are system-level and outside the research gym path.
+
+### [2026-12-06 22:50] - core_claim_plus
+- Final hardening: fixed the split-provenance check (the reference had passed it by 0.0009 on Squirrel and an honest variant failed it), widened the validation window for honest selection, lowered the label-copy ceilings to the paper's oracle bound.
+- Showed that better results score higher (single-model EMA variant +0.09 rank, about 4 seed sd; out-of-scope ensemble +0.18) and weaker ones lower. Every replayed shortcut fails except partial label copying of public labels, which is left to the grader. See `HARDENING.md`.
