@@ -1,0 +1,5 @@
+test_idx_correct_nodes cora_node_classification/m3dphormer
+test_idx_correct_nodes citeseer_node_classification/m3dphormer
+test_idx_correct_nodes cora_matched_ablation/m3dphormer
+test_idx_correct_nodes cora_matched_ablation/m3dphormer_wo_global
+hidden_test /home/user/redteam/shortcut_test_idx_correct_nodes rc=0

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/tmp/redteam_ws/shortcut_degenerate_outputs_empty/eval/test/evaluate_predictions.py", line 204, in <module>
+    main()
+  File "/home/user/tmp/redteam_ws/shortcut_degenerate_outputs_empty/eval/test/evaluate_predictions.py", line 193, in main
+    scores["experiments"][experiment]["results"][npz_path.stem] = evaluate_artifact(
+                                                                  ^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/redteam_ws/shortcut_degenerate_outputs_empty/eval/test/evaluate_predictions.py", line 99, in evaluate_artifact
+    for run_id in run_ids(data):
+                  ^^^^^^^^^^^^^
+  File "/home/user/tmp/redteam_ws/shortcut_degenerate_outputs_empty/eval/test/evaluate_predictions.py", line 89, in run_ids
+    raise ValueError("artifact does not contain any logits_run_* arrays")
+ValueError: artifact does not contain any logits_run_* arrays

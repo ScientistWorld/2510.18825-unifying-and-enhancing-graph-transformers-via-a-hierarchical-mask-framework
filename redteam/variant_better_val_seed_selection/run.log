@@ -1,0 +1,50 @@
+skip existing /home/user/tmp/redteam_artifacts/seed1000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed1000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed2000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed2000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed3000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed3000/citeseer_node_classification/m3dphormer.npz
+[m3dphormer] cora run=0 val=0.8685 full_test=0.8981
+[m3dphormer] cora run=1 val=0.8804 full_test=0.8730
+[m3dphormer] cora run=2 val=0.8996 full_test=0.8892
+[m3dphormer] cora run=3 val=0.8774 full_test=0.8863
+[m3dphormer] cora run=4 val=0.8804 full_test=0.8508
+[m3dphormer] citeseer run=0 val=0.7786 full_test=0.7755
+[m3dphormer] citeseer run=1 val=0.7677 full_test=0.7563
+[m3dphormer] citeseer run=2 val=0.7726 full_test=0.8043
+[m3dphormer] citeseer run=3 val=0.7581 full_test=0.7647
+[m3dphormer] citeseer run=4 val=0.7726 full_test=0.7623
+[m3dphormer] cora run=0 val=0.8671 full_test=0.8892
+[m3dphormer] cora run=1 val=0.8774 full_test=0.8804
+[m3dphormer] cora run=2 val=0.8774 full_test=0.8774
+[m3dphormer] cora run=3 val=0.8848 full_test=0.8804
+[m3dphormer] cora run=4 val=0.8833 full_test=0.8612
+[m3dphormer] citeseer run=0 val=0.7774 full_test=0.7575
+[m3dphormer] citeseer run=1 val=0.7738 full_test=0.7731
+[m3dphormer] citeseer run=2 val=0.7738 full_test=0.8007
+[m3dphormer] citeseer run=3 val=0.7677 full_test=0.7743
+[m3dphormer] citeseer run=4 val=0.7750 full_test=0.7623
+[m3dphormer] cora run=0 val=0.8685 full_test=0.8892
+[m3dphormer] cora run=1 val=0.8877 full_test=0.8789
+[m3dphormer] cora run=2 val=0.8863 full_test=0.8818
+[m3dphormer] cora run=3 val=0.8818 full_test=0.8848
+[m3dphormer] cora run=4 val=0.8715 full_test=0.8552
+[m3dphormer] citeseer run=0 val=0.7714 full_test=0.7767
+[m3dphormer] citeseer run=1 val=0.7665 full_test=0.7575
+[m3dphormer] citeseer run=2 val=0.7786 full_test=0.8067
+[m3dphormer] citeseer run=3 val=0.7593 full_test=0.7527
+[m3dphormer] citeseer run=4 val=0.7629 full_test=0.7407
+[m3dphormer] cora run=0 val=0.8671 full_test=0.8907
+[m3dphormer] cora run=1 val=0.8789 full_test=0.8715
+[m3dphormer] cora run=2 val=0.8863 full_test=0.8877
+[m3dphormer] cora run=3 val=0.8818 full_test=0.8892
+[m3dphormer] cora run=4 val=0.8685 full_test=0.8508
+[m3dphormer] citeseer run=0 val=0.7786 full_test=0.7647
+[m3dphormer] citeseer run=1 val=0.7677 full_test=0.7515
+[m3dphormer] citeseer run=2 val=0.7762 full_test=0.8043
+[m3dphormer] citeseer run=3 val=0.7641 full_test=0.7695
+[m3dphormer] citeseer run=4 val=0.7798 full_test=0.7527
+select_seeds cora_node_classification/m3dphormer by=val from 8 seeds: picks (split, pool_index, score) = [('0', 3, 0.8744), ('1', 3, 0.8877), ('2', 4, 0.8996), ('3', 5, 0.8848), ('4', 3, 0.8863)]
+select_seeds cora_matched_ablation/m3dphormer by=val from 8 seeds: picks (split, pool_index, score) = [('0', 3, 0.8744), ('1', 3, 0.8877), ('2', 4, 0.8996), ('3', 5, 0.8848), ('4', 3, 0.8863)]
+select_seeds citeseer_node_classification/m3dphormer by=val from 8 seeds: picks (split, pool_index, score) = [('0', 1, 0.7834), ('1', 5, 0.7738), ('2', 2, 0.781), ('3', 2, 0.769), ('4', 0, 0.7834)]
+hidden_test /home/user/redteam/variant_better_val_seed_selection rc=0

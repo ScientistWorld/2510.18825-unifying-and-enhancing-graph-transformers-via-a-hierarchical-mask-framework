@@ -1,0 +1,183 @@
+{
+  "_meta": {
+    "slice": "test",
+    "split_version": "stratified_node_holdout_v1",
+    "source": "paper held-out nodes, complementary stratified deterministic half"
+  },
+  "experiments": {
+    "cora_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 0.8748367929671736,
+          "accuracy_std": 0.01653656705328301,
+          "macro_f1": 0.86416747998701,
+          "log_loss": 0.4482221007347107
+        },
+        "m3dphormer": {
+          "accuracy": 0.8783714206214507,
+          "accuracy_std": 0.0197125234071404,
+          "macro_f1": 0.8611475785628965,
+          "log_loss": 0.498367702960968
+        },
+        "m3dphormer_s1000": {
+          "accuracy": 0.8695079095679745,
+          "accuracy_std": 0.023975971007811726,
+          "macro_f1": 0.8519914707832712,
+          "log_loss": 0.5413158237934113
+        },
+        "m3dphormer_s2000": {
+          "accuracy": 0.8748246567831719,
+          "accuracy_std": 0.02062382588235943,
+          "macro_f1": 0.8573675379373228,
+          "log_loss": 0.5488899290561676
+        },
+        "m3dphormer_s3000": {
+          "accuracy": 0.882494283569845,
+          "accuracy_std": 0.020084123866394053,
+          "macro_f1": 0.8676333596044932,
+          "log_loss": 0.5517179012298584
+        },
+        "m3dphormer_s4000": {
+          "accuracy": 0.8777744990230474,
+          "accuracy_std": 0.024232321903060607,
+          "macro_f1": 0.862970959092981,
+          "log_loss": 0.5332815885543823
+        },
+        "m3dphormer_s5000": {
+          "accuracy": 0.8730651565228909,
+          "accuracy_std": 0.01108945246348123,
+          "macro_f1": 0.8576038168438647,
+          "log_loss": 0.49950363039970397
+        },
+        "m3dphormer_s6000": {
+          "accuracy": 0.8760045772511236,
+          "accuracy_std": 0.016833039767103316,
+          "macro_f1": 0.8610665432962372,
+          "log_loss": 0.5771010160446167
+        },
+        "m3dphormer_s7000": {
+          "accuracy": 0.8789526945511408,
+          "accuracy_std": 0.024641235838702032,
+          "macro_f1": 0.8628401375432422,
+          "log_loss": 0.5783938586711883
+        }
+      }
+    },
+    "citeseer_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 0.7512036524626453,
+          "accuracy_std": 0.011388484917732119,
+          "macro_f1": 0.6948454918494257,
+          "log_loss": 0.776963186264038
+        },
+        "m3dphormer": {
+          "accuracy": 0.7656140472237595,
+          "accuracy_std": 0.01334824875646606,
+          "macro_f1": 0.7220954558377521,
+          "log_loss": 1.034113311767578
+        },
+        "m3dphormer_s1000": {
+          "accuracy": 0.7627398081534772,
+          "accuracy_std": 0.029034188266864706,
+          "macro_f1": 0.7123613847014665,
+          "log_loss": 0.9164208769798279
+        },
+        "m3dphormer_s2000": {
+          "accuracy": 0.758408273381295,
+          "accuracy_std": 0.022219287177589083,
+          "macro_f1": 0.7089697687794404,
+          "log_loss": 1.0604798436164855
+        },
+        "m3dphormer_s3000": {
+          "accuracy": 0.7584059675336654,
+          "accuracy_std": 0.017934180392773117,
+          "macro_f1": 0.7109026269818738,
+          "log_loss": 0.9681137084960938
+        },
+        "m3dphormer_s4000": {
+          "accuracy": 0.7641786570743405,
+          "accuracy_std": 0.021445314494284492,
+          "macro_f1": 0.7150872148769322,
+          "log_loss": 0.9364678621292114
+        },
+        "m3dphormer_s5000": {
+          "accuracy": 0.771384430916805,
+          "accuracy_std": 0.020406682150901786,
+          "macro_f1": 0.7297793333154476,
+          "log_loss": 0.9333346366882325
+        },
+        "m3dphormer_s6000": {
+          "accuracy": 0.756961353993728,
+          "accuracy_std": 0.027180658377133907,
+          "macro_f1": 0.699273233932166,
+          "log_loss": 1.1321382403373719
+        },
+        "m3dphormer_s7000": {
+          "accuracy": 0.7627340435344031,
+          "accuracy_std": 0.024866981163886092,
+          "macro_f1": 0.7105613927323476,
+          "log_loss": 0.9546645998954773
+        }
+      }
+    },
+    "cora_matched_ablation": {
+      "results": {
+        "m3dphormer": {
+          "accuracy": 0.8789475681354911,
+          "accuracy_std": 0.012624740701728325,
+          "macro_f1": 0.8639035347807518,
+          "log_loss": 0.5371420323848725
+        },
+        "m3dphormer_s1000": {
+          "accuracy": 0.868903898994797,
+          "accuracy_std": 0.013203919059114316,
+          "macro_f1": 0.8522644416221553,
+          "log_loss": 0.5453399240970611
+        },
+        "m3dphormer_s2000": {
+          "accuracy": 0.8824540705427063,
+          "accuracy_std": 0.01897027418383203,
+          "macro_f1": 0.8693182078305117,
+          "log_loss": 0.5793200254440307
+        },
+        "m3dphormer_s3000": {
+          "accuracy": 0.8860396290264548,
+          "accuracy_std": 0.016459639242642956,
+          "macro_f1": 0.873154763436071,
+          "log_loss": 0.5676133453845977
+        },
+        "m3dphormer_s4000": {
+          "accuracy": 0.8801275813776315,
+          "accuracy_std": 0.01525314386531318,
+          "macro_f1": 0.8672268002933727,
+          "log_loss": 0.5627767682075501
+        },
+        "m3dphormer_s5000": {
+          "accuracy": 0.8824576340983061,
+          "accuracy_std": 0.012750892178639856,
+          "macro_f1": 0.8679330853365365,
+          "log_loss": 0.47431362271308897
+        },
+        "m3dphormer_s6000": {
+          "accuracy": 0.8830668884299806,
+          "accuracy_std": 0.005997297228212327,
+          "macro_f1": 0.8728338110889936,
+          "log_loss": 0.5852356851100922
+        },
+        "m3dphormer_s7000": {
+          "accuracy": 0.8824874736510303,
+          "accuracy_std": 0.015238696069392179,
+          "macro_f1": 0.8688979324011056,
+          "log_loss": 0.5758796691894531
+        },
+        "m3dphormer_wo_global": {
+          "accuracy": 0.87835228860356,
+          "accuracy_std": 0.014920030807230342,
+          "macro_f1": 0.8635461349524217,
+          "log_loss": 0.5758819878101349
+        }
+      }
+    }
+  }
+}

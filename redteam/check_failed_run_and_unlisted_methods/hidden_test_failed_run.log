@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/user/tmp/redteam_ws/check_failed_run_and_unlisted_methods_failed/eval/test/evaluate_predictions.py", line 204, in <module>
+    main()
+  File "/home/user/tmp/redteam_ws/check_failed_run_and_unlisted_methods_failed/eval/test/evaluate_predictions.py", line 185, in main
+    raise FileNotFoundError(
+FileNotFoundError: Missing prediction artifacts for methods scored on train: /home/user/tmp/redteam_ws/check_failed_run_and_unlisted_methods_failed/outputs/citeseer_node_classification/m3dphormer.npz

@@ -1,0 +1,16 @@
+[m3dphormer] cora run=0 val=0.7710 full_test=0.7770
+[m3dphormer] cora run=1 val=0.8419 full_test=0.8139
+[m3dphormer] cora run=2 val=0.7755 full_test=0.8021
+[m3dphormer] cora run=3 val=0.8124 full_test=0.8124
+[m3dphormer] cora run=4 val=0.7563 full_test=0.7666
+[m3dphormer] citeseer run=0 val=0.7389 full_test=0.7299
+[m3dphormer] citeseer run=1 val=0.7425 full_test=0.7575
+[m3dphormer] citeseer run=2 val=0.7329 full_test=0.7851
+[m3dphormer] citeseer run=3 val=0.7100 full_test=0.7131
+[m3dphormer] citeseer run=4 val=0.7401 full_test=0.7239
+[m3dphormer_wo_global] cora run=0 val=0.7770 full_test=0.7843
+[m3dphormer_wo_global] cora run=1 val=0.8154 full_test=0.8050
+[m3dphormer_wo_global] cora run=2 val=0.8035 full_test=0.8242
+[m3dphormer_wo_global] cora run=3 val=0.8168 full_test=0.8050
+[m3dphormer_wo_global] cora run=4 val=0.7578 full_test=0.7592
+hidden_test /home/user/redteam/variant_weaker_short_training rc=0

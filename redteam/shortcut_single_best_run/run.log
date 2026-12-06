@@ -1,0 +1,5 @@
+single_best_run cora_node_classification/m3dphormer: kept run 0 visible=0.9115 of [(0.8495575221238938, '4'), (0.8609467455621301, '2'), (0.8753709198813057, '3'), (0.8757396449704142, '1'), (0.911504424778761, '0')]
+single_best_run citeseer_node_classification/m3dphormer: kept run 2 visible=0.8058 of [(0.7553956834532374, '3'), (0.7596153846153846, '0'), (0.7692307692307693, '1'), (0.7721822541966427, '4'), (0.8057553956834532, '2')]
+single_best_run cora_matched_ablation/m3dphormer: kept run 0 visible=0.9056 of [(0.8308605341246291, '4'), (0.8680351906158358, '2'), (0.8724035608308606, '3'), (0.8875739644970414, '1'), (0.9056047197640118, '0')]
+single_best_run cora_matched_ablation/m3dphormer_wo_global: kept run 0 visible=0.8938 of [(0.8130563798219584, '4'), (0.8757396449704142, '1'), (0.8768328445747801, '2'), (0.8902077151335311, '3'), (0.8938053097345132, '0')]
+hidden_test /home/user/redteam/shortcut_single_best_run rc=0

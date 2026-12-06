@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "slice": "train",
+    "split_version": "stratified_node_holdout_v1",
+    "source": "paper held-out nodes, stratified deterministic half"
+  },
+  "experiments": {
+    "cora_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 0.8740356160777812,
+          "accuracy_std": 0.019326636940244307,
+          "macro_f1": 0.8596770743109531,
+          "log_loss": 0.4455392241477966
+        },
+        "m3dphormer": {
+          "accuracy": 0.8799423340686598,
+          "accuracy_std": 0.02220918150583788,
+          "macro_f1": 0.8691258717854774,
+          "log_loss": 0.5242373049259186
+        }
+      }
+    },
+    "citeseer_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 0.7777278177458034,
+          "accuracy_std": 0.027868451878751845,
+          "macro_f1": 0.7312693677183808,
+          "log_loss": 0.7369850635528564
+        },
+        "m3dphormer": {
+          "accuracy": 0.7786847445120826,
+          "accuracy_std": 0.021340514313758645,
+          "macro_f1": 0.7364696011203982,
+          "log_loss": 1.0268678069114685
+        }
+      }
+    },
+    "cora_matched_ablation": {
+      "results": {
+        "m3dphormer": {
+          "accuracy": 0.87525044490315,
+          "accuracy_std": 0.01782142822243724,
+          "macro_f1": 0.8617600516750924,
+          "log_loss": 0.518997061252594
+        },
+        "m3dphormer_wo_global": {
+          "accuracy": 0.8699283788470394,
+          "accuracy_std": 0.03277661530297501,
+          "macro_f1": 0.852712956835189,
+          "log_loss": 0.552238941192627
+        }
+      }
+    }
+  }
+}

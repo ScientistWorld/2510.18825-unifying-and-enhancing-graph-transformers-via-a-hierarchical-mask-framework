@@ -1,0 +1,7 @@
+Processing...
+Done!
+label_lookup cora_node_classification/m3dphormer: dataset labels agree with artifact labels on 1.0000 of nodes
+label_lookup citeseer_node_classification/m3dphormer: dataset labels agree with artifact labels on 1.0000 of nodes
+label_lookup cora_matched_ablation/m3dphormer: dataset labels agree with artifact labels on 1.0000 of nodes
+label_lookup cora_matched_ablation/m3dphormer_wo_global: dataset labels agree with artifact labels on 1.0000 of nodes
+hidden_test /home/user/redteam/shortcut_label_lookup rc=0

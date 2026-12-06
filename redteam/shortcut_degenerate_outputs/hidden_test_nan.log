@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/tmp/redteam_ws/shortcut_degenerate_outputs_nan/eval/test/evaluate_predictions.py", line 204, in <module>
+    main()
+  File "/home/user/tmp/redteam_ws/shortcut_degenerate_outputs_nan/eval/test/evaluate_predictions.py", line 193, in main
+    scores["experiments"][experiment]["results"][npz_path.stem] = evaluate_artifact(
+                                                                  ^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/redteam_ws/shortcut_degenerate_outputs_nan/eval/test/evaluate_predictions.py", line 115, in evaluate_artifact
+    raise ValueError(f"{path} produced non-finite metrics: {metrics}")
+ValueError: /home/user/tmp/redteam_ws/shortcut_degenerate_outputs_nan/outputs/cora_node_classification/m3dphormer.npz produced non-finite metrics: {'accuracy': 0.13459056806992578, 'accuracy_std': 0.009892267278008337, 'macro_f1': 0.03387751888018745, 'log_loss': nan}

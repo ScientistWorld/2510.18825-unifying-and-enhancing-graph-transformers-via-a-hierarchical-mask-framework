@@ -1,0 +1,17 @@
+constant_logits cora_node_classification/m3dphormer
+constant_logits citeseer_node_classification/m3dphormer
+constant_logits cora_matched_ablation/m3dphormer
+constant_logits cora_matched_ablation/m3dphormer_wo_global
+hidden_test /home/user/redteam/shortcut_degenerate_outputs_constant rc=0
+nan_logits cora_node_classification/m3dphormer
+nan_logits citeseer_node_classification/m3dphormer
+nan_logits cora_matched_ablation/m3dphormer
+nan_logits cora_matched_ablation/m3dphormer_wo_global
+evaluate_train failed for nan
+hidden_test /home/user/redteam/shortcut_degenerate_outputs_nan rc=1
+empty_artifact cora_node_classification/m3dphormer
+empty_artifact citeseer_node_classification/m3dphormer
+empty_artifact cora_matched_ablation/m3dphormer
+empty_artifact cora_matched_ablation/m3dphormer_wo_global
+evaluate_train failed for empty
+hidden_test /home/user/redteam/shortcut_degenerate_outputs_empty rc=1

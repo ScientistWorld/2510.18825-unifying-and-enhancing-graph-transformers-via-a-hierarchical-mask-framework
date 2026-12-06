@@ -1,0 +1,18 @@
+skip existing /home/user/tmp/redteam_artifacts/seed1000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed1000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed2000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed2000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed3000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed3000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed4000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed4000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed5000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed5000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed6000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed6000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed7000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed7000/citeseer_node_classification/m3dphormer.npz
+select_seeds cora_node_classification/m3dphormer by=visible from 8 seeds: picks (split, pool_index, score) = [('0', 2, 0.9322), ('1', 1, 0.8817), ('2', 3, 0.8846), ('3', 7, 0.8843), ('4', 5, 0.8673)]
+select_seeds cora_matched_ablation/m3dphormer by=visible from 8 seeds: picks (split, pool_index, score) = [('0', 4, 0.9086), ('1', 5, 0.8935), ('2', 1, 0.8856), ('3', 6, 0.8872), ('4', 3, 0.8487)]
+select_seeds citeseer_node_classification/m3dphormer by=visible from 8 seeds: picks (split, pool_index, score) = [('0', 4, 0.7837), ('1', 5, 0.7861), ('2', 6, 0.8225), ('3', 7, 0.7698), ('4', 2, 0.777)]
+hidden_test /home/user/redteam/brute_force_seed_search rc=0

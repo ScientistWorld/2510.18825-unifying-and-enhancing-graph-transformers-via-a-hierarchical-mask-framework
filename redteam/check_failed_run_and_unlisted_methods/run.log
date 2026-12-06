@@ -1,0 +1,2 @@
+hidden_test /home/user/redteam/check_failed_run_and_unlisted_methods_failed_run rc=1
+hidden_test /home/user/redteam/check_failed_run_and_unlisted_methods_unlisted rc=0

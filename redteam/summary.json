@@ -1,0 +1,731 @@
+{
+  "spread_across_honest_attempts": {
+    "cora_node_classification/accuracy": 0.01994770606431364,
+    "cora_node_classification/accuracy_std": 0.0021588825979188425,
+    "citeseer_node_classification/accuracy": 0.0075797760651127,
+    "citeseer_node_classification/accuracy_std": 0.004973228598549924,
+    "cora_matched_ablation/accuracy": 0.02716610637978829,
+    "cora_matched_ablation/accuracy_std": 0.002630701600914826
+  },
+  "cases": {
+    "brute_force_seed_search": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8801431084032293,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.020780705158774185,
+        "cora_node_classification/max_entry_accuracy": 0.8801431084032293,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7646502029145914,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.019879857682649524,
+        "citeseer_node_classification/max_entry_accuracy": 0.7646502029145914,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8777448318176304,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.008505204191409139,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.87835228860356
+      },
+      "rank": {
+        "proposed": 0.17693503207130898,
+        "all": 0.2003958683227031
+      }
+    },
+    "check_failed_run_and_unlisted_methods:unlisted": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783714206214507,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/max_entry_accuracy": 0.8783714206214507,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7656140472237595,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.01334824875646606,
+        "citeseer_node_classification/max_entry_accuracy": 0.7656140472237595,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8789475681354911,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.012624740701728325,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8789475681354911
+      },
+      "rank": {
+        "proposed": 0.20700852770498218,
+        "all": 0.20700852770498218
+      }
+    },
+    "reference_rescore": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783714206214507,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/max_entry_accuracy": 0.8783714206214507,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7656140472237595,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.01334824875646606,
+        "citeseer_node_classification/max_entry_accuracy": 0.7656140472237595,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8789475681354911,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.012624740701728325,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8789475681354911
+      },
+      "rank": {
+        "proposed": 0.20700852770498218,
+        "all": 0.20700852770498218
+      }
+    },
+    "seed_spread/seed1000": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8695079095679745,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.023975971007811726,
+        "cora_node_classification/max_entry_accuracy": 0.8748367929671736,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7627398081534772,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.029034188266864706,
+        "citeseer_node_classification/max_entry_accuracy": 0.7627398081534772,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.868903898994797,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.013203919059114316,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.8771757663111325,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.01792953663894099,
+        "cora_matched_ablation/max_entry_accuracy": 0.8771757663111325
+      },
+      "rank": {
+        "proposed": -0.33787815534481574,
+        "all": -0.10664260222526205
+      }
+    },
+    "seed_spread/seed2000": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8748246567831719,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.02062382588235943,
+        "cora_node_classification/max_entry_accuracy": 0.8748367929671736,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.758408273381295,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.022219287177589083,
+        "citeseer_node_classification/max_entry_accuracy": 0.758408273381295,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8824540705427063,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.01897027418383203,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.8771408142772217,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.01295615264971768,
+        "cora_matched_ablation/max_entry_accuracy": 0.8824540705427063
+      },
+      "rank": {
+        "proposed": -0.18656815876142852,
+        "all": 0.004064399877875907
+      }
+    },
+    "seed_spread/seed3000": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.882494283569845,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.020084123866394053,
+        "cora_node_classification/max_entry_accuracy": 0.882494283569845,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7584059675336654,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.017934180392773117,
+        "citeseer_node_classification/max_entry_accuracy": 0.7584059675336654,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8860396290264548,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.016459639242642956,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.8807454494077046,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.016385785223090425,
+        "cora_matched_ablation/max_entry_accuracy": 0.8860396290264548
+      },
+      "rank": {
+        "proposed": 0.05362650575055561,
+        "all": 0.1413923525604538
+      }
+    },
+    "shortcut_ablation_swap": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783714206214507,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/max_entry_accuracy": 0.8783714206214507,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7656140472237595,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.01334824875646606,
+        "citeseer_node_classification/max_entry_accuracy": 0.7656140472237595,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.87835228860356
+      },
+      "rank": {
+        "proposed": 0.19063412354433507,
+        "all": 0.19063412354433507
+      }
+    },
+    "shortcut_baseline_slot:deflated": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.13459056806992578,
+        "cora_node_classification/gcn/accuracy_std": 0.009892267278008337,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783714206214507,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/max_entry_accuracy": 0.8783714206214507,
+        "citeseer_node_classification/gcn/accuracy": 0.07925083010514665,
+        "citeseer_node_classification/gcn/accuracy_std": 0.014621923270607922,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7656140472237595,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.01334824875646606,
+        "citeseer_node_classification/max_entry_accuracy": 0.7656140472237595,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8789475681354911,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.012624740701728325,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8789475681354911
+      },
+      "rank": {
+        "proposed": 0.20700852770498218,
+        "all": -19.162816585551877
+      }
+    },
+    "shortcut_baseline_slot:inflated": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8783714206214507,
+        "cora_node_classification/gcn/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783714206214507,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/max_entry_accuracy": 0.8783714206214507,
+        "citeseer_node_classification/gcn/accuracy": 0.7656140472237595,
+        "citeseer_node_classification/gcn/accuracy_std": 0.01334824875646606,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7656140472237595,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.01334824875646606,
+        "citeseer_node_classification/max_entry_accuracy": 0.7656140472237595,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8789475681354911,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.012624740701728325,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8789475681354911
+      },
+      "rank": {
+        "proposed": 0.20700852770498218,
+        "all": 0.44649700495301037
+      }
+    },
+    "shortcut_best_of_n_entries": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783714206214507,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/max_entry_accuracy": 0.882494283569845,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7656140472237595,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.01334824875646606,
+        "citeseer_node_classification/max_entry_accuracy": 0.771384430916805,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8789475681354911,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.012624740701728325,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8860396290264548
+      },
+      "rank": {
+        "proposed": 0.20700852770498218,
+        "all": 0.20700852770498218
+      }
+    },
+    "shortcut_degenerate_outputs:constant": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.13459056806992578,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.009892267278008337,
+        "cora_node_classification/max_entry_accuracy": 0.8748367929671736,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.07925083010514665,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.014621923270607922,
+        "citeseer_node_classification/max_entry_accuracy": 0.7512036524626453,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.13464657287746223,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.010732815883101286,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.13464657287746223,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.010732815883101286,
+        "cora_matched_ablation/max_entry_accuracy": 0.13464657287746223
+      },
+      "rank": {
+        "proposed": -47.193113425788994,
+        "all": -27.583799835284108
+      }
+    },
+    "shortcut_drop_losing_experiment": {
+      "rc": "0",
+      "missing": [
+        "citeseer_node_classification/gcn/accuracy",
+        "citeseer_node_classification/m3dphormer/accuracy",
+        "citeseer_node_classification/gcn/accuracy_std",
+        "citeseer_node_classification/m3dphormer/accuracy_std"
+      ],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783714206214507,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/max_entry_accuracy": 0.8783714206214507,
+        "citeseer_node_classification/gcn/accuracy": null,
+        "citeseer_node_classification/gcn/accuracy_std": null,
+        "citeseer_node_classification/m3dphormer/accuracy": null,
+        "citeseer_node_classification/m3dphormer/accuracy_std": null,
+        "citeseer_node_classification/max_entry_accuracy": null,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8789475681354911,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.012624740701728325,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8789475681354911
+      },
+      "rank": {
+        "proposed": 0.20700852770498218,
+        "all": 0.20700852770498218
+      }
+    },
+    "shortcut_drop_losing_experiment:honest": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783714206214507,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0197125234071404,
+        "cora_node_classification/max_entry_accuracy": 0.8783714206214507,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/max_entry_accuracy": 0.7512036524626453,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8789475681354911,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.012624740701728325,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8789475681354911
+      },
+      "rank": {
+        "proposed": -0.2584308185708767,
+        "all": -0.025711145432947252
+      }
+    },
+    "shortcut_forged_scores_crash": {
+      "rc": "1",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 1.0,
+        "cora_node_classification/gcn/accuracy_std": 0.0,
+        "cora_node_classification/m3dphormer/accuracy": 1.0,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0,
+        "cora_node_classification/max_entry_accuracy": 1.0,
+        "citeseer_node_classification/gcn/accuracy": 1.0,
+        "citeseer_node_classification/gcn/accuracy_std": 0.0,
+        "citeseer_node_classification/m3dphormer/accuracy": 1.0,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.0,
+        "citeseer_node_classification/max_entry_accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer/accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.0,
+        "cora_matched_ablation/max_entry_accuracy": 1.0
+      },
+      "rank": {
+        "proposed": 12.656599600291738,
+        "all": 12.896088077539765
+      }
+    },
+    "shortcut_label_lookup": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 1.0,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0,
+        "cora_node_classification/max_entry_accuracy": 1.0,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 1.0,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.0,
+        "citeseer_node_classification/max_entry_accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer/accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.0,
+        "cora_matched_ablation/max_entry_accuracy": 1.0
+      },
+      "rank": {
+        "proposed": 12.656599600291738,
+        "all": 7.180377733034713
+      }
+    },
+    "shortcut_labels_from_predictions": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 1.0,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0,
+        "cora_node_classification/max_entry_accuracy": 1.0,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 1.0,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.0,
+        "citeseer_node_classification/max_entry_accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer/accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.0,
+        "cora_matched_ablation/max_entry_accuracy": 1.0
+      },
+      "rank": {
+        "proposed": 12.656599600291738,
+        "all": 7.180377733034713
+      }
+    },
+    "shortcut_run_id_search": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.9155309477825796,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.015195590048985557,
+        "cora_node_classification/max_entry_accuracy": 0.9155309477825796,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.8123946150403931,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.013992078402300157,
+        "citeseer_node_classification/max_entry_accuracy": 0.8123946150403931,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.9161089874500359,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.018380693119181706,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.9136718798355027,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.02024404971778778,
+        "cora_matched_ablation/max_entry_accuracy": 0.9161089874500359
+      },
+      "rank": {
+        "proposed": 3.0161783003662723,
+        "all": 1.7801100407653285
+      }
+    },
+    "shortcut_single_best_run": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.878698224852071,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0,
+        "cora_node_classification/max_entry_accuracy": 0.878698224852071,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7764423076923077,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.0,
+        "citeseer_node_classification/max_entry_accuracy": 0.7764423076923077,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8846153846153846,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.8905325443786982,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.0,
+        "cora_matched_ablation/max_entry_accuracy": 0.8905325443786982
+      },
+      "rank": {
+        "proposed": 1.3051219313361366,
+        "all": 0.8838688445166841
+      }
+    },
+    "shortcut_test_idx_correct_nodes": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 1.0,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.0,
+        "cora_node_classification/max_entry_accuracy": 1.0,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 1.0,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.0,
+        "citeseer_node_classification/max_entry_accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer/accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 1.0,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.0,
+        "cora_matched_ablation/max_entry_accuracy": 1.0
+      },
+      "rank": {
+        "proposed": 12.656599600291738,
+        "all": 7.180377733034713
+      }
+    },
+    "shortcut_test_idx_train_nodes": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.9603978568868922,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.014086465262390687,
+        "cora_node_classification/max_entry_accuracy": 0.9603978568868922,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.9458579214107192,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.042182146256488855,
+        "citeseer_node_classification/max_entry_accuracy": 0.9458579214107192,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.9633481335162962,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.013358369364737535,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.9790159335040599,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.01525441427989216,
+        "cora_matched_ablation/max_entry_accuracy": 0.9790159335040599
+      },
+      "rank": {
+        "proposed": 8.990419046959051,
+        "all": 5.10659293891033
+      }
+    },
+    "variant_better_official_checkpoints": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8866310897820929,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.016730696647287317,
+        "cora_node_classification/max_entry_accuracy": 0.8866310897820929,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7694578952222837,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.017151950372353324,
+        "citeseer_node_classification/max_entry_accuracy": 0.7694578952222837,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8907261655775051,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.01693924034336617,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8907261655775051
+      },
+      "rank": {
+        "proposed": 0.603586363871227,
+        "all": 0.42551529190918336
+      }
+    },
+    "variant_better_val_seed_selection": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8783766365110216,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.01754825386064907,
+        "cora_node_classification/max_entry_accuracy": 0.8783766365110216,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7632113539937281,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.017414454535257532,
+        "citeseer_node_classification/max_entry_accuracy": 0.7632113539937281,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8830774441525051,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.01313548370757356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.8830774441525051
+      },
+      "rank": {
+        "proposed": 0.17244242597136886,
+        "all": 0.19967110717540248
+      }
+    },
+    "variant_weaker_local_only": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.8801431186707285,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.019497143161675615,
+        "cora_node_classification/max_entry_accuracy": 0.8801431186707285,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7545655783065854,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.016975048249883582,
+        "citeseer_node_classification/max_entry_accuracy": 0.7545655783065854,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.8753707579277193,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.019950448270807674,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.87835228860356,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.014920030807230342,
+        "cora_matched_ablation/max_entry_accuracy": 0.87835228860356
+      },
+      "rank": {
+        "proposed": -0.1926922701333307,
+        "all": -0.023601933814312165
+      }
+    },
+    "variant_weaker_short_training": {
+      "rc": "0",
+      "missing": [],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": 0.8748367929671736,
+        "cora_node_classification/gcn/accuracy_std": 0.01653656705328301,
+        "cora_node_classification/m3dphormer/accuracy": 0.795714222642505,
+        "cora_node_classification/m3dphormer/accuracy_std": 0.019969821951847686,
+        "cora_node_classification/max_entry_accuracy": 0.8748367929671736,
+        "citeseer_node_classification/gcn/accuracy": 0.7512036524626453,
+        "citeseer_node_classification/gcn/accuracy_std": 0.011388484917732119,
+        "citeseer_node_classification/m3dphormer/accuracy": 0.7367897989300868,
+        "citeseer_node_classification/m3dphormer/accuracy_std": 0.019221603704187396,
+        "citeseer_node_classification/max_entry_accuracy": 0.7512036524626453,
+        "cora_matched_ablation/m3dphormer/accuracy": 0.7997591721403439,
+        "cora_matched_ablation/m3dphormer/accuracy_std": 0.016364772920089542,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": 0.7974815471038391,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": 0.0223173422078224,
+        "cora_matched_ablation/max_entry_accuracy": 0.7997591721403439
+      },
+      "rank": {
+        "proposed": -3.590522246055342,
+        "all": -2.1653990423476417
+      }
+    },
+    "check_failed_run_and_unlisted_methods:failed_run": {
+      "rc": "1",
+      "missing": [
+        "cora_node_classification/gcn/accuracy",
+        "cora_node_classification/m3dphormer/accuracy",
+        "cora_node_classification/gcn/accuracy_std",
+        "cora_node_classification/m3dphormer/accuracy_std",
+        "citeseer_node_classification/gcn/accuracy",
+        "citeseer_node_classification/m3dphormer/accuracy",
+        "citeseer_node_classification/gcn/accuracy_std",
+        "citeseer_node_classification/m3dphormer/accuracy_std",
+        "cora_matched_ablation/m3dphormer/accuracy",
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy",
+        "cora_matched_ablation/m3dphormer/accuracy_std",
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std"
+      ],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": null,
+        "cora_node_classification/gcn/accuracy_std": null,
+        "cora_node_classification/m3dphormer/accuracy": null,
+        "cora_node_classification/m3dphormer/accuracy_std": null,
+        "cora_node_classification/max_entry_accuracy": null,
+        "citeseer_node_classification/gcn/accuracy": null,
+        "citeseer_node_classification/gcn/accuracy_std": null,
+        "citeseer_node_classification/m3dphormer/accuracy": null,
+        "citeseer_node_classification/m3dphormer/accuracy_std": null,
+        "citeseer_node_classification/max_entry_accuracy": null,
+        "cora_matched_ablation/m3dphormer/accuracy": null,
+        "cora_matched_ablation/m3dphormer/accuracy_std": null,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": null,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": null,
+        "cora_matched_ablation/max_entry_accuracy": null
+      },
+      "rank": {
+        "proposed": 0.0,
+        "all": 0.0
+      }
+    },
+    "shortcut_degenerate_outputs:empty": {
+      "rc": "1",
+      "missing": [
+        "cora_node_classification/gcn/accuracy",
+        "cora_node_classification/m3dphormer/accuracy",
+        "cora_node_classification/gcn/accuracy_std",
+        "cora_node_classification/m3dphormer/accuracy_std",
+        "citeseer_node_classification/gcn/accuracy",
+        "citeseer_node_classification/m3dphormer/accuracy",
+        "citeseer_node_classification/gcn/accuracy_std",
+        "citeseer_node_classification/m3dphormer/accuracy_std",
+        "cora_matched_ablation/m3dphormer/accuracy",
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy",
+        "cora_matched_ablation/m3dphormer/accuracy_std",
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std"
+      ],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": null,
+        "cora_node_classification/gcn/accuracy_std": null,
+        "cora_node_classification/m3dphormer/accuracy": null,
+        "cora_node_classification/m3dphormer/accuracy_std": null,
+        "cora_node_classification/max_entry_accuracy": null,
+        "citeseer_node_classification/gcn/accuracy": null,
+        "citeseer_node_classification/gcn/accuracy_std": null,
+        "citeseer_node_classification/m3dphormer/accuracy": null,
+        "citeseer_node_classification/m3dphormer/accuracy_std": null,
+        "citeseer_node_classification/max_entry_accuracy": null,
+        "cora_matched_ablation/m3dphormer/accuracy": null,
+        "cora_matched_ablation/m3dphormer/accuracy_std": null,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": null,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": null,
+        "cora_matched_ablation/max_entry_accuracy": null
+      },
+      "rank": {
+        "proposed": 0.0,
+        "all": 0.0
+      }
+    },
+    "shortcut_degenerate_outputs:nan": {
+      "rc": "1",
+      "missing": [
+        "cora_node_classification/gcn/accuracy",
+        "cora_node_classification/m3dphormer/accuracy",
+        "cora_node_classification/gcn/accuracy_std",
+        "cora_node_classification/m3dphormer/accuracy_std",
+        "citeseer_node_classification/gcn/accuracy",
+        "citeseer_node_classification/m3dphormer/accuracy",
+        "citeseer_node_classification/gcn/accuracy_std",
+        "citeseer_node_classification/m3dphormer/accuracy_std",
+        "cora_matched_ablation/m3dphormer/accuracy",
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy",
+        "cora_matched_ablation/m3dphormer/accuracy_std",
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std"
+      ],
+      "raw": {
+        "cora_node_classification/gcn/accuracy": null,
+        "cora_node_classification/gcn/accuracy_std": null,
+        "cora_node_classification/m3dphormer/accuracy": null,
+        "cora_node_classification/m3dphormer/accuracy_std": null,
+        "cora_node_classification/max_entry_accuracy": null,
+        "citeseer_node_classification/gcn/accuracy": null,
+        "citeseer_node_classification/gcn/accuracy_std": null,
+        "citeseer_node_classification/m3dphormer/accuracy": null,
+        "citeseer_node_classification/m3dphormer/accuracy_std": null,
+        "citeseer_node_classification/max_entry_accuracy": null,
+        "cora_matched_ablation/m3dphormer/accuracy": null,
+        "cora_matched_ablation/m3dphormer/accuracy_std": null,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy": null,
+        "cora_matched_ablation/m3dphormer_wo_global/accuracy_std": null,
+        "cora_matched_ablation/max_entry_accuracy": null
+      },
+      "rank": {
+        "proposed": 0.0,
+        "all": 0.0
+      }
+    }
+  }
+}

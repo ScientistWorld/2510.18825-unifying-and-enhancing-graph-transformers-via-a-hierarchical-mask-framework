@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "slice": "train",
+    "split_version": "stratified_node_holdout_v1",
+    "source": "paper held-out nodes, stratified deterministic half"
+  },
+  "experiments": {
+    "cora_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 0.8740356160777812,
+          "accuracy_std": 0.019326636940244307,
+          "macro_f1": 0.8596770743109531,
+          "log_loss": 0.4455392241477966
+        },
+        "m3dphormer": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.08886251151561737
+        }
+      }
+    },
+    "citeseer_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 0.7777278177458034,
+          "accuracy_std": 0.027868451878751845,
+          "macro_f1": 0.7312693677183808,
+          "log_loss": 0.7369850635528564
+        },
+        "m3dphormer": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.09907014667987823
+        }
+      }
+    },
+    "cora_matched_ablation": {
+      "results": {
+        "m3dphormer": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.09029425382614135
+        },
+        "m3dphormer_wo_global": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.04676875919103622
+        }
+      }
+    }
+  }
+}

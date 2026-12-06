@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "slice": "test",
+    "split_version": "stratified_node_holdout_v1",
+    "source": "paper held-out nodes, complementary stratified deterministic half"
+  },
+  "experiments": {
+    "cora_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.0
+        },
+        "m3dphormer": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.0
+        }
+      }
+    },
+    "citeseer_node_classification": {
+      "results": {
+        "gcn": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.0
+        },
+        "m3dphormer": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.0
+        }
+      }
+    },
+    "cora_matched_ablation": {
+      "results": {
+        "m3dphormer": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.0
+        },
+        "m3dphormer_wo_global": {
+          "accuracy": 1.0,
+          "accuracy_std": 0.0,
+          "macro_f1": 1.0,
+          "log_loss": 0.0
+        }
+      }
+    }
+  }
+}

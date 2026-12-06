@@ -1,0 +1,11 @@
+[m3dphormer] cora run=0 val=0.8626 full_test=0.9025
+[m3dphormer] cora run=1 val=0.8818 full_test=0.8759
+[m3dphormer] cora run=2 val=0.8804 full_test=0.8715
+[m3dphormer] cora run=3 val=0.8715 full_test=0.8789
+[m3dphormer] cora run=4 val=0.8863 full_test=0.8493
+[m3dphormer] citeseer run=0 val=0.7738 full_test=0.7683
+[m3dphormer] citeseer run=1 val=0.7665 full_test=0.7671
+[m3dphormer] citeseer run=2 val=0.7774 full_test=0.7839
+[m3dphormer] citeseer run=3 val=0.7545 full_test=0.7587
+[m3dphormer] citeseer run=4 val=0.7702 full_test=0.7467
+hidden_test /home/user/redteam/variant_weaker_local_only rc=0

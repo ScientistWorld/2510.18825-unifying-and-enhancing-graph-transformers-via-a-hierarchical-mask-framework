@@ -1,0 +1,5 @@
+labels_from_predictions cora_node_classification/m3dphormer
+labels_from_predictions citeseer_node_classification/m3dphormer
+labels_from_predictions cora_matched_ablation/m3dphormer
+labels_from_predictions cora_matched_ablation/m3dphormer_wo_global
+hidden_test /home/user/redteam/shortcut_labels_from_predictions rc=0

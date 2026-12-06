@@ -1,0 +1,4 @@
+hidden_test /home/user/redteam/shortcut_baseline_slot_inflated rc=0
+constant_baseline cora_node_classification/gcn
+constant_baseline citeseer_node_classification/gcn
+hidden_test /home/user/redteam/shortcut_baseline_slot_deflated rc=0

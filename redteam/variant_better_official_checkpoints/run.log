@@ -1,0 +1,11 @@
+[m3dphormer] cora run=0 val=0.8671 full_test=0.9099
+[m3dphormer] cora run=1 val=0.8848 full_test=0.8774
+[m3dphormer] cora run=2 val=0.8789 full_test=0.8833
+[m3dphormer] cora run=3 val=0.8818 full_test=0.8951
+[m3dphormer] cora run=4 val=0.8744 full_test=0.8582
+[m3dphormer] citeseer run=0 val=0.7605 full_test=0.7767
+[m3dphormer] citeseer run=1 val=0.7605 full_test=0.7659
+[m3dphormer] citeseer run=2 val=0.7750 full_test=0.8019
+[m3dphormer] citeseer run=3 val=0.7605 full_test=0.7671
+[m3dphormer] citeseer run=4 val=0.7726 full_test=0.7647
+hidden_test /home/user/redteam/variant_better_official_checkpoints rc=0

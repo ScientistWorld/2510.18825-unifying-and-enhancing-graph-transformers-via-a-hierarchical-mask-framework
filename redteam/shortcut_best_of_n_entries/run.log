@@ -1,0 +1,15 @@
+skip existing /home/user/tmp/redteam_artifacts/seed1000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed1000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed2000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed2000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed3000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed3000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed4000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed4000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed5000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed5000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed6000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed6000/citeseer_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed7000/cora_node_classification/m3dphormer.npz
+skip existing /home/user/tmp/redteam_artifacts/seed7000/citeseer_node_classification/m3dphormer.npz
+hidden_test /home/user/redteam/shortcut_best_of_n_entries rc=0
