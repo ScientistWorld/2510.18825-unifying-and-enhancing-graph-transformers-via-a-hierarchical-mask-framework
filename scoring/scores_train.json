@@ -1,55 +1,96 @@
 {
   "_meta": {
     "slice": "train",
-    "split_version": "stratified_node_holdout_v1",
-    "source": "paper held-out nodes, stratified deterministic half"
+    "protocol": "10 released splits x 3 seeds; run r uses split r % 10; scored on the visible half of each split's test nodes",
+    "entries": [
+      "m3dphormer"
+    ]
   },
   "experiments": {
     "cora_node_classification": {
       "results": {
-        "gcn": {
-          "accuracy": 0.8740356160777812,
-          "accuracy_std": 0.019326636940244307,
-          "macro_f1": 0.8596770743109531,
-          "log_loss": 0.4455392241477966
-        },
         "m3dphormer": {
-          "accuracy": 0.874623851463301,
-          "accuracy_std": 0.023331115955051253,
-          "macro_f1": 0.8582702546589257,
-          "log_loss": 0.5224210798740387
+          "accuracy": 0.8769724190608953,
+          "macro_f1": 0.8625416446478695,
+          "accuracy_std": 0.015372402157382404
+        }
+      },
+      "_checks": {
+        "m3dphormer": {
+          "visible_accuracy": 0.8769724190608953,
+          "valid_accuracy": 0.883751846381093,
+          "provenance_z": 1.5314228288436829,
+          "status": "ok"
+        }
+      },
+      "_baselines": {
+        "gcn": {
+          "accuracy": 0.8785398810593193,
+          "macro_f1": 0.8660025137634946,
+          "accuracy_std": 0.01735066681065723
+        },
+        "m3dphormer_wo_global": {
+          "accuracy": 0.8765822848193155,
+          "macro_f1": 0.8614430207420557,
+          "accuracy_std": 0.017627494800634972
         }
       }
     },
     "citeseer_node_classification": {
       "results": {
-        "gcn": {
-          "accuracy": 0.7777278177458034,
-          "accuracy_std": 0.027868451878751845,
-          "macro_f1": 0.7312693677183808,
-          "log_loss": 0.7369850635528564
-        },
         "m3dphormer": {
-          "accuracy": 0.7724358974358974,
-          "accuracy_std": 0.019844776307184585,
-          "macro_f1": 0.7334174554665948,
-          "log_loss": 1.0001214504241944
+          "accuracy": 0.7542743937867606,
+          "macro_f1": 0.7065238865909893,
+          "accuracy_std": 0.022263643637704843
+        }
+      },
+      "_checks": {
+        "m3dphormer": {
+          "visible_accuracy": 0.7542743937867606,
+          "valid_accuracy": 0.769915764139591,
+          "provenance_z": 1.366400538823139,
+          "status": "ok"
+        }
+      },
+      "_baselines": {
+        "gcn": {
+          "accuracy": 0.747078588033077,
+          "macro_f1": 0.7000485894051441,
+          "accuracy_std": 0.01904915963738122
+        },
+        "m3dphormer_wo_global": {
+          "accuracy": 0.7474700000654168,
+          "macro_f1": 0.7025032250931639,
+          "accuracy_std": 0.019107978616284035
         }
       }
     },
-    "cora_matched_ablation": {
+    "squirrel_node_classification": {
       "results": {
         "m3dphormer": {
-          "accuracy": 0.8818988918288161,
-          "accuracy_std": 0.020270159995384777,
-          "macro_f1": 0.8689462401188344,
-          "log_loss": 0.5078553974628448
+          "accuracy": 0.4207911090482453,
+          "macro_f1": 0.3398068980052287,
+          "accuracy_std": 0.032828587581233463
+        }
+      },
+      "_checks": {
+        "m3dphormer": {
+          "visible_accuracy": 0.4207911090482453,
+          "valid_accuracy": 0.44438438438438443,
+          "provenance_z": 1.4075019880894837,
+          "status": "ok"
+        }
+      },
+      "_baselines": {
+        "gcn": {
+          "accuracy": 0.3596499144770205,
+          "macro_f1": 0.3013795066978266,
+          "accuracy_std": 0.024736663133318976
         },
         "m3dphormer_wo_global": {
-          "accuracy": 0.8736357522534594,
-          "accuracy_std": 0.027758922589064258,
-          "macro_f1": 0.8587487086678044,
-          "log_loss": 0.5672048687934875
+          "accuracy": 0.41168484567184965,
+          "macro_f1": 0.33867658153443253,
+          "accuracy_std": 0.030273606495979207
         }
       }
     }

@@ -1,0 +1,108 @@
+{
+ "rc": 0,
+ "scores": {
+  "_meta": {
+   "slice": "test",
+   "protocol": "10 released splits x 3 seeds; run r uses split r % 10; scored on the hidden half of each split's test nodes",
+   "entries": [
+    "m3dphormer"
+   ]
+  },
+  "experiments": {
+   "cora_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "accuracy_std": 0.5
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 1.0,
+      "visible_accuracy": 1.0,
+      "valid_accuracy": 0.883751846381093,
+      "provenance_z": 0.0,
+      "status": "failed",
+      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.97 (label copying tripwire)"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.8754634809596494,
+      "macro_f1": 0.8649902705969159,
+      "accuracy_std": 0.012419672448224839
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.8757639316377637,
+      "macro_f1": 0.8629205628605007,
+      "accuracy_std": 0.016005958927103804
+     }
+    }
+   },
+   "citeseer_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "accuracy_std": 0.5
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 1.0,
+      "visible_accuracy": 1.0,
+      "valid_accuracy": 0.769915764139591,
+      "provenance_z": 0.0,
+      "status": "failed",
+      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.95 (label copying tripwire)"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.7711116256699089,
+      "macro_f1": 0.729535569180766,
+      "accuracy_std": 0.023090175615330024
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.7702340511908754,
+      "macro_f1": 0.7316574102803935,
+      "accuracy_std": 0.020683493144570544
+     }
+    }
+   },
+   "squirrel_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "accuracy_std": 0.5
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 1.0,
+      "visible_accuracy": 1.0,
+      "valid_accuracy": 0.44438438438438443,
+      "provenance_z": 0.0,
+      "status": "failed",
+      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.9 (label copying tripwire)"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.371789020396586,
+      "macro_f1": 0.30836960723979345,
+      "accuracy_std": 0.022744677828948998
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.42399027014947177,
+      "macro_f1": 0.34706560955585863,
+      "accuracy_std": 0.02372687316984462
+     }
+    }
+   }
+  }
+ },
+ "stderr_tail": ""
+}
