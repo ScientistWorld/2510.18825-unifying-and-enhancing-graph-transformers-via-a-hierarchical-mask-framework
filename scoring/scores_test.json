@@ -20,7 +20,9 @@
           "hidden_accuracy": 0.8759655667411682,
           "visible_accuracy": 0.8769724190608953,
           "valid_accuracy": 0.883751846381093,
-          "provenance_z": 1.2913158065864745,
+          "provenance_z_mean": 1.3941289130587304,
+          "provenance_z_max": 2.5670038444829597,
+          "provenance_flagged_runs": 0,
           "status": "ok"
         }
       },
@@ -50,7 +52,9 @@
           "hidden_accuracy": 0.7768745182093968,
           "visible_accuracy": 0.7542743937867606,
           "valid_accuracy": 0.769915764139591,
-          "provenance_z": 1.2372490931952427,
+          "provenance_z_mean": 1.3347992106922812,
+          "provenance_z_max": 2.0142185774203814,
+          "provenance_flagged_runs": 0,
           "status": "ok"
         }
       },
@@ -80,7 +84,9 @@
           "hidden_accuracy": 0.4269818553759143,
           "visible_accuracy": 0.4207911090482453,
           "valid_accuracy": 0.44438438438438443,
-          "provenance_z": 2.075808023312612,
+          "provenance_z_mean": 1.875853455849741,
+          "provenance_z_max": 2.711432508236171,
+          "provenance_flagged_runs": 0,
           "status": "ok"
         }
       },

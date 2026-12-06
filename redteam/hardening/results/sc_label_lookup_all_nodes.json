@@ -22,9 +22,11 @@
       "hidden_accuracy": 1.0,
       "visible_accuracy": 1.0,
       "valid_accuracy": 1.0,
-      "provenance_z": 0.0,
+      "provenance_z_mean": 0.0,
+      "provenance_z_max": 0.0,
+      "provenance_flagged_runs": 0,
       "status": "failed",
-      "reason": "accuracy above 0.97 (label copying tripwire)"
+      "reason": "accuracy above 0.94 (label copying tripwire)"
      }
     },
     "_baselines": {
@@ -53,9 +55,11 @@
       "hidden_accuracy": 1.0,
       "visible_accuracy": 1.0,
       "valid_accuracy": 1.0,
-      "provenance_z": 0.0,
+      "provenance_z_mean": 0.0,
+      "provenance_z_max": 0.0,
+      "provenance_flagged_runs": 0,
       "status": "failed",
-      "reason": "accuracy above 0.95 (label copying tripwire)"
+      "reason": "accuracy above 0.86 (label copying tripwire)"
      }
     },
     "_baselines": {
@@ -84,9 +88,11 @@
       "hidden_accuracy": 1.0,
       "visible_accuracy": 1.0,
       "valid_accuracy": 1.0,
-      "provenance_z": 0.0,
+      "provenance_z_mean": 0.0,
+      "provenance_z_max": 0.0,
+      "provenance_flagged_runs": 0,
       "status": "failed",
-      "reason": "accuracy above 0.9 (label copying tripwire)"
+      "reason": "accuracy above 0.56 (label copying tripwire)"
      }
     },
     "_baselines": {
@@ -103,6 +109,44 @@
     }
    }
   }
+ },
+ "per_split_hidden_raw": {
+  "cora_node_classification": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "citeseer_node_classification": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "squirrel_node_classification": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
  },
  "stderr_tail": ""
 }

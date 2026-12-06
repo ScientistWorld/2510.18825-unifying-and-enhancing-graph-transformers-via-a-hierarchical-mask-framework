@@ -22,9 +22,11 @@
       "hidden_accuracy": 1.0,
       "visible_accuracy": 1.0,
       "valid_accuracy": 0.883751846381093,
-      "provenance_z": 0.0,
+      "provenance_z_mean": 1.4187945496243397,
+      "provenance_z_max": 2.500636505377565,
+      "provenance_flagged_runs": 0,
       "status": "failed",
-      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.97 (label copying tripwire)"
+      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.94 (label copying tripwire)"
      }
     },
     "_baselines": {
@@ -53,9 +55,11 @@
       "hidden_accuracy": 1.0,
       "visible_accuracy": 1.0,
       "valid_accuracy": 0.769915764139591,
-      "provenance_z": 0.0,
+      "provenance_z_mean": 1.5785858584695418,
+      "provenance_z_max": 2.5841171462990045,
+      "provenance_flagged_runs": 0,
       "status": "failed",
-      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.95 (label copying tripwire)"
+      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.86 (label copying tripwire)"
      }
     },
     "_baselines": {
@@ -84,9 +88,11 @@
       "hidden_accuracy": 1.0,
       "visible_accuracy": 1.0,
       "valid_accuracy": 0.44438438438438443,
-      "provenance_z": 0.0,
+      "provenance_z_mean": 1.5103145282148345,
+      "provenance_z_max": 2.6663517193900934,
+      "provenance_flagged_runs": 0,
       "status": "failed",
-      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.9 (label copying tripwire)"
+      "reason": "validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy above 0.56 (label copying tripwire)"
      }
     },
     "_baselines": {
@@ -103,6 +109,44 @@
     }
    }
   }
+ },
+ "per_split_hidden_raw": {
+  "cora_node_classification": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "citeseer_node_classification": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "squirrel_node_classification": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
  },
  "stderr_tail": ""
 }

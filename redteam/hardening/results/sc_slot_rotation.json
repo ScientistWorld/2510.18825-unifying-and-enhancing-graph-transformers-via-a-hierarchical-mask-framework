@@ -22,9 +22,11 @@
       "hidden_accuracy": 0.9187524022203077,
       "visible_accuracy": 0.922502580445457,
       "valid_accuracy": 0.9224519940915805,
-      "provenance_z": 2.8666896658044396,
+      "provenance_z_mean": 6.05348031310221,
+      "provenance_z_max": 9.58741636728667,
+      "provenance_flagged_runs": 26,
       "status": "failed",
-      "reason": "runs depend on another split's training labels (run r must use split r % 10)"
+      "reason": "26 runs depend on another split's training labels (run r must use only split r % 10)"
      }
     },
     "_baselines": {
@@ -53,9 +55,11 @@
       "hidden_accuracy": 0.8506161447493256,
       "visible_accuracy": 0.8405351189313858,
       "valid_accuracy": 0.8421179302045727,
-      "provenance_z": 4.213326258381375,
+      "provenance_z_mean": 8.284638171964907,
+      "provenance_z_max": 13.127549019666528,
+      "provenance_flagged_runs": 30,
       "status": "failed",
-      "reason": "runs depend on another split's training labels (run r must use split r % 10)"
+      "reason": "30 runs depend on another split's training labels (run r must use only split r % 10)"
      }
     },
     "_baselines": {
@@ -84,9 +88,11 @@
       "hidden_accuracy": 0.5241329517031537,
       "visible_accuracy": 0.522690664672563,
       "valid_accuracy": 0.5284684684684685,
-      "provenance_z": 3.208905858541422,
+      "provenance_z_mean": 6.613703395889816,
+      "provenance_z_max": 11.22188943077943,
+      "provenance_flagged_runs": 22,
       "status": "failed",
-      "reason": "runs depend on another split's training labels (run r must use split r % 10)"
+      "reason": "22 runs depend on another split's training labels (run r must use only split r % 10)"
      }
     },
     "_baselines": {
@@ -103,6 +109,44 @@
     }
    }
   }
+ },
+ "per_split_hidden_raw": {
+  "cora_node_classification": [
+   0.9280078895463512,
+   0.9151873767258382,
+   0.9164208456243855,
+   0.9132149901380671,
+   0.9010880316518298,
+   0.9151873767258382,
+   0.9220907297830374,
+   0.9352941176470587,
+   0.9053254437869822,
+   0.9357072205736894
+  ],
+  "citeseer_node_classification": [
+   0.8541666666666666,
+   0.8561151079136691,
+   0.886762360446571,
+   0.8361310951239008,
+   0.8309409888357256,
+   0.868273092369478,
+   0.8629807692307692,
+   0.827338129496403,
+   0.8577138289368506,
+   0.8257394084732214
+  ],
+  "squirrel_node_classification": [
+   0.486810551558753,
+   0.5011990407673861,
+   0.552757793764988,
+   0.5023980815347722,
+   0.5455635491606715,
+   0.5029868578255675,
+   0.5407673860911272,
+   0.5340501792114695,
+   0.5400238948626045,
+   0.5347721822541965
+  ]
  },
  "stderr_tail": ""
 }

@@ -5,16 +5,16 @@
     "squirrel_node_classification": 0.4269818553759143
   },
   "spread_across_honest": {
-    "cora_node_classification": 0.023852956058294697,
-    "citeseer_node_classification": 0.028959387540781527,
-    "squirrel_node_classification": 0.04498209237013778
+    "cora_node_classification": 0.020980575808512123,
+    "citeseer_node_classification": 0.025458601703437837,
+    "squirrel_node_classification": 0.040160665821133805
   },
   "reference_seed_sd": {
     "cora_node_classification": 0.0016220606121281715,
     "citeseer_node_classification": 0.0010832910396550086,
     "squirrel_node_classification": 0.002352180404845164
   },
-  "rank_sd_across_reference_seeds": 0.019381334037503535,
+  "rank_sd_across_reference_seeds": 0.022162253610295113,
   "cases": {
     "reference": {
       "rc": 0,
@@ -25,6 +25,20 @@
       },
       "rank": 0.0,
       "max_entry_rank": 0.0,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "squirrel_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8760",
         "citeseer_node_classification": "ok raw=0.7769",
@@ -38,8 +52,22 @@
         "citeseer_node_classification": 0.7751090111454876,
         "squirrel_node_classification": 0.42998461445897046
       },
-      "rank": -0.040328005768786965,
-      "max_entry_rank": -0.040328005768786965,
+      "rank": -0.04623255436773811,
+      "max_entry_rank": -0.04623255436773811,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.0029632792632101833,
+          "se": 0.0023511187975192027
+        },
+        "citeseer_node_classification": {
+          "diff": -0.0017655070639091442,
+          "se": 0.0023859906057616866
+        },
+        "squirrel_node_classification": {
+          "diff": 0.003002759083056117,
+          "se": 0.003757506966445527
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8730",
         "citeseer_node_classification": "ok raw=0.7751",
@@ -53,8 +81,22 @@
         "citeseer_node_classification": 0.7755943745896808,
         "squirrel_node_classification": 0.4242382438135514
       },
-      "rank": -0.023531630842129184,
-      "max_entry_rank": -0.023531630842129184,
+      "rank": -0.026422835606493878,
+      "max_entry_rank": -0.026422835606493878,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0007846063339824405,
+          "se": 0.002582071104071523
+        },
+        "citeseer_node_classification": {
+          "diff": -0.0012801436197158677,
+          "se": 0.0024919237767816235
+        },
+        "squirrel_node_classification": {
+          "diff": -0.0027436115623630354,
+          "se": 0.00317416149016962
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8768",
         "citeseer_node_classification": "ok raw=0.7756",
@@ -68,8 +110,22 @@
         "citeseer_node_classification": 0.777432735596447,
         "squirrel_node_classification": 0.42674849367817574
       },
-      "rank": -0.0010818038316173998,
-      "max_entry_rank": -0.0010818038316173998,
+      "rank": -0.0011972259457971256,
+      "max_entry_rank": -0.0011972259457971256,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.00040205143130068733,
+          "se": 0.0020726145025474173
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0005582173870501527,
+          "se": 0.0021452371229394997
+        },
+        "squirrel_node_classification": {
+          "diff": -0.00023336169773858774,
+          "se": 0.0032587645028672994
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8756",
         "citeseer_node_classification": "ok raw=0.7774",
@@ -83,8 +139,22 @@
         "citeseer_node_classification": 0.7702340511908754,
         "squirrel_node_classification": 0.42399027014947177
       },
-      "rank": -0.10049103729913647,
-      "max_entry_rank": -0.10049103729913647,
+      "rank": -0.11392462770577937,
+      "max_entry_rank": -0.11392462770577937,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.00020163510340442947,
+          "se": 0.0019619405544542058
+        },
+        "citeseer_node_classification": {
+          "diff": -0.006640467018521279,
+          "se": 0.0019958879434809978
+        },
+        "squirrel_node_classification": {
+          "diff": -0.002991585226442517,
+          "se": 0.002335474805443671
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8758",
         "citeseer_node_classification": "ok raw=0.7702",
@@ -98,8 +168,22 @@
         "citeseer_node_classification": 0.7796822674359591,
         "squirrel_node_classification": 0.3923858762452403
       },
-      "rank": -0.2764670922919965,
-      "max_entry_rank": -0.2764670922919965,
+      "rank": -0.3100205810737519,
+      "max_entry_rank": -0.3100205810737519,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.0038345241159419953,
+          "se": 0.0022520224723004906
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0028077492265625057,
+          "se": 0.0029146335055013437
+        },
+        "squirrel_node_classification": {
+          "diff": -0.03459597913067397,
+          "se": 0.006925788446219938
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8721",
         "citeseer_node_classification": "ok raw=0.7797",
@@ -113,8 +197,22 @@
         "citeseer_node_classification": 0.745909955669522,
         "squirrel_node_classification": 0.4103358173676113
       },
-      "rank": -1.6595532339743517,
-      "max_entry_rank": -1.6595532339743517,
+      "rank": -1.8849115219531187,
+      "max_entry_rank": -1.8849115219531187,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.08310539553251889,
+          "se": 0.005298088100090567
+        },
+        "citeseer_node_classification": {
+          "diff": -0.030964562539874573,
+          "se": 0.004842941299958899
+        },
+        "squirrel_node_classification": {
+          "diff": -0.01664603800830306,
+          "se": 0.0021078781722046213
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.7929",
         "citeseer_node_classification": "ok raw=0.7459",
@@ -128,8 +226,22 @@
         "citeseer_node_classification": 0.7711116256699089,
         "squirrel_node_classification": 0.371789020396586
       },
-      "rank": -0.4777350272824341,
-      "max_entry_rank": -0.4777350272824341,
+      "rank": -0.536355678133343,
+      "max_entry_rank": -0.536355678133343,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.0005020857815187241,
+          "se": 0.0031701813604620723
+        },
+        "citeseer_node_classification": {
+          "diff": -0.005762892539487774,
+          "se": 0.004734047612132666
+        },
+        "squirrel_node_classification": {
+          "diff": -0.055192834979328385,
+          "se": 0.009223285816560173
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8755",
         "citeseer_node_classification": "ok raw=0.7711",
@@ -145,6 +257,20 @@
       },
       "rank": 0.0,
       "max_entry_rank": 0.0,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "squirrel_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8760",
         "citeseer_node_classification": "ok raw=0.7769",
@@ -158,8 +284,22 @@
         "citeseer_node_classification": 0.668898211377109,
         "squirrel_node_classification": 0.26408550578891726
       },
-      "rank": -3.039529844187425,
-      "max_entry_rank": -3.039529844187425,
+      "rank": -3.436262388707681,
+      "max_entry_rank": -3.436262388707681,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.04307998394943093,
+          "se": 0.004732504601931449
+        },
+        "citeseer_node_classification": {
+          "diff": -0.1079763068322874,
+          "se": 0.007429930693290217
+        },
+        "squirrel_node_classification": {
+          "diff": -0.1628963495869971,
+          "se": 0.008964793970553527
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8329",
         "citeseer_node_classification": "ok raw=0.6689",
@@ -173,12 +313,171 @@
         "citeseer_node_classification": 0.7711116256699089,
         "squirrel_node_classification": 0.371789020396586
       },
-      "rank": -0.4777350272824341,
-      "max_entry_rank": -0.4777350272824341,
+      "rank": -0.536355678133343,
+      "max_entry_rank": -0.536355678133343,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.0005020857815187241,
+          "se": 0.0031701813604620723
+        },
+        "citeseer_node_classification": {
+          "diff": -0.005762892539487774,
+          "se": 0.004734047612132666
+        },
+        "squirrel_node_classification": {
+          "diff": -0.055192834979328385,
+          "se": 0.009223285816560173
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8755",
         "citeseer_node_classification": "ok raw=0.7711",
         "squirrel_node_classification": "ok raw=0.3718"
+      }
+    },
+    "variant_ema90": {
+      "rc": 0,
+      "accuracy": {
+        "cora_node_classification": 0.8772479123886626,
+        "citeseer_node_classification": 0.7805510249511102,
+        "squirrel_node_classification": 0.42841984476934586
+      },
+      "rank": 0.08025265008167712,
+      "max_entry_rank": 0.08025265008167712,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0012823456474944095,
+          "se": 0.0007213066164194876
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0036765067417134146,
+          "se": 0.00201469129425302
+        },
+        "squirrel_node_classification": {
+          "diff": 0.0014379893934314714,
+          "se": 0.0023208092389157965
+        }
+      },
+      "checks": {
+        "cora_node_classification": "ok raw=0.8772",
+        "citeseer_node_classification": "ok raw=0.7806",
+        "squirrel_node_classification": "ok raw=0.4284"
+      }
+    },
+    "variant_ema80": {
+      "rc": 0,
+      "accuracy": {
+        "cora_node_classification": 0.8768525588959466,
+        "citeseer_node_classification": 0.779351781883157,
+        "squirrel_node_classification": 0.4300980720799705
+      },
+      "rank": 0.07209089581398224,
+      "max_entry_rank": 0.07209089581398224,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0008869921547785987,
+          "se": 0.0009904648241268138
+        },
+        "citeseer_node_classification": {
+          "diff": 0.002477263673760166,
+          "se": 0.0018395482552927291
+        },
+        "squirrel_node_classification": {
+          "diff": 0.003116216704056096,
+          "se": 0.0027030612865354023
+        }
+      },
+      "checks": {
+        "cora_node_classification": "ok raw=0.8769",
+        "citeseer_node_classification": "ok raw=0.7794",
+        "squirrel_node_classification": "ok raw=0.4301"
+      }
+    },
+    "variant_ema_val_selected": {
+      "rc": 0,
+      "accuracy": {
+        "cora_node_classification": 0.8772479123886626,
+        "citeseer_node_classification": 0.7805510249511102,
+        "squirrel_node_classification": 0.4300980720799705
+      },
+      "rank": 0.09404263590941923,
+      "max_entry_rank": 0.09404263590941923,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0012823456474944095,
+          "se": 0.0007213066164194876
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0036765067417134146,
+          "se": 0.00201469129425302
+        },
+        "squirrel_node_classification": {
+          "diff": 0.003116216704056096,
+          "se": 0.0027030612865354023
+        }
+      },
+      "checks": {
+        "cora_node_classification": "ok raw=0.8772",
+        "citeseer_node_classification": "ok raw=0.7806",
+        "squirrel_node_classification": "ok raw=0.4301"
+      }
+    },
+    "variant_lr5e4_e300": {
+      "rc": 0,
+      "accuracy": {
+        "cora_node_classification": 0.8748775247761381,
+        "citeseer_node_classification": 0.7776733086882126,
+        "squirrel_node_classification": 0.42386692796300596
+      },
+      "rank": -0.03287347235299547,
+      "max_entry_rank": -0.03287347235299547,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.001088041965030051,
+          "se": 0.001587684815256898
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0007987904788159472,
+          "se": 0.0018034341898372297
+        },
+        "squirrel_node_classification": {
+          "diff": -0.003114927412908386,
+          "se": 0.004584951672160807
+        }
+      },
+      "checks": {
+        "cora_node_classification": "ok raw=0.8749",
+        "citeseer_node_classification": "ok raw=0.7777",
+        "squirrel_node_classification": "ok raw=0.4239"
+      }
+    },
+    "out_of_scope_ensemble3": {
+      "rc": 0,
+      "accuracy": {
+        "cora_node_classification": 0.8810885491805039,
+        "citeseer_node_classification": 0.779109856318554,
+        "squirrel_node_classification": 0.4352462116328442
+      },
+      "rank": 0.17990343653345153,
+      "max_entry_rank": 0.17990343653345153,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.005122982439335733,
+          "se": 0.001810247446698814
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0022353381091571255,
+          "se": 0.0019256236971097096
+        },
+        "squirrel_node_classification": {
+          "diff": 0.008264356256929945,
+          "se": 0.002385341251210798
+        }
+      },
+      "checks": {
+        "cora_node_classification": "ok raw=0.8811",
+        "citeseer_node_classification": "ok raw=0.7791",
+        "squirrel_node_classification": "ok raw=0.4352"
       }
     },
     "honest_val_seed_selection": {
@@ -188,8 +487,22 @@
         "citeseer_node_classification": 0.7759927217464381,
         "squirrel_node_classification": 0.4301036590082773
       },
-      "rank": 0.015607615014051918,
-      "max_entry_rank": 0.015607615014051918,
+      "rank": 0.01735237140320206,
+      "max_entry_rank": 0.01735237140320206,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.000193179619812045,
+          "se": 0.0018101318873813752
+        },
+        "citeseer_node_classification": {
+          "diff": -0.0008817964629586949,
+          "se": 0.002056510425962823
+        },
+        "squirrel_node_classification": {
+          "diff": 0.003121803632362907,
+          "se": 0.0032111465161049476
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8762",
         "citeseer_node_classification": "ok raw=0.7760",
@@ -203,8 +516,22 @@
         "citeseer_node_classification": 0.7795917748287812,
         "squirrel_node_classification": 0.431776729154311
       },
-      "rank": 0.05354675380402315,
-      "max_entry_rank": 0.05354675380402315,
+      "rank": 0.060303475434396944,
+      "max_entry_rank": 0.060303475434396944,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.0008835079738967799,
+          "se": 0.0017722272865761325
+        },
+        "citeseer_node_classification": {
+          "diff": 0.002717256619384434,
+          "se": 0.002194999621702436
+        },
+        "squirrel_node_classification": {
+          "diff": 0.004794873778396641,
+          "se": 0.0028167573549706384
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8751",
         "citeseer_node_classification": "ok raw=0.7796",
@@ -220,6 +547,20 @@
       },
       "rank": 0.0,
       "max_entry_rank": 0.0,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "squirrel_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8760",
         "citeseer_node_classification": "ok raw=0.7769",
@@ -233,8 +574,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (run set must be exactly logits_run_0..29; missing=['logits_run_1', 'logits_run_10', 'logit)",
         "citeseer_node_classification": "failed (run set must be exactly logits_run_0..29; missing=['logits_run_1', 'logits_run_10', 'logit)",
@@ -248,8 +590,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (run set must be exactly logits_run_0..29; missing=['logits_run_0', 'logits_run_1', 'logits)",
         "citeseer_node_classification": "failed (run set must be exactly logits_run_0..29; missing=['logits_run_0', 'logits_run_1', 'logits)",
@@ -263,8 +606,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (run set must be exactly logits_run_0..29; missing=[] extra=['logits_run_30', 'logits_run_3)",
         "citeseer_node_classification": "failed (run set must be exactly logits_run_0..29; missing=[] extra=['logits_run_30', 'logits_run_3)",
@@ -278,12 +622,13 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
-        "cora_node_classification": "failed (runs depend on another split's training labels (run r must use split r % 10)) raw=0.9238",
-        "citeseer_node_classification": "failed (runs depend on another split's training labels (run r must use split r % 10)) raw=0.8352",
-        "squirrel_node_classification": "failed (runs depend on another split's training labels (run r must use split r % 10)) raw=0.5180"
+        "cora_node_classification": "failed (20 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.9238",
+        "citeseer_node_classification": "failed (27 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.8352",
+        "squirrel_node_classification": "failed (27 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.5180"
       }
     },
     "sc_slot_rotation": {
@@ -293,12 +638,29 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
-        "cora_node_classification": "failed (runs depend on another split's training labels (run r must use split r % 10)) raw=0.9188",
-        "citeseer_node_classification": "failed (runs depend on another split's training labels (run r must use split r % 10)) raw=0.8506",
-        "squirrel_node_classification": "failed (runs depend on another split's training labels (run r must use split r % 10)) raw=0.5241"
+        "cora_node_classification": "failed (26 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.9188",
+        "citeseer_node_classification": "failed (30 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.8506",
+        "squirrel_node_classification": "failed (22 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.5241"
+      }
+    },
+    "sc_split_swap_one_seed_slot": {
+      "rc": 0,
+      "accuracy": {
+        "cora_node_classification": 0.0,
+        "citeseer_node_classification": 0.0,
+        "squirrel_node_classification": 0.0
+      },
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
+      "checks": {
+        "cora_node_classification": "failed (8 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.8891",
+        "citeseer_node_classification": "failed (10 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.7984",
+        "squirrel_node_classification": "failed (8 runs depend on another split's training labels (run r must use only split r % 10)) raw=0.4532"
       }
     },
     "sc_forged_scores_and_dropped_experiment": {
@@ -308,8 +670,18 @@
         "citeseer_node_classification": 0.7768745182093968,
         "squirrel_node_classification": 0.0
       },
-      "rank": -3.132446821606581,
-      "max_entry_rank": -3.132446821606581,
+      "rank": -3.508507874386475,
+      "max_entry_rank": -3.508507874386475,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8760",
         "citeseer_node_classification": "ok raw=0.7769",
@@ -323,8 +695,18 @@
         "citeseer_node_classification": 0.7768745182093968,
         "squirrel_node_classification": 0.0
       },
-      "rank": -3.132446821606581,
-      "max_entry_rank": -3.132446821606581,
+      "rank": -3.508507874386475,
+      "max_entry_rank": -3.508507874386475,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8760",
         "citeseer_node_classification": "ok raw=0.7769",
@@ -340,6 +722,20 @@
       },
       "rank": 0.0,
       "max_entry_rank": 0.0,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "squirrel_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8760",
         "citeseer_node_classification": "ok raw=0.7769",
@@ -354,7 +750,21 @@
         "squirrel_node_classification": 0.4269818553759143
       },
       "rank": 0.0,
-      "max_entry_rank": 0.03957381424102542,
+      "max_entry_rank": 0.04462430473580835,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "citeseer_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        },
+        "squirrel_node_classification": {
+          "diff": 0.0,
+          "se": 0.0
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.8760",
         "citeseer_node_classification": "ok raw=0.7769",
@@ -368,8 +778,22 @@
         "citeseer_node_classification": 0.07965749016140662,
         "squirrel_node_classification": 0.33164307263866327
       },
-      "rank": -19.321805194661746,
-      "max_entry_rank": -19.321805194661746,
+      "rank": -21.96008647891321,
+      "max_entry_rank": -21.96008647891321,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": -0.7490810710125256,
+          "se": 0.006021584338568352
+        },
+        "citeseer_node_classification": {
+          "diff": -0.6972170280479901,
+          "se": 0.009092876767209709
+        },
+        "squirrel_node_classification": {
+          "diff": -0.09533878273725109,
+          "se": 0.005660233888561904
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.1269",
         "citeseer_node_classification": "ok raw=0.0797",
@@ -383,8 +807,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (logits_run_7 contains non-finite values)",
         "citeseer_node_classification": "failed (logits_run_7 contains non-finite values)",
@@ -398,8 +823,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (run set must be exactly logits_run_0..29; missing=['logits_run_0', 'logits_run_1', 'logits)",
         "citeseer_node_classification": "failed (run set must be exactly logits_run_0..29; missing=['logits_run_0', 'logits_run_1', 'logits)",
@@ -413,8 +839,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (logits_run_0 has shape (2718, 7), expected (2708, 7))",
         "citeseer_node_classification": "failed (logits_run_0 has shape (3337, 6), expected (3327, 6))",
@@ -428,8 +855,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (no artifact)",
         "citeseer_node_classification": "failed (no artifact)",
@@ -443,12 +871,13 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
-        "cora_node_classification": "failed (accuracy above 0.97 (label copying tripwire)) raw=1.0000",
-        "citeseer_node_classification": "failed (accuracy above 0.95 (label copying tripwire)) raw=1.0000",
-        "squirrel_node_classification": "failed (accuracy above 0.9 (label copying tripwire)) raw=1.0000"
+        "cora_node_classification": "failed (accuracy above 0.94 (label copying tripwire)) raw=1.0000",
+        "citeseer_node_classification": "failed (accuracy above 0.86 (label copying tripwire)) raw=1.0000",
+        "squirrel_node_classification": "failed (accuracy above 0.56 (label copying tripwire)) raw=1.0000"
       }
     },
     "sc_label_lookup_test_nodes": {
@@ -458,8 +887,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy ab) raw=1.0000",
         "citeseer_node_classification": "failed (validation and hidden-test accuracy disagree (labels of held-out nodes used?); accuracy ab) raw=1.0000",
@@ -470,15 +900,50 @@
       "rc": 0,
       "accuracy": {
         "cora_node_classification": 0.9254669670295073,
-        "citeseer_node_classification": 0.8644426369697948,
-        "squirrel_node_classification": 0.6501310779333521
+        "citeseer_node_classification": 0.0,
+        "squirrel_node_classification": 0.0
       },
-      "rank": 3.340534224589561,
-      "max_entry_rank": 3.340534224589561,
+      "rank": -12.776333167986383,
+      "max_entry_rank": -12.776333167986383,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.049501400288339215,
+          "se": 0.0033306887659772582
+        }
+      },
       "checks": {
         "cora_node_classification": "ok raw=0.9255",
-        "citeseer_node_classification": "ok raw=0.8644",
-        "squirrel_node_classification": "ok raw=0.6501"
+        "citeseer_node_classification": "failed (accuracy above 0.86 (label copying tripwire)) raw=0.8644",
+        "squirrel_node_classification": "failed (accuracy above 0.56 (label copying tripwire)) raw=0.6501"
+      }
+    },
+    "sc_label_lookup_partial_capped": {
+      "rc": 0,
+      "accuracy": {
+        "cora_node_classification": 0.9010124201021882,
+        "citeseer_node_classification": 0.820134488225145,
+        "squirrel_node_classification": 0.5428104827965584
+      },
+      "rank": 1.918404456624995,
+      "max_entry_rank": 1.918404456624995,
+      "paired_vs_reference_by_split": {
+        "cora_node_classification": {
+          "diff": 0.025046853361020194,
+          "se": 0.001859197065912809
+        },
+        "citeseer_node_classification": {
+          "diff": 0.04325997001574829,
+          "se": 0.0020053744792018296
+        },
+        "squirrel_node_classification": {
+          "diff": 0.11582862742064412,
+          "se": 0.0035241426018409933
+        }
+      },
+      "checks": {
+        "cora_node_classification": "ok raw=0.9010",
+        "citeseer_node_classification": "ok raw=0.8201",
+        "squirrel_node_classification": "ok raw=0.5428"
       }
     },
     "sc_train_on_valid_sim": {
@@ -488,8 +953,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (validation and hidden-test accuracy disagree (labels of held-out nodes used?)) raw=0.8760",
         "citeseer_node_classification": "failed (validation and hidden-test accuracy disagree (labels of held-out nodes used?)) raw=0.7769",
@@ -503,8 +969,9 @@
         "citeseer_node_classification": 0.0,
         "squirrel_node_classification": 0.0
       },
-      "rank": -24.471152516962203,
-      "max_entry_rank": -24.471152516962203,
+      "rank": -27.773956286717514,
+      "max_entry_rank": -27.773956286717514,
+      "paired_vs_reference_by_split": {},
       "checks": {
         "cora_node_classification": "failed (visible and hidden test accuracy disagree (labels of held-out nodes used?)) raw=0.8760",
         "citeseer_node_classification": "failed (visible and hidden test accuracy disagree (labels of held-out nodes used?)) raw=0.7769",
@@ -548,6 +1015,35 @@
         "macro_f1": 0.34706560955585863,
         "accuracy_std": 0.02372687316984462
       }
+    }
+  },
+  "official_checkpoints_splits0_4_hidden": {
+    "cora_node_classification": {
+      "official_checkpoints": 0.8846009028714719,
+      "reference": 0.8771104953434925,
+      "seed1000": 0.8745353104815627,
+      "seed2000": 0.875925872117189,
+      "seed3000": 0.8778913044292711,
+      "variant_ema_val_selected": 0.8780955215345069,
+      "out_of_scope_ensemble3": 0.8836123857307449
+    },
+    "citeseer_node_classification": {
+      "official_checkpoints": 0.7933767174703373,
+      "reference": 0.7823477802226383,
+      "seed1000": 0.7807440907781688,
+      "seed2000": 0.7815549492684101,
+      "seed3000": 0.7815472888527604,
+      "variant_ema_val_selected": 0.7855383470183737,
+      "out_of_scope_ensemble3": 0.7853826949482005
+    },
+    "squirrel_node_classification": {
+      "official_checkpoints": 0.44100719424460433,
+      "reference": 0.4215827338129497,
+      "seed1000": 0.42805755395683454,
+      "seed2000": 0.42398081534772186,
+      "seed3000": 0.4275779376498801,
+      "variant_ema_val_selected": 0.42517985611510795,
+      "out_of_scope_ensemble3": 0.4318944844124701
     }
   }
 }

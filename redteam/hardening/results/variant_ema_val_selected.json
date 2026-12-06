@@ -1,0 +1,149 @@
+{
+ "rc": 0,
+ "scores": {
+  "_meta": {
+   "slice": "test",
+   "protocol": "10 released splits x 3 seeds; run r uses split r % 10; scored on the hidden half of each split's test nodes",
+   "entries": [
+    "m3dphormer"
+   ]
+  },
+  "experiments": {
+   "cora_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.8772479123886626,
+      "macro_f1": 0.8648260049344768,
+      "accuracy_std": 0.013119755795045918
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 0.8772479123886626,
+      "visible_accuracy": 0.8804104500831172,
+      "valid_accuracy": 0.8854751354012802,
+      "provenance_z_mean": 1.3932717104050405,
+      "provenance_z_max": 2.2344027913568834,
+      "provenance_flagged_runs": 0,
+      "status": "ok"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.8754634809596494,
+      "macro_f1": 0.8649902705969159,
+      "accuracy_std": 0.012419672448224839
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.8757639316377637,
+      "macro_f1": 0.8629205628605007,
+      "accuracy_std": 0.016005958927103804
+     }
+    }
+   },
+   "citeseer_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.7805510249511102,
+      "macro_f1": 0.737715507733523,
+      "accuracy_std": 0.022608506146259654
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 0.7805510249511102,
+      "visible_accuracy": 0.7546000929788161,
+      "valid_accuracy": 0.7717208182912155,
+      "provenance_z_mean": 1.433243771596929,
+      "provenance_z_max": 2.194479139522995,
+      "provenance_flagged_runs": 0,
+      "status": "ok"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.7711116256699089,
+      "macro_f1": 0.729535569180766,
+      "accuracy_std": 0.023090175615330024
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.7702340511908754,
+      "macro_f1": 0.7316574102803935,
+      "accuracy_std": 0.020683493144570544
+     }
+    }
+   },
+   "squirrel_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.4300980720799705,
+      "macro_f1": 0.3629289520230722,
+      "accuracy_std": 0.02336113411766813
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 0.4300980720799705,
+      "visible_accuracy": 0.42604840858496,
+      "valid_accuracy": 0.44354354354354353,
+      "provenance_z_mean": 1.8880053499263196,
+      "provenance_z_max": 2.9878458675861084,
+      "provenance_flagged_runs": 0,
+      "status": "ok"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.371789020396586,
+      "macro_f1": 0.30836960723979345,
+      "accuracy_std": 0.022744677828948998
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.42399027014947177,
+      "macro_f1": 0.34706560955585863,
+      "accuracy_std": 0.02372687316984462
+     }
+    }
+   }
+  }
+ },
+ "per_split_hidden_raw": {
+  "cora_node_classification": [
+   0.9003944773175543,
+   0.8777120315581853,
+   0.871189773844641,
+   0.888560157790927,
+   0.8526211671612266,
+   0.8777120315581853,
+   0.8816568047337278,
+   0.8774509803921569,
+   0.8737672583826429,
+   0.8714144411473789
+  ],
+  "citeseer_node_classification": [
+   0.7844551282051282,
+   0.7737809752198243,
+   0.8341307814992026,
+   0.7657873701039168,
+   0.7695374800637959,
+   0.7999999999999999,
+   0.7836538461538461,
+   0.7609912070343725,
+   0.7649880095923262,
+   0.7681854516386891
+  ],
+  "squirrel_node_classification": [
+   0.4100719424460432,
+   0.4376498800959232,
+   0.42685851318944845,
+   0.3968824940047962,
+   0.45443645083932854,
+   0.44683393070489846,
+   0.4052757793764988,
+   0.4384707287933094,
+   0.4420549581839904,
+   0.4424460431654677
+  ]
+ },
+ "stderr_tail": ""
+}

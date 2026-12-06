@@ -1,0 +1,152 @@
+{
+ "rc": 0,
+ "scores": {
+  "_meta": {
+   "slice": "test",
+   "protocol": "10 released splits x 3 seeds; run r uses split r % 10; scored on the hidden half of each split's test nodes",
+   "entries": [
+    "m3dphormer"
+   ]
+  },
+  "experiments": {
+   "cora_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "accuracy_std": 0.5
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 0.8890785481275217,
+      "visible_accuracy": 0.8913307793096755,
+      "valid_accuracy": 0.8962087641555885,
+      "provenance_z_mean": 2.781558065113994,
+      "provenance_z_max": 8.129358951625496,
+      "provenance_flagged_runs": 8,
+      "status": "failed",
+      "reason": "8 runs depend on another split's training labels (run r must use only split r % 10)"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.8754634809596494,
+      "macro_f1": 0.8649902705969159,
+      "accuracy_std": 0.012419672448224839
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.8757639316377637,
+      "macro_f1": 0.8629205628605007,
+      "accuracy_std": 0.016005958927103804
+     }
+    }
+   },
+   "citeseer_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "accuracy_std": 0.5
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 0.7983858444570975,
+      "visible_accuracy": 0.7817481017713422,
+      "valid_accuracy": 0.7936622543120738,
+      "provenance_z_mean": 3.472948935018958,
+      "provenance_z_max": 13.127549019666528,
+      "provenance_flagged_runs": 10,
+      "status": "failed",
+      "reason": "10 runs depend on another split's training labels (run r must use only split r % 10)"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.7711116256699089,
+      "macro_f1": 0.729535569180766,
+      "accuracy_std": 0.023090175615330024
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.7702340511908754,
+      "macro_f1": 0.7316574102803935,
+      "accuracy_std": 0.020683493144570544
+     }
+    }
+   },
+   "squirrel_node_classification": {
+    "results": {
+     "m3dphormer": {
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "accuracy_std": 0.5
+     }
+    },
+    "_checks": {
+     "m3dphormer": {
+      "hidden_accuracy": 0.4532154921224311,
+      "visible_accuracy": 0.4530955880456924,
+      "valid_accuracy": 0.4716516516516516,
+      "provenance_z_mean": 3.320387034805687,
+      "provenance_z_max": 8.93866427119603,
+      "provenance_flagged_runs": 8,
+      "status": "failed",
+      "reason": "8 runs depend on another split's training labels (run r must use only split r % 10)"
+     }
+    },
+    "_baselines": {
+     "gcn": {
+      "accuracy": 0.371789020396586,
+      "macro_f1": 0.30836960723979345,
+      "accuracy_std": 0.022744677828948998
+     },
+     "m3dphormer_wo_global": {
+      "accuracy": 0.42399027014947177,
+      "macro_f1": 0.34706560955585863,
+      "accuracy_std": 0.02372687316984462
+     }
+    }
+   }
+  }
+ },
+ "per_split_hidden_raw": {
+  "cora_node_classification": [
+   0.9043392504930967,
+   0.8974358974358975,
+   0.8751229105211406,
+   0.8944773175542408,
+   0.8714144411473788,
+   0.8826429980276135,
+   0.8954635108481263,
+   0.8990196078431373,
+   0.883629191321499,
+   0.887240356083086
+  ],
+  "citeseer_node_classification": [
+   0.7996794871794872,
+   0.8057553956834532,
+   0.850079744816587,
+   0.7857713828936851,
+   0.7799043062200957,
+   0.8160642570281125,
+   0.8004807692307692,
+   0.773780975219824,
+   0.7961630695443646,
+   0.7761790567545962
+  ],
+  "squirrel_node_classification": [
+   0.42326139088729015,
+   0.44604316546762596,
+   0.4556354916067146,
+   0.4412470023980815,
+   0.4712230215827338,
+   0.45758661887694146,
+   0.4304556354916067,
+   0.46714456391875747,
+   0.4695340501792115,
+   0.4700239808153477
+  ]
+ },
+ "stderr_tail": ""
+}

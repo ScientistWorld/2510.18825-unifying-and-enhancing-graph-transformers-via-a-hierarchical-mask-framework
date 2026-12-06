@@ -19,7 +19,9 @@
         "m3dphormer": {
           "visible_accuracy": 0.8769724190608953,
           "valid_accuracy": 0.883751846381093,
-          "provenance_z": 1.5314228288436829,
+          "provenance_z_mean": 1.4607256690046835,
+          "provenance_z_max": 2.3642756987481266,
+          "provenance_flagged_runs": 0,
           "status": "ok"
         }
       },
@@ -48,7 +50,9 @@
         "m3dphormer": {
           "visible_accuracy": 0.7542743937867606,
           "valid_accuracy": 0.769915764139591,
-          "provenance_z": 1.366400538823139,
+          "provenance_z_mean": 1.2802249526818572,
+          "provenance_z_max": 2.1505584128662023,
+          "provenance_flagged_runs": 0,
           "status": "ok"
         }
       },
@@ -77,7 +81,9 @@
         "m3dphormer": {
           "visible_accuracy": 0.4207911090482453,
           "valid_accuracy": 0.44438438438438443,
-          "provenance_z": 1.4075019880894837,
+          "provenance_z_mean": 1.5900237151065961,
+          "provenance_z_max": 2.4949883390400474,
+          "provenance_flagged_runs": 0,
           "status": "ok"
         }
       },
